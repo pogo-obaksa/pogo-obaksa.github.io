@@ -236,6 +236,24 @@
       ],
       guideSlug: 'go-pass-guide'
     }),
+    E('duolingo-timed-research', '포켓몬고 × 듀오링고 시간 제한 리서치', '2026-11-17T10:00:00+09:00', '2026-12-31T23:59:00+09:00', 'event', {
+      badge: '시간 제한 리서치', emoji: '🎁', pokemonId: 448, icon: 'gift', priority: 25,
+      desc: '듀오링고 앱에서 12/21까지 퀘스트에 참여하고 12/29까지 7일 이상 레슨을 완료하면, 포켓몬고 웹스토어용 시간 제한 리서치 코드를 받을 수 있단다.\n리서치를 완료하면 스페셜 배경이 붙은 피카츄·나옹·페라페·루카리오를 만날 수 있구나.',
+      tip: '리서치 보상 수령 마감은 12/31 23:59까지란다.\n언어 경로를 한 번 고르면 바꿀 수 없으니 참고하렴.',
+      source: 'https://leekduck.com/events/duolingo-timed-research-2026/',
+      featuredMons: [
+        { dex: 25, name: '피카츄', role: '스페셜 배경' },
+        { dex: 52, name: '나옹', role: '스페셜 배경' },
+        { dex: 441, name: '페라페', role: '스페셜 배경' },
+        { dex: 448, name: '루카리오', role: '스페셜 배경' }
+      ],
+      tags: ['12/21까지 참여', '스페셜 배경 4종', '7일 레슨'],
+      bonuses: [
+        '12/21까지 듀오링고 참여 신청',
+        '12/29까지 7일간 하루 1레슨 완료',
+        '12/31 23:59까지 리서치 완료·수령'
+      ]
+    }),
     E('regidrago', '레지드래고 5성 레이드', '2026-12-02T06:00:00+09:00', '2026-12-08T22:00:00+09:00', 'raid', {
       badge: '5성 레이드', emoji: '🐉', pokemonId: 895, priority: 55, boss: 'regidrago',
       searchPreset: { base: 'low', species: '레지드래고', label: '레지드래고 0~2성' },
@@ -791,7 +809,7 @@
   global.HUB_EVENTS = EVENTS;
 
   global.HUB_META = {
-    verifiedAt: '2026-12-06',
+    verifiedAt: '2026-12-07',
     verifiedFrom: 'leekduck.com/events/ · GO 배틀리그 시즌 공지 (한국 시간 기준으로 변환)',
     disclaimer: '일정은 해외 공지 기반을 한국 시간으로 정리한 값이란다. 게임 내 공지와 다르면 게임이 우선이니, 게임 안 공지를 믿으렴.'
   };
