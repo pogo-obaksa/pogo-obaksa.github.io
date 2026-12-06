@@ -745,7 +745,7 @@
     '</div>';
     body.scrollTop = 0;
     var kicker = document.querySelector('.ev-sheet-kicker');
-    if (kicker) kicker.textContent = '이번 주 한눈';
+    if (kicker) kicker.textContent = '이번주 일정 한눈에 보기';
     $('#ev-sheet-backdrop').hidden = false;
     document.body.style.overflow = 'hidden';
     evSheet.id = null;
