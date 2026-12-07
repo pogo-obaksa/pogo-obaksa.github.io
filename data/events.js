@@ -1,6 +1,6 @@
 /* =========================================================
    오박사의 포켓몬 백과사전 — 일정 데이터 (한국 시간 KST 기준)
-   기준 확인일: 2026-12-01 (leekduck.com/events/ 및 각 이벤트 상세 페이지 대조)
+   기준 확인일: 2026-12-08 (leekduck.com/events/ 및 각 이벤트 상세 페이지 대조)
    - 모든 시각은 한국 표준시(+09:00) 고정값입니다. 기기 시간대와 무관하게 동작합니다.
    - desc·tip 은 사이트 말투와 같이 태초마을 오박사 말투(~단다·~란다·~구나·~하렴·~보렴·~자꾸나)로 쓴다.
      일반 반말(~야·~어·~나와·~사라져·~올라가·~열려)과 존댓말·'~다네'는 쓰지 않는다.
@@ -767,7 +767,93 @@
       ]
     }),
 
-    // ── GO 배틀리그 로테이션 (2026-12-01 leekduck 대조 · PT 13:00 = KST 다음 날 06:00) ────
+    // ── 2027년 1~2월 (2026-12-08 04:00 KST leekduck.com/events/ 및 상세 페이지 대조) ──────
+    E('jan-cd-classic-2027', '1월 커뮤니티 데이 클래식 2027', '2027-01-02T14:00:00+09:00', '2027-01-02T17:00:00+09:00', 'community', {
+      badge: '커뮤니티 데이', icon: 'party', priority: 70,
+      desc: '1/2 14:00~17:00, 새해 첫 커뮤니티 데이 클래식이 열린단다.\n어떤 포켓몬이 돌아오는지는 아직 공지되지 않았구나.',
+      tip: '클래식은 지난 커뮤니티 데이 주인공이 다시 나오는 날이란다.\n놓친 이로치가 있다면 이날을 비워 두렴.',
+      source: 'https://leekduck.com/events/january-communitydayclassic2027/'
+    }),
+    E('super-mega-raid-day-jan09', '슈퍼 메가 레이드 데이 (1월 9일)', '2027-01-09T14:00:00+09:00', '2027-01-09T17:00:00+09:00', 'raid', {
+      badge: '슈퍼 메가 레이드 데이', icon: 'raid', priority: 72,
+      desc: '1/9 14:00~17:00, 슈퍼 메가 레이드 데이가 열린단다.\n어떤 메가 포켓몬이 몰려오는지는 아직 감춰져 있구나.',
+      tip: '이날만 열리는 메가 보스들이니, 메가 에너지를 모아 둘 포켓몬을 미리 정해 두렴.',
+      source: 'https://leekduck.com/events/super-mega-raid-day-january-2027/'
+    }),
+    E('choose-your-path-jan12', 'Choose Your Path (1월 12일 · 탐험·포획·배틀)', '2027-01-12T10:00:00+09:00', '2027-01-18T20:00:00+09:00', 'event', {
+      badge: '타임드 리서치', icon: 'calendar', priority: 35,
+      desc: '1/12 10:00 ~ 1/18 20:00, 세 갈래 타임드 리서치 중 하나를 고르는 주간이란다.\n고른 갈래에 따라 과제와 보너스가 달라지구나.',
+      tip: '갈래별 보너스는 아직 공지되지 않았단다.\n받은 시점 기준으로 만료되니 1/18 20:00 전에 다 깨 두렴.',
+      source: 'https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-12/'
+    }),
+    E('jan-community-day-2027', '1월 커뮤니티 데이 2027', '2027-01-16T14:00:00+09:00', '2027-01-16T17:00:00+09:00', 'community', {
+      badge: '커뮤니티 데이', icon: 'party', priority: 78,
+      desc: '1/16 14:00~17:00, 2027년 첫 커뮤니티 데이가 열린단다.\n대상 포켓몬과 보너스는 아직 「기다려 달라」는 말만 있구나.',
+      tip: '대상이 발표되면 사탕과 기술머신을 미리 준비해 두렴.\n그날 세 시간은 볼과 사탕 칸을 비워 두는 게 좋단다.',
+      source: 'https://leekduck.com/events/january-communityday2027/'
+    }),
+    E('max-battle-day-jan23', '맥스배틀 데이 (1월 23일)', '2027-01-23T14:00:00+09:00', '2027-01-23T17:00:00+09:00', 'max', {
+      badge: '맥스배틀 데이', icon: 'max', priority: 68,
+      desc: '1/23 14:00~17:00, 맥스배틀 데이가 열린단다.\n어떤 다이맥스 포켓몬이 나오는지는 아직 공지되지 않았구나.',
+      tip: '맥스배틀 데이는 파워스팟이 크게 열리는 날이란다.\n맥스무브 파티를 미리 맞춰 두렴.',
+      source: 'https://leekduck.com/events/max-battle-day-january-2027/'
+    }),
+    E('choose-your-path-jan26', 'Choose Your Path (1월 26일 · 탐험·포획·배틀)', '2027-01-26T10:00:00+09:00', '2027-02-01T20:00:00+09:00', 'event', {
+      badge: '타임드 리서치', icon: 'calendar', priority: 35,
+      desc: '1/26 10:00 ~ 2/1 20:00, 세 갈래 타임드 리서치 중 하나를 고르는 주간이란다.\n고른 갈래에 따라 과제와 보너스가 달라지구나.',
+      tip: '갈래별 보너스는 아직 공지되지 않았단다.\n받은 시점 기준으로 만료되니 2/1 20:00 전에 다 깨 두렴.',
+      source: 'https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-26/'
+    }),
+    E('super-mega-raid-day-jan30', '슈퍼 메가 레이드 데이 (1월 30일)', '2027-01-30T14:00:00+09:00', '2027-01-30T17:00:00+09:00', 'raid', {
+      badge: '슈퍼 메가 레이드 데이', icon: 'raid', priority: 72,
+      desc: '1/30 14:00~17:00, 1월 두 번째 슈퍼 메가 레이드 데이가 열린단다.\n보스는 아직 공개되지 않았구나.',
+      tip: '연휴가 끝난 직후 주말이란다.\n메가 에너지가 모자란 포켓몬을 이날 하나 정해 두렴.',
+      source: 'https://leekduck.com/events/super-mega-raid-day-january-30-2027/'
+    }),
+    E('feb-community-day-2027', '2월 커뮤니티 데이 2027', '2027-02-06T14:00:00+09:00', '2027-02-06T17:00:00+09:00', 'community', {
+      badge: '커뮤니티 데이', icon: 'party', priority: 78,
+      desc: '2/6 14:00~17:00, 2월 커뮤니티 데이가 열린단다.\n대상 포켓몬은 아직 공지되지 않았구나.',
+      tip: '그날 세 시간은 볼과 향로를 넉넉히 챙기렴.\n세부 보너스가 풀리면 다시 짚어 보자꾸나.',
+      source: 'https://leekduck.com/events/february-communityday2027/'
+    }),
+    E('raid-day-feb13', '레이드 데이 (2월 13일)', '2027-02-13T14:00:00+09:00', '2027-02-13T17:00:00+09:00', 'raid', {
+      badge: '레이드 데이', icon: 'raid', priority: 70,
+      desc: '2/13 14:00~17:00, 2월 레이드 데이가 열린단다.\n주인공 포켓몬은 아직 공지되지 않았구나.',
+      tip: '레이드 데이는 그날 세 시간 동안 보스가 몰려오는 날이란다.\n체육관 몇 곳을 미리 찾아 두렴.',
+      source: 'https://leekduck.com/events/raid-day-february-2027/'
+    }),
+    E('choose-your-path-feb16', 'Choose Your Path (2월 16일 · 탐험·포획·배틀)', '2027-02-16T10:00:00+09:00', '2027-02-21T20:00:00+09:00', 'event', {
+      badge: '타임드 리서치', icon: 'calendar', priority: 35,
+      desc: '2/16 10:00 ~ 2/21 20:00, 세 갈래 타임드 리서치 중 하나를 고르는 주간이란다.\n고른 갈래에 따라 과제와 보너스가 달라지구나.',
+      tip: '갈래별 보너스는 아직 공지되지 않았단다.\nGO 투어 주간과 붙어 있으니 2/21 20:00 전에 다 깨 두렴.',
+      source: 'https://leekduck.com/events/choose-your-path-daydream-destinations-2027-02-16/'
+    }),
+    E('go-tour-alola-global-2027', 'Pokémon GO Tour: Alola 글로벌 2027', '2027-02-27T10:00:00+09:00', '2027-02-28T18:00:00+09:00', 'event', {
+      badge: 'GO 투어', icon: 'party', priority: 96,
+      desc: '2/27~2/28 이틀, 매일 10:00~18:00 알로라 지방을 테마로 GO 투어 글로벌 이벤트가 열린단다.\n타입:널이 처음 등장하고, 이로치 코미가 10km 알에서 처음 나오구나.',
+      tip: '무료로도 즐길 수 있고, 유료 티켓(US$14.99)을 사면 이로치 베베놈 마스터워크 리서치와 이로치 확률 상승이 붙는단다.\n토요일은 루나아라, 일요일은 솔가레오가 5성에 나오니 요일을 보고 계획을 세우렴.',
+      source: 'https://leekduck.com/events/pokemon-go-tour-alola-global-2027/',
+      featuredMons: [
+        { dex: 772, name: '타입:널', shiny: true, role: '첫 등장 · 5성 레이드 · 무료 스페셜리서치' },
+        { dex: 773, name: '실버디', shiny: true, role: '타입:널 진화 · 이로치 첫 등장' },
+        { dex: 764, name: '코미', shiny: true, role: '10km 알 · 이로치 첫 등장' },
+        { dex: 792, name: '루나아라', shiny: true, role: '2/27 5성 레이드' },
+        { dex: 791, name: '솔가레오', shiny: true, role: '2/28 5성 레이드' },
+        { dex: 785, name: '카푸꼬꼬', role: '5성 레이드 · 향로 등장' },
+        { dex: 786, name: '카푸나비나', role: '5성 레이드 · 향로 등장' },
+        { dex: 787, name: '카푸브루루', role: '5성 레이드 · 향로 등장' },
+        { dex: 788, name: '카푸느지느', role: '5성 레이드 · 향로 등장' },
+        { dex: 25, name: '코스튬 피카츄 4종', shiny: true, role: '1성 레이드 (엘리오·셀레네 모자)' }
+      ],
+      bonuses: [
+        '이틀 모두 교환 하루 6회 · 교환 별의모래 1/2',
+        '버디 하트 하루 3개 (포핀 쓰면 6개)',
+        '유료 티켓: 이로치 확률 상승 · 향로 2배 · 하루 레이드 패스 9장',
+        '유료 티켓: 이로치 베베놈 마스터워크 리서치'
+      ]
+    }),
+
+    // ── GO 배틀리그 로테이션 (2026-12-08 leekduck 대조 · PT 13:00 = KST 다음 날 06:00) ────
     E('gbl-twilight-final', '배틀리그: 마스터리그 + 메가 캐치컵 (Twilight Trails 마지막 주)', '2026-11-25T06:00:00+09:00', '2026-12-02T06:00:00+09:00', 'gbl', {
       badge: '배틀리그', icon: 'trophy', priority: 20,
       desc: '11/25 06:00부터 12/2 06:00까지 마스터리그와 메가 캐치컵이 함께 열린단다.\n메가 캐치컵은 1,500 이하이면서 Twilight Trails 시즌에 잡은 포켓몬만 나갈 수 있구나.',
@@ -803,13 +889,61 @@
       desc: '12/30 06:00부터 새해 1/6 06:00까지 세 리그가 다시 함께 열린단다.\n슈퍼 1,500 · 하이퍼 2,500 · 마스터 무제한에 모두 메가진화가 허용이구나.',
       tip: '이 주도 승리 별의모래가 4배라 새해 연휴에 모으기 좋단다.\n시즌은 3월까지 이어지니 랭크는 천천히 올려도 된단다.',
       source: 'https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2/'
+    }),
+    E('gbl-jan-w1', '배틀리그: 슈퍼리그 메가 에디션 + 파이팅컵', '2027-01-06T06:00:00+09:00', '2027-01-13T06:00:00+09:00', 'gbl', {
+      badge: '배틀리그', icon: 'trophy', priority: 30, searchPreset: 'pvp',
+      desc: '1/6 06:00 ~ 1/13 06:00, 슈퍼리그 메가 에디션과 파이팅컵이 열린단다.\n파이팅컵은 1,500 이하에 격투 타입만 나갈 수 있고, 비행·에스퍼·고스트는 빠진단다.',
+      tip: '파이팅컵에는 메가진화 허용 표시가 없으니 메가 없이 파티를 짜렴.\n에스퍼·페어리 카운터를 한 장씩 챙겨 두렴.',
+      source: 'https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition/'
+    }),
+    E('gbl-jan-w2', '배틀리그: 하이퍼리그 메가 에디션 + 정글컵', '2027-01-13T06:00:00+09:00', '2027-01-20T06:00:00+09:00', 'gbl', {
+      badge: '배틀리그', icon: 'trophy', priority: 30, searchPreset: 'pvp',
+      desc: '1/13 06:00 ~ 1/20 06:00, 하이퍼리그 메가 에디션과 정글컵이 열린단다.\n정글컵은 1,500 이하에 노말·풀·전기·벌레·비행·독·땅·악 타입만 나갈 수 있구나.',
+      tip: '정글컵은 나갈 수 있는 타입이 여덟 개라 상성 짜기가 핵심이란다.\n하이퍼리그는 2,500 상한에 메가까지 허용이구나.',
+      source: 'https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition/'
+    }),
+    E('gbl-jan-w3', '배틀리그: 마스터리그 메가 에디션 + 마스터리그', '2027-01-20T06:00:00+09:00', '2027-01-27T06:00:00+09:00', 'gbl', {
+      badge: '배틀리그', icon: 'trophy', priority: 35, searchPreset: 'pvp',
+      desc: '1/20 06:00 ~ 1/27 06:00, 마스터리그 메가 에디션과 마스터리그가 함께 열린단다.\n이번 주는 승리 보상 별의모래가 4배란다(세트 완료 보상은 제외).',
+      tip: '마스터리그는 CP 제한이 없어서 50레벨 개체가 그대로 나간단다.\n별의모래 4배 주간이니 여기서 몰아 모으렴.',
+      source: 'https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_master-league/'
+    }),
+    E('gbl-jan-w4', '배틀리그: 슈퍼·하이퍼·마스터 메가 에디션', '2027-01-27T06:00:00+09:00', '2027-02-03T06:00:00+09:00', 'gbl', {
+      badge: '배틀리그', icon: 'trophy', priority: 35, searchPreset: 'pvp',
+      desc: '1/27 06:00 ~ 2/3 06:00, 세 리그가 다시 함께 열린단다.\n슈퍼 1,500 · 하이퍼 2,500 · 마스터 무제한에 모두 메가진화가 허용이구나.',
+      tip: '이 주도 승리 별의모래가 4배란다.\n세 리그가 다 열리니 자신 있는 리그로 랭크를 올리렴.',
+      source: 'https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3/'
+    }),
+    E('gbl-feb-w1', '배틀리그: 슈퍼리그 메가 에디션 + 마스터리그', '2027-02-03T06:00:00+09:00', '2027-02-10T06:00:00+09:00', 'gbl', {
+      badge: '배틀리그', icon: 'trophy', priority: 30, searchPreset: 'pvp',
+      desc: '2/3 06:00 ~ 2/10 06:00, 슈퍼리그 메가 에디션과 마스터리그가 열린단다.\n컵은 따로 없이 두 리그만 도는 주간이구나.',
+      tip: '이번 주는 별의모래 배수가 없으니 랭크 올리기를 목표로 하렴.\n슈퍼는 1,500, 마스터는 제한 없이 메가까지 허용이란다.',
+      source: 'https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_master-league/'
+    }),
+    E('gbl-feb-w2', '배틀리그: 하이퍼리그 메가 에디션 + 러브컵 + 2027 GO EUIC컵', '2027-02-10T06:00:00+09:00', '2027-02-17T06:00:00+09:00', 'gbl', {
+      badge: '배틀리그', icon: 'trophy', priority: 40, searchPreset: 'pvp',
+      desc: '2/10 06:00 ~ 2/17 06:00, 하이퍼리그 메가 에디션·러브컵·2027 GO EUIC컵이 함께 열린단다.\n러브컵은 1,500 이하에 빨강·분홍 포켓몬만 나갈 수 있구나.',
+      tip: 'EUIC컵은 1,500 이하에 전기·바위·독·얼음·악만 나가고, 풀·땅·격투·강철·페어리는 빠진단다.\n금지 목록까지 따로 있으니 대회 규정을 한 번 훑어 보렴.',
+      source: 'https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup/'
+    }),
+    E('gbl-feb-w3', '배틀리그: 마스터리그 메가 에디션 + 메가 캐치컵 + 2027 GO EUIC컵', '2027-02-17T06:00:00+09:00', '2027-02-24T06:00:00+09:00', 'gbl', {
+      badge: '배틀리그', icon: 'trophy', priority: 40, searchPreset: 'pvp',
+      desc: '2/17 06:00 ~ 2/24 06:00, 마스터리그 메가 에디션·메가 캐치컵·EUIC컵이 열린단다.\n메가 캐치컵은 1,500 이하이면서 Daydream Destinations 시즌에 잡은 포켓몬만 나갈 수 있구나.',
+      tip: '이번 주는 승리 보상 별의모래가 4배란다(세트 완료 보상은 제외).\n캐치컵은 메가진화가 허용되지만 환상 포켓몬은 빠진단다.',
+      source: 'https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup/'
+    }),
+    E('gbl-feb-w4', '배틀리그: 슈퍼·하이퍼·마스터 메가 에디션 + 메가 캐치컵', '2027-02-24T06:00:00+09:00', '2027-03-03T06:00:00+09:00', 'gbl', {
+      badge: '배틀리그', icon: 'trophy', priority: 35, searchPreset: 'pvp',
+      desc: '2/24 06:00 ~ 3/3 06:00, 네 리그가 한꺼번에 열린단다.\n슈퍼·하이퍼·마스터 메가 에디션에 메가 캐치컵까지 붙는구나.',
+      tip: '이 주도 승리 별의모래가 4배란다.\n시즌 막바지라 랭크 보상을 노린다면 여기가 마지막 기회란다.',
+      source: 'https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition/'
     })
   ];
 
   global.HUB_EVENTS = EVENTS;
 
   global.HUB_META = {
-    verifiedAt: '2026-12-07',
+    verifiedAt: '2026-12-08',
     verifiedFrom: 'leekduck.com/events/ · GO 배틀리그 시즌 공지 (한국 시간 기준으로 변환)',
     disclaimer: '일정은 해외 공지 기반을 한국 시간으로 정리한 값이란다. 게임 내 공지와 다르면 게임이 우선이니, 게임 안 공지를 믿으렴.'
   };
