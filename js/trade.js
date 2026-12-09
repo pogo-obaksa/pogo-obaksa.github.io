@@ -65,17 +65,49 @@
     return themeById(key) ? key : '';
   }
 
-  /* ───────── 전체 배경(교환표 종이) 3종 ─────────
+  /* ───────── 전체 배경(교환표 종이) 6종 ─────────
      카드 한 장 한 장의 배경(THEMES)과 달리, 이미지 전체 바닥에 까는 테마다.
-     목록 설정에서 한 번 고르면 제목·카드·코멘트가 모두 그 위에 얹힌다.
-       lab   오박사 연구소(기본) — 연한 라벤더 종이 + 연구소 모눈 + 오박사 워터마크
-       night 스타더스트 나이트 — 남색 밤하늘 + 별빛 + 은은한 오박사
-       clean 포켓볼 클린 — 거의 흰 종이 + 아주 옅은 몬스터볼 선
+     제목·카드·코멘트가 모두 그 위에 얹힌다.
+       megaAll      메가 올스타즈 — 메가 군단 고스트 + 네온 그리드 (그림 바닥)
+       megaMewtwo   메가뮤츠 사이코 — 보라·네온 블루 사이코 웨이브 (그림 바닥)
+       megaRayquaza 메가레쿠쟈 스카이 — 에메랄드·골드 오로라 (그림 바닥)
+       lab          오박사 연구소 — 연한 라벤더 종이 + 연구소 모눈 + 오박사 워터마크
+       night        스타더스트 나이트 — 남색 밤하늘 + 별빛 + 은은한 오박사
+       clean        포켓볼 클린 — 거의 흰 종이 + 아주 옅은 몬스터볼 선
+     위 셋은 완성된 바닥 그림(assets/trade-sheet-*.webp)을 그대로 깔고, 아래 셋은 브라우저가 그린다.
      ink 는 종이 위에 바로 그리는 글자색(제목·카드 이름·메모). 어두운 테마에서는 밝은 색으로
-     바꿔야 이름이 읽힌다. rule·foot 은 구분선 색의 앞부분(rgba 문자열)이다. */
+     바꿔야 이름이 읽힌다. rule·foot 은 구분선 색의 앞부분(rgba 문자열)이다.
+     고르는 방법은 하나뿐 — 아래 drawSheet() 가 여섯 중 하나를 뽑고 rollSheet() 가 바로 적용한다. */
   var SHEETS = [
     {
-      id: 'lab', label: '오박사 연구소', tone: '은은한 워터마크 · 연구소 모눈',
+      id: 'megaAll', label: '메가 올스타즈', icon: '🔥', tone: '메가 군단 · 네온 그리드',
+      imgSrc: 'assets/trade-sheet-mega-allstars.webp',
+      bg: ['#02030A', '#05060F', '#02030A'],
+      ink: {
+        title: '#FFFFFF', count: '#9BE8FF', empty: '#A6B0DC', name: '#FFFFFF', memo: '#9BE8FF',
+        rule: 'rgba(170,220,255,', foot: 'rgba(170,220,255,'
+      }
+    },
+    {
+      id: 'megaMewtwo', label: '메가뮤츠 사이코', icon: '🔮', tone: '보라 · 네온 블루 사이코',
+      imgSrc: 'assets/trade-sheet-mega-mewtwo.webp',
+      bg: ['#02030A', '#0B0824', '#02030A'],
+      ink: {
+        title: '#FFFFFF', count: '#C9B4FF', empty: '#A79ED8', name: '#FFFFFF', memo: '#C9B4FF',
+        rule: 'rgba(196,170,255,', foot: 'rgba(196,170,255,'
+      }
+    },
+    {
+      id: 'megaRayquaza', label: '메가레쿠쟈 스카이', icon: '🐉', tone: '에메랄드 · 골드 오로라',
+      imgSrc: 'assets/trade-sheet-mega-rayquaza.webp',
+      bg: ['#02030A', '#06160F', '#02030A'],
+      ink: {
+        title: '#FFFFFF', count: '#9CF5C4', empty: '#9CC9B4', name: '#FFFFFF', memo: '#9CF5C4',
+        rule: 'rgba(170,245,205,', foot: 'rgba(170,245,205,'
+      }
+    },
+    {
+      id: 'lab', label: '오박사 연구소', icon: '🔬', tone: '은은한 워터마크 · 연구소 모눈',
       bg: ['#F6F4FE', '#FBFAFF', '#F4F1FE'],
       glow: ['rgba(214,206,255,.55)', 'rgba(223,231,255,.62)'],
       grid: 'rgba(104,96,190,.052)', gridStrong: 'rgba(104,96,190,.085)',
@@ -88,7 +120,7 @@
       }
     },
     {
-      id: 'night', label: '스타더스트 나이트', tone: '남색 밤하늘 · 별빛',
+      id: 'night', label: '스타더스트 나이트', icon: '🌙', tone: '남색 밤하늘 · 별빛',
       bg: ['#101534', '#171D46', '#1E2555'],
       glow: ['rgba(96,104,220,.40)', 'rgba(126,88,196,.34)'],
       grid: 'rgba(178,190,255,.045)', gridStrong: 'rgba(178,190,255,.07)',
@@ -101,7 +133,7 @@
       }
     },
     {
-      id: 'clean', label: '포켓볼 클린', tone: '밝고 미니멀 · 몬스터볼 선',
+      id: 'clean', label: '포켓볼 클린', icon: '⚪', tone: '밝고 미니멀 · 몬스터볼 선',
       bg: ['#FFFFFF', '#FBFCFE', '#F4F7FB'],
       glow: ['rgba(228,234,246,.72)', 'rgba(232,238,250,.78)'],
       grid: 'rgba(120,132,168,.032)', gridStrong: 'rgba(120,132,168,.052)',
@@ -116,11 +148,37 @@
   ];
 
   function sheetById(id) {
-    for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].id === id) return SHEETS[i];
+    var key = String(id == null ? '' : id);
+    for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].id === key) return SHEETS[i];
     return SHEETS[0];
   }
 
-  function normSheet(id) { return sheetById(String(id == null ? '' : id)).id; }
+  function hasSheet(id) {
+    var key = String(id == null ? '' : id);
+    for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].id === key) return true;
+    return false;
+  }
+
+  /* 랜덤 뽑기 — 직전에 뽑힌 것만 빼고 여섯 중 하나(같은 게 연달아 나오면 안 뽑힌 것처럼 보인다) */
+  function drawSheet(prevId) {
+    var pool = [];
+    for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].id !== prevId) pool.push(SHEETS[i]);
+    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : SHEETS[0];
+  }
+
+  /* 그림 바닥(메가 3종)은 처음 필요할 때 받는다 — 자기 사이트 webp라 캔버스가 오염되지 않는다 */
+  function sheetImage(sh) {
+    if (!sh.imgSrc) return null;
+    if (sh.img && sh.img.naturalWidth) return sh.img;
+    if (!sh.imgTried) {
+      sh.imgTried = true;
+      var im = new Image();
+      im.onload = function () { sh.img = im; scheduleDraw(); };
+      im.onerror = function () { sh.img = null; };
+      im.src = sh.imgSrc + '?v=20261209a';
+    }
+    return (sh.img && sh.img.naturalWidth) ? sh.img : null;
+  }
 
   /* 지금 그리는 종이와 그 위 글자색 — drawBoard·drawCard 가 함께 본다 */
   var SHEET = SHEETS[0];
@@ -523,7 +581,7 @@
   }
 
   /* ─────────────── 상태 ─────────────── */
-  var state = { title: '교환 목록', comment: '', dir: 'want', chips: [], area: '', items: [], costumeOnly: false, sheet: 'lab' };
+  var state = { title: '교환 목록', comment: '', dir: 'want', chips: [], area: '', items: [], costumeOnly: false, sheet: '' };
   var uidSeq = 1;
 
   function newItem(entry) {
@@ -582,8 +640,8 @@
         ? data.chips.filter(function (id, i, arr) { return isChip(id) && arr.indexOf(id) === i; })
         : [];
       state.area = typeof data.area === 'string' ? data.area.slice(0, 10) : '';
-      /* 전체 배경 테마 — 예전 저장값에는 없으니 기본(오박사 연구소)으로 시작한다 */
-      state.sheet = normSheet(data.sheet);
+      /* 전체 배경 테마 — 마지막으로 뽑혔던 것만 저장해 둔다(들어올 때마다 새로 뽑는다) */
+      state.sheet = hasSheet(data.sheet) ? data.sheet : '';
       state.items = data.items.filter(function (it) {
         return it && it.dex && typeof it.name === 'string';
       }).map(function (it) {
@@ -1833,8 +1891,21 @@
     ctx.restore();
   }
 
-  /* 종이(캔버스 전체) 바탕 — 그라데이션 → 빛무리 → 패턴 → 워터마크 순서 */
+  /* 종이(캔버스 전체) 바탕 — 그라데이션 → 빛무리 → 패턴 → 워터마크 순서(그림 테마는 그림 한 장) */
   function paintSheet(ctx, W_, H, sh) {
+    /* 메가 3종 — 완성된 바닥 그림을 폭에 맞춰 깔고 남는 위아래는 같은 밤색으로 채운다.
+       그림 가장자리가 (2,3,10) 으로 거의 검정이라 이어 붙은 티가 나지 않는다. */
+    if (sh.imgSrc) {
+      ctx.fillStyle = sh.bg[0];
+      ctx.fillRect(0, 0, W_, H);
+      var pim = sheetImage(sh);
+      if (pim) {
+        var psc = W_ / pim.naturalWidth;
+        var pdh = Math.round(pim.naturalHeight * psc);
+        ctx.drawImage(pim, 0, Math.round((H - pdh) / 2), W_, pdh);
+      }
+      return;
+    }
     var bg = ctx.createLinearGradient(0, 0, W_ * 0.62, H);
     bg.addColorStop(0, sh.bg[0]);
     bg.addColorStop(0.48, sh.bg[1]);
@@ -1872,8 +1943,8 @@
   }
 
   function drawBoard(ctx, st, W_, H) {
-    /* 바탕 — 고른 종이 테마(오박사 연구소·스타더스트 나이트·포켓볼 클린) */
-    SHEET = sheetById(normSheet(st.sheet));
+    /* 바탕 — 이번에 뽑힌 종이 테마(메가 3종 · 오박사 연구소 · 스타더스트 나이트 · 포켓볼 클린) */
+    SHEET = sheetById(st.sheet);
     INK = SHEET.ink;
     paintSheet(ctx, W_, H, SHEET);
 
@@ -2231,13 +2302,34 @@
     if (areaWrap) areaWrap.classList.toggle('is-muted', state.chips.indexOf('area') < 0);
   }
 
-  /* 전체 배경 테마 버튼 — 지금 고른 것만 켜 두고 스크린리더에도 알린다 */
+  /* 전체 배경 테마 — 뽑힌 것의 이름표(예: 현재 배경 · 🔮 메가뮤츠 사이코)를 바로 바꿔 단다 */
   function renderSheets() {
-    $$('#tl-sheets .tl-sheet').forEach(function (b) {
-      var on = b.getAttribute('data-sheet') === state.sheet;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+    var sh = sheetById(state.sheet);
+    var nameEl = $('#tl-sheet-name');
+    if (!nameEl) return;
+    nameEl.textContent = sh.icon + ' ' + sh.label;
+    nameEl.setAttribute('data-sheet-id', sh.id);
+    var nowEl = $('#tl-sheet-now');
+    if (nowEl) nowEl.setAttribute('data-sheet-id', sh.id);
+  }
+
+  /* 뽑기 — 들어올 때(조용히)와 '다른 배경 뽑기' 버튼이 같이 쓴다 */
+  function rollSheet(silent) {
+    var next = drawSheet(state.sheet);
+    state.sheet = next.id;
+    sheetImage(next);
+    renderSheets();
+    if (!silent) {
+      var badge = $('#tl-sheet-now');
+      if (badge) {
+        badge.classList.remove('is-rolling');
+        void badge.offsetWidth; /* 애니메이션을 다시 시작하려고 레이아웃을 한 번 읽는다 */
+        badge.classList.add('is-rolling');
+      }
+      track('trade_sheet_roll', { theme: next.id });
+    }
+    scheduleDraw();
+    saveSoon();
   }
 
   function bind() {
@@ -2284,20 +2376,10 @@
       saveSoon();
     });
 
-    /* 전체 배경 테마 — 오박사 연구소 / 스타더스트 나이트 / 포켓볼 클린 */
-    var sheetsEl = $('#tl-sheets');
-    if (sheetsEl) {
-      sheetsEl.addEventListener('click', function (e) {
-        var btn = e.target.closest('.tl-sheet');
-        if (!btn) return;
-        var id = normSheet(btn.getAttribute('data-sheet'));
-        if (id === state.sheet) return;
-        state.sheet = id;
-        renderSheets();
-        scheduleDraw();
-        saveSoon();
-        track('trade_sheet_theme', { theme: id });
-      });
+    /* 전체 배경 테마 — 고정 버튼 없이 '다른 배경 뽑기' 하나뿐(누를 때마다 직전과 다른 테마) */
+    var rollBtn = $('#tl-sheet-roll');
+    if (rollBtn) {
+      rollBtn.addEventListener('click', function () { rollSheet(false); });
     }
 
     /* 원해요 / 드려요 */
@@ -2556,7 +2638,8 @@
 
     syncDir();
     renderChips();
-    renderSheets();
+    /* 들어올 때마다 여섯 중 하나를 새로 뽑는다 — 마지막에 뽑혔던 것과는 다른 테마 */
+    rollSheet(true);
     renderQuick();
     renderRows();
     render();

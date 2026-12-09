@@ -5,7 +5,10 @@
   1) 페이지가 콘솔 오류 없이 뜨는지 (데이터 파일 3종 로드 포함)
   2) 검색: '고글' → 파이리, '메가' → 리자몽 메가 X, '언노운' → 안농, '비비용' → 무늬, '의상' 칩
   3) 목록에 넣고 이로치·암컷·볼·배경·배지를 바꿨을 때 캔버스가 오염(CORS)되지 않는지
-  4) '저장 (PNG)' 로 실제 PNG 파일이 떨어지는지 (크기까지)
+  4) 전체 배경 테마 6종 랜덤 뽑기 — 고정 선택 버튼 없이 '🎲 다른 배경 뽑기' 하나뿐인지,
+     뽑을 때마다 직전과 다른 테마가 나오는지, 어두운 테마에서 제목 글씨가 읽히는지,
+     새로고침하면 다시 뽑히는지 (마지막으로 뽑힌 테마만 localStorage 에 남는지)
+  5) '저장 (PNG)' 로 실제 PNG 파일이 떨어지는지 (크기까지)
 
 사용:  python3 -m http.server 8123 &        (프로젝트 폴더에서)
        python3 tools/check_trade.py http://127.0.0.1:8123
@@ -259,51 +262,138 @@ def main():
         if taint != 'ok':
             fails.append('캔버스가 오염됨: %s' % taint)
 
-        # ── 전체 배경 테마 3종: 버튼·저장·바탕색이 실제로 바뀌는지 ──
-        sheets = page.evaluate("""() => {
-            const btns = Array.from(document.querySelectorAll('#tl-sheets .tl-sheet'));
-            const on = document.querySelector('#tl-sheets .tl-sheet.is-on');
+        # ── 전체 배경 테마 6종: UI는 '🎲 다른 배경 뽑기' 하나뿐(고정 선택 버튼 없음) ──
+        SHEET_IDS = ['megaAll', 'megaMewtwo', 'megaRayquaza', 'lab', 'night', 'clean']
+        ui = page.evaluate("""() => {
+            const btns = Array.from(document.querySelectorAll('#tl-sheets button'));
+            const badge = document.querySelector('#tl-sheet-now');
             return {
-                ids: btns.map(b => b.getAttribute('data-sheet')),
-                on: on ? on.getAttribute('data-sheet') : '',
-                art: performance.getEntriesByType('resource')
-                    .filter(e => e.name.indexOf('trade-sheet-obaksa') >= 0).length
+                fixed: document.querySelectorAll('#tl-sheets [data-sheet]').length,
+                btns: btns.map(b => b.textContent.replace(/\\s+/g, ' ').trim()),
+                label: (document.querySelector('#tl-sheet-name') || {}).textContent || '',
+                id: badge ? badge.getAttribute('data-sheet-id') : ''
             };
         }""")
-        print('배경 테마 버튼:', sheets)
-        if sheets['ids'] != ['lab', 'night', 'clean']:
-            fails.append('배경 테마 버튼이 3종이 아님: %s' % sheets['ids'])
-        if sheets['art'] < 1:
-            fails.append('오박사 워터마크 그림을 받지 못함')
+        print('랜덤 뽑기 UI:', ui)
+        if ui['fixed'] != 0:
+            fails.append('고정 테마 버튼이 남아 있음: %s개' % ui['fixed'])
+        if len(ui['btns']) != 1 or '다른 배경 뽑기' not in ui['btns'][0]:
+            fails.append('뽑기 버튼이 하나가 아님: %s' % ui['btns'])
+        if ui['id'] not in SHEET_IDS or not ui['label'].strip():
+            fails.append('들어왔을 때 뽑힌 테마 이름표가 없음: %s' % ui)
 
-        def board_lum():
+        # 40번 뽑기 — 여섯 안에서만, 직전과 다르게, 여섯이 다 한 번씩은 나오는지
+        page.evaluate("() => { if (performance.setResourceTimingBufferSize) performance.setResourceTimingBufferSize(1000); }")
+        series = page.evaluate("""() => {
+            const badge = document.querySelector('#tl-sheet-now');
+            const name = document.querySelector('#tl-sheet-name');
+            const btn = document.querySelector('#tl-sheet-roll');
+            const out = [];
+            for (let i = 0; i < 40; i++) {
+                btn.click();
+                out.push([badge.getAttribute('data-sheet-id'), name.textContent.trim()]);
+            }
+            return out;
+        }""")
+        ids = [r[0] for r in series]
+        print('뽑기 40회:', ids[:14], '…')
+        if any(i not in SHEET_IDS for i in ids):
+            fails.append('여섯 밖의 테마가 나옴: %s' % sorted(set(ids)))
+        if any(ids[i] == ids[i - 1] for i in range(1, len(ids))):
+            fails.append('직전과 같은 테마가 연달아 나옴: %s' % ids)
+        missing = [i for i in SHEET_IDS if i not in ids]
+        if missing:
+            fails.append('40회 안에 한 번도 안 나온 테마: %s' % missing)
+        if any(not r[1] or r[1] == r[0] for r in series):
+            fails.append('이름표 글자가 비었음: %s' % series[:3])
+        page.wait_for_timeout(1500)   # 바닥 그림(webp)은 뽑힌 뒤에 비동기로 받는다
+        loaded = page.evaluate("""() => performance.getEntriesByType('resource')
+            .filter(e => e.name.indexOf('trade-sheet-mega') >= 0)
+            .map(e => e.name.split('/').pop().split('?')[0])""")
+        print('받은 바닥 그림:', sorted(set(loaded)))
+        for f in ('trade-sheet-mega-allstars.webp', 'trade-sheet-mega-mewtwo.webp',
+                  'trade-sheet-mega-rayquaza.webp'):
+            if f not in loaded:
+                fails.append('바닥 그림을 받지 못함: %s' % f)
+        page.wait_for_timeout(600)
+        saved_sheet = page.evaluate("() => (JSON.parse(localStorage.getItem('pgoTradeList.v1') || '{}').sheet) || ''")
+        print('저장된 마지막 테마:', saved_sheet, '/ 화면:', ids[-1])
+        if saved_sheet != ids[-1]:
+            fails.append('마지막으로 뽑힌 테마만 저장되지 않음: %s ≠ %s' % (saved_sheet, ids[-1]))
+
+        def roll_to(want):
+            hit = page.evaluate("""(want) => {
+                const badge = document.querySelector('#tl-sheet-now');
+                const btn = document.querySelector('#tl-sheet-roll');
+                for (let i = 0; i < 80; i++) {
+                    if (badge.getAttribute('data-sheet-id') === want) return true;
+                    btn.click();
+                }
+                return badge.getAttribute('data-sheet-id') === want;
+            }""", want)
+            page.wait_for_timeout(900)
+            return hit
+
+        def board_probe():
             return page.evaluate("""() => {
                 const c = document.querySelector('#tl-canvas');
-                const d = c.getContext('2d').getImageData(8, c.height - 8, 1, 1).data;
-                return Math.round((d[0] + d[1] + d[2]) / 3);
+                const cx = c.getContext('2d');
+                const corner = cx.getImageData(8, c.height - 8, 1, 1).data;
+                const t = cx.getImageData(52, 48, 640, 60).data;
+                let mn = 255, mx = 0;
+                for (let i = 0; i < t.length; i += 4) {
+                    const l = (t[i] + t[i + 1] + t[i + 2]) / 3;
+                    if (l < mn) mn = l;
+                    if (l > mx) mx = l;
+                }
+                let data = 'ok';
+                try { data = c.toDataURL('image/png').length > 1000 ? 'ok' : 'short'; }
+                catch (e) { data = 'tainted:' + e.name; }
+                return {
+                    lum: Math.round((corner[0] + corner[1] + corner[2]) / 3),
+                    inkMin: Math.round(mn), inkMax: Math.round(mx), data: data
+                };
             }""")
 
-        lum_lab = board_lum()
-        page.evaluate("() => document.querySelector('#tl-sheets [data-sheet=\"night\"]').click()")
-        page.wait_for_timeout(500)
-        lum_night = board_lum()
-        saved_sheet = page.evaluate("() => (JSON.parse(localStorage.getItem('pgoTradeList.v1') || '{}').sheet) || ''")
-        print('바탕 밝기 — 연구소 %s / 나이트 %s / 저장값 %s' % (lum_lab, lum_night, saved_sheet))
-        if lum_lab < 200:
-            fails.append('오박사 연구소 바탕이 밝지 않음: %s' % lum_lab)
-        if lum_night > 90:
-            fails.append('스타더스트 나이트 바탕이 어둡지 않음: %s' % lum_night)
-        if saved_sheet != 'night':
-            fails.append('배경 테마가 저장되지 않음: %s' % saved_sheet)
+        # 테마마다: 어두운 테마는 바탕이 어둡게, 제목 글씨는 어느 쪽이든 대비가 서게, 캔버스는 안 오염
+        for want, dark in (('megaAll', True), ('megaMewtwo', True), ('megaRayquaza', True),
+                           ('night', True), ('lab', False), ('clean', False)):
+            if not roll_to(want):
+                fails.append('뽑기로 %s 를 만나지 못함' % want)
+                continue
+            pr = board_probe()
+            print('%-12s 바탕 %3d · 제목 밝기 %3d~%3d · 캔버스 %s' %
+                  (want, pr['lum'], pr['inkMin'], pr['inkMax'], pr['data']))
+            if dark and pr['lum'] > 90:
+                fails.append('%s 바탕이 어둡지 않음: %s' % (want, pr['lum']))
+            if (not dark) and pr['lum'] < 200:
+                fails.append('%s 바탕이 밝지 않음: %s' % (want, pr['lum']))
+            if pr['inkMax'] - pr['inkMin'] < 120:
+                fails.append('%s 제목 글씨 대비가 모자람: %s' % (want, pr))
+            if pr['data'] != 'ok':
+                fails.append('%s 에서 캔버스가 오염됨: %s' % (want, pr['data']))
 
-        page.evaluate("() => document.querySelector('#tl-sheets [data-sheet=\"clean\"]').click()")
-        page.wait_for_timeout(400)
-        lum_clean = board_lum()
-        page.evaluate("() => document.querySelector('#tl-sheets [data-sheet=\"lab\"]').click()")
-        page.wait_for_timeout(400)
-        print('포켓볼 클린 바탕 밝기:', lum_clean)
-        if lum_clean < 220:
-            fails.append('포켓볼 클린 바탕이 밝지 않음: %s' % lum_clean)
+        # 새로고침해도 여섯 중 하나가 다시 뽑히는지 (직전에 보고 있던 테마와 다른 테마)
+        before = page.evaluate("() => document.querySelector('#tl-sheet-now').getAttribute('data-sheet-id')")
+        page.reload(wait_until='networkidle')
+        page.wait_for_timeout(900)
+        again = page.evaluate("""() => {
+            const badge = document.querySelector('#tl-sheet-now');
+            return {
+                id: badge ? badge.getAttribute('data-sheet-id') : '',
+                label: (document.querySelector('#tl-sheet-name') || {}).textContent || '',
+                stored: (JSON.parse(localStorage.getItem('pgoTradeList.v1') || '{}').sheet) || ''
+            };
+        }""")
+        print('새로고침 뒤:', again)
+        if again['id'] not in SHEET_IDS or not again['label'].strip():
+            fails.append('새로고침 뒤 뽑힌 테마가 없음: %s' % again)
+        if again['id'] == before:
+            fails.append('새로고침해도 직전 테마 그대로: %s (직전 %s)' % (again['id'], before))
+
+        # PNG 는 메가 테마(그림 바닥) 위에서 떠 본다 — 그림이 섞여도 저장이 되는지
+        roll_to('megaMewtwo')
+        page.wait_for_timeout(500)
 
         # 실제 PNG 저장
         try:
