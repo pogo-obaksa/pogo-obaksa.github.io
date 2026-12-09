@@ -65,6 +65,67 @@
     return themeById(key) ? key : '';
   }
 
+  /* ───────── 전체 배경(교환표 종이) 3종 ─────────
+     카드 한 장 한 장의 배경(THEMES)과 달리, 이미지 전체 바닥에 까는 테마다.
+     목록 설정에서 한 번 고르면 제목·카드·코멘트가 모두 그 위에 얹힌다.
+       lab   오박사 연구소(기본) — 연한 라벤더 종이 + 연구소 모눈 + 오박사 워터마크
+       night 스타더스트 나이트 — 남색 밤하늘 + 별빛 + 은은한 오박사
+       clean 포켓볼 클린 — 거의 흰 종이 + 아주 옅은 몬스터볼 선
+     ink 는 종이 위에 바로 그리는 글자색(제목·카드 이름·메모). 어두운 테마에서는 밝은 색으로
+     바꿔야 이름이 읽힌다. rule·foot 은 구분선 색의 앞부분(rgba 문자열)이다. */
+  var SHEETS = [
+    {
+      id: 'lab', label: '오박사 연구소', tone: '은은한 워터마크 · 연구소 모눈',
+      bg: ['#F6F4FE', '#FBFAFF', '#F4F1FE'],
+      glow: ['rgba(214,206,255,.55)', 'rgba(223,231,255,.62)'],
+      grid: 'rgba(104,96,190,.052)', gridStrong: 'rgba(104,96,190,.085)',
+      ball: 'rgba(96,88,178,.075)',
+      obaksa: { color: '#4A43A8', alpha: 0.085 },
+      balls: [[1.02, -0.06, 0.20], [0.0, 0.52, 0.10], [-0.03, 1.02, 0.20]],
+      ink: {
+        title: '#23224A', count: '#5B5FD6', empty: '#7B78A8', name: '#1E2040', memo: '#5A63D8',
+        rule: 'rgba(150,140,210,', foot: 'rgba(150,140,210,'
+      }
+    },
+    {
+      id: 'night', label: '스타더스트 나이트', tone: '남색 밤하늘 · 별빛',
+      bg: ['#101534', '#171D46', '#1E2555'],
+      glow: ['rgba(96,104,220,.40)', 'rgba(126,88,196,.34)'],
+      grid: 'rgba(178,190,255,.045)', gridStrong: 'rgba(178,190,255,.07)',
+      ball: 'rgba(190,202,255,.10)',
+      obaksa: { color: '#CBD6FF', alpha: 0.10 },
+      balls: [[1.04, -0.04, 0.17], [0.01, 0.66, 0.09]],
+      ink: {
+        title: '#F3F4FF', count: '#AEB7FF', empty: '#98A1D4', name: '#EFF1FF', memo: '#A9B6FF',
+        rule: 'rgba(178,190,255,', foot: 'rgba(178,190,255,'
+      }
+    },
+    {
+      id: 'clean', label: '포켓볼 클린', tone: '밝고 미니멀 · 몬스터볼 선',
+      bg: ['#FFFFFF', '#FBFCFE', '#F4F7FB'],
+      glow: ['rgba(228,234,246,.72)', 'rgba(232,238,250,.78)'],
+      grid: 'rgba(120,132,168,.032)', gridStrong: 'rgba(120,132,168,.052)',
+      ball: 'rgba(120,132,168,.085)',
+      obaksa: null,
+      balls: [[0.88, 0.24, 0.30]],
+      ink: {
+        title: '#20243C', count: '#4C5578', empty: '#8A90A8', name: '#1D2136', memo: '#4C5578',
+        rule: 'rgba(140,150,180,', foot: 'rgba(140,150,180,'
+      }
+    }
+  ];
+
+  function sheetById(id) {
+    for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].id === id) return SHEETS[i];
+    return SHEETS[0];
+  }
+
+  function normSheet(id) { return sheetById(String(id == null ? '' : id)).id; }
+
+  /* 지금 그리는 종이와 그 위 글자색 — drawBoard·drawCard 가 함께 본다 */
+  var SHEET = SHEETS[0];
+  var INK = SHEET.ink;
+
   /* 카드 왼쪽 위 미니 배지 — 그림만 보고도 바로 구분되게 */
   var MARKS = [
     { id: '', label: '배지 없음' },
@@ -462,7 +523,7 @@
   }
 
   /* ─────────────── 상태 ─────────────── */
-  var state = { title: '교환 목록', comment: '', dir: 'want', chips: [], area: '', items: [], costumeOnly: false };
+  var state = { title: '교환 목록', comment: '', dir: 'want', chips: [], area: '', items: [], costumeOnly: false, sheet: 'lab' };
   var uidSeq = 1;
 
   function newItem(entry) {
@@ -495,7 +556,7 @@
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         v: 1, title: state.title, comment: state.comment, dir: state.dir,
-        chips: state.chips, area: state.area, items: state.items
+        chips: state.chips, area: state.area, items: state.items, sheet: state.sheet
       }));
     } catch (e) { /* 저장 공간이 막혀도 화면은 계속 쓴다 */ }
   }
@@ -521,6 +582,8 @@
         ? data.chips.filter(function (id, i, arr) { return isChip(id) && arr.indexOf(id) === i; })
         : [];
       state.area = typeof data.area === 'string' ? data.area.slice(0, 10) : '';
+      /* 전체 배경 테마 — 예전 저장값에는 없으니 기본(오박사 연구소)으로 시작한다 */
+      state.sheet = normSheet(data.sheet);
       state.items = data.items.filter(function (it) {
         return it && it.dex && typeof it.name === 'string';
       }).map(function (it) {
@@ -1334,8 +1397,8 @@
     /* 알약 옆 구분선 — 오른쪽으로 갈수록 옅어지게 */
     var lineY = top + 22;
     var grad = ctx.createLinearGradient(PAD + pw + 18, 0, W - PAD, 0);
-    grad.addColorStop(0, 'rgba(150,140,210,.55)');
-    grad.addColorStop(1, 'rgba(150,140,210,0)');
+    grad.addColorStop(0, INK.rule + '.55)');
+    grad.addColorStop(1, INK.rule + '0)');
     ctx.strokeStyle = grad;
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -1532,15 +1595,15 @@
     ctx.font = font(20, 800);
     if (ctx.measureText(full).width <= nameMax) {
       shrinkFit(ctx, full, nameMax, [20, 18, 16, 15, 14], 800);
-      ctx.fillStyle = '#1E2040';
+      ctx.fillStyle = INK.name;
       ctx.fillText(fitText(ctx, full, nameMax), x + CARD / 2, nameY);
     } else {
       shrinkFit(ctx, head, nameMax, [20, 18, 17, 16], 800);
-      ctx.fillStyle = '#1E2040';
+      ctx.fillStyle = INK.name;
       ctx.fillText(fitText(ctx, head, nameMax), x + CARD / 2, nameY - 8);
       if (detail) {
         shrinkFit(ctx, detail, nameMax, [14.5, 13.5, 12.5, 11.5], 700);
-        ctx.fillStyle = '#5A63D8';
+        ctx.fillStyle = INK.memo;
         ctx.fillText(fitText(ctx, detail, nameMax), x + CARD / 2, nameY + 11);
       }
     }
@@ -1549,7 +1612,7 @@
     var memo = String(it.memo || '').trim();
     if (memo) {
       ctx.font = font(14.5, 600);
-      ctx.fillStyle = '#5A63D8';
+      ctx.fillStyle = INK.memo;
       ctx.fillText(fitText(ctx, memo, CARD + 8), x + CARD / 2, y + CARD + NAME_GAP + MEMO_GAP + 2);
     }
     ctx.textAlign = 'left';
@@ -1610,26 +1673,209 @@
     return y + h;
   }
 
-  function drawBoard(ctx, st, W_, H) {
-    /* 바탕 — 연한 라벤더 그라데이션 보드 */
-    var bg = ctx.createLinearGradient(0, 0, W_ * 0.65, H);
-    bg.addColorStop(0, '#F5F3FE');
-    bg.addColorStop(0.45, '#FBFAFF');
-    bg.addColorStop(1, '#F7F5FF');
+  /* ───────── 오박사 워터마크 (assets/trade-sheet-obaksa.png) ─────────
+     사이트 안에서 받는 그림이라 캔버스가 오염되지 않는다(내보내기 안전).
+     그림은 흰색 + 알파로 구워 두었으니(source-in) 테마 색을 입혀 쓴다.
+     tools/make_trade_sheet_obaksa.py 가 og-obaksa.jpg 에서 선만 추려 굽는다. */
+  var sheetArt = { img: null, tried: false };
+  var sheetTint = {};
+
+  function loadSheetArt() {
+    if (sheetArt.tried) return;
+    sheetArt.tried = true;
+    var im = new Image();
+    im.onload = function () { sheetArt.img = im; sheetTint = {}; scheduleDraw(); };
+    im.onerror = function () { sheetArt.img = null; };
+    im.src = 'assets/trade-sheet-obaksa.png?v=20261209a';
+  }
+
+  function tintedSheetArt(color) {
+    var im = sheetArt.img;
+    if (!im || !im.naturalWidth) return null;
+    if (sheetTint[color]) return sheetTint[color];
+    var cv = document.createElement('canvas');
+    cv.width = im.naturalWidth;
+    cv.height = im.naturalHeight;
+    var cx = cv.getContext('2d');
+    cx.drawImage(im, 0, 0);
+    cx.globalCompositeOperation = 'source-in';
+    cx.fillStyle = color;
+    cx.fillRect(0, 0, cv.width, cv.height);
+    sheetTint[color] = cv;
+    return cv;
+  }
+
+  /* 오른 아래에 살짝 걸치게 — 카드·글씨를 가리지 않고 종이 결처럼만 남는다 */
+  function drawSheetObaksa(ctx, W_, H, spec) {
+    if (!spec) return;
+    var art = tintedSheetArt(spec.color);
+    if (!art) return;
+    var hgt = Math.min(H * 0.46, W_ * 0.60);
+    var wdr = art.width / art.height;
+    ctx.save();
+    ctx.globalAlpha = spec.alpha;
+    ctx.drawImage(art, W_ - hgt * wdr * 0.92, H - hgt * 0.96, hgt * wdr, hgt);
+    ctx.restore();
+  }
+
+  /* 연구소 모눈 — 1px 선을 아주 옅게, 네 칸마다 한 줄만 조금 진하게(모눈종이 느낌) */
+  function drawSheetGrid(ctx, W_, H, step, sh) {
+    var i, x, y;
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = sh.grid;
+    ctx.beginPath();
+    for (x = step; x < W_; x += step) {
+      var px = Math.round(x) + 0.5;
+      ctx.moveTo(px, 0);
+      ctx.lineTo(px, H);
+    }
+    for (y = step; y < H; y += step) {
+      var py = Math.round(y) + 0.5;
+      ctx.moveTo(0, py);
+      ctx.lineTo(W_, py);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = sh.gridStrong;
+    ctx.beginPath();
+    for (x = step * 4; x < W_; x += step * 4) {
+      var qx = Math.round(x) + 0.5;
+      ctx.moveTo(qx, 0);
+      ctx.lineTo(qx, H);
+    }
+    for (y = step * 4; y < H; y += step * 4) {
+      var qy = Math.round(y) + 0.5;
+      ctx.moveTo(0, qy);
+      ctx.lineTo(W_, qy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* 몬스터볼 외곽선 — 가운데 원 + 가로 띠까지, 아주 옅게 */
+  function drawSheetBalls(ctx, W_, H, sh) {
+    (sh.balls || []).forEach(function (b) {
+      var r = b[2] * W_;
+      var cx = b[0] * W_;
+      var cy = b[1] * H;
+      ctx.save();
+      ctx.strokeStyle = sh.ball;
+      ctx.lineWidth = Math.max(1.6, r * 0.022);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - r, cy);
+      ctx.lineTo(cx + r, cy);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.30, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  /* 밤하늘 별 — 자리·크기는 한 번만 뽑아 두고(같은 그림이 매번 나오게) 비율로 깐다 */
+  var STARS = (function () {
+    var s = 20261209;
+    function rnd() {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967296;
+    }
+    var out = [];
+    for (var i = 0; i < 210; i++) {
+      out.push({ x: rnd(), y: rnd(), r: 0.7 + rnd() * 1.5, a: 0.16 + rnd() * 0.5, big: false });
+    }
+    for (var j = 0; j < 14; j++) {
+      out.push({ x: rnd(), y: rnd(), r: 2.2 + rnd() * 1.8, a: 0.5 + rnd() * 0.42, big: true });
+    }
+    return out;
+  })();
+
+  function drawSheetStars(ctx, W_, H) {
+    ctx.save();
+    for (var i = 0; i < STARS.length; i++) {
+      var st = STARS[i];
+      var cx = st.x * W_;
+      var cy = st.y * H;
+      if (st.big) {
+        ctx.globalAlpha = st.a;
+        sparkle(ctx, cx, cy, st.r * 1.5, '#EAF0FF');
+      } else {
+        ctx.globalAlpha = st.a;
+        ctx.fillStyle = '#DCE4FF';
+        ctx.beginPath();
+        ctx.arc(cx, cy, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  /* 연구소 종이 네 귀의 짧은 십자 눈금 — 인쇄소 교정지 같은 느낌 */
+  function drawSheetCorners(ctx, W_, H, sh) {
+    var m = 22;
+    var len = 16;
+    ctx.save();
+    ctx.strokeStyle = sh.ball;
+    ctx.lineWidth = 1.2;
+    [[m, m, 1, 1], [W_ - m, m, -1, 1], [m, H - m, 1, -1], [W_ - m, H - m, -1, -1]].forEach(function (c) {
+      var x = c[0];
+      var y = c[1];
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + len * c[2], y);
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y + len * c[3]);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  /* 종이(캔버스 전체) 바탕 — 그라데이션 → 빛무리 → 패턴 → 워터마크 순서 */
+  function paintSheet(ctx, W_, H, sh) {
+    var bg = ctx.createLinearGradient(0, 0, W_ * 0.62, H);
+    bg.addColorStop(0, sh.bg[0]);
+    bg.addColorStop(0.48, sh.bg[1]);
+    bg.addColorStop(1, sh.bg[2]);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W_, H);
 
-    var blob = ctx.createRadialGradient(PAD + 90, PAD + 40, 10, PAD + 90, PAD + 40, 520);
-    blob.addColorStop(0, 'rgba(214,206,255,.55)');
-    blob.addColorStop(1, 'rgba(214,206,255,0)');
-    ctx.fillStyle = blob;
+    var g1 = ctx.createRadialGradient(PAD + 90, PAD + 40, 10, PAD + 90, PAD + 40, 520);
+    g1.addColorStop(0, sh.glow[0]);
+    g1.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g1;
     ctx.fillRect(0, 0, W_, H);
 
-    var blob2 = ctx.createRadialGradient(W_ - 60, H - 90, 10, W_ - 60, H - 90, 480);
-    blob2.addColorStop(0, 'rgba(223,231,255,.6)');
-    blob2.addColorStop(1, 'rgba(223,231,255,0)');
-    ctx.fillStyle = blob2;
+    var g2 = ctx.createRadialGradient(W_ - 60, H - 90, 10, W_ - 60, H - 90, 520);
+    g2.addColorStop(0, sh.glow[1]);
+    g2.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g2;
     ctx.fillRect(0, 0, W_, H);
+
+    if (sh.id === 'night') {
+      drawSheetStars(ctx, W_, H);
+      drawSheetGrid(ctx, W_, H, 48, sh);
+      drawSheetBalls(ctx, W_, H, sh);
+      drawSheetObaksa(ctx, W_, H, sh.obaksa);
+    } else if (sh.id === 'clean') {
+      drawSheetGrid(ctx, W_, H, 64, sh);
+      drawSheetBalls(ctx, W_, H, sh);
+      drawSheetCorners(ctx, W_, H, sh);
+    } else {
+      drawSheetGrid(ctx, W_, H, 46, sh);
+      drawSheetBalls(ctx, W_, H, sh);
+      drawSheetObaksa(ctx, W_, H, sh.obaksa);
+      drawSheetCorners(ctx, W_, H, sh);
+    }
+  }
+
+  function drawBoard(ctx, st, W_, H) {
+    /* 바탕 — 고른 종이 테마(오박사 연구소·스타더스트 나이트·포켓볼 클린) */
+    SHEET = sheetById(normSheet(st.sheet));
+    INK = SHEET.ink;
+    paintSheet(ctx, W_, H, SHEET);
 
     /* 헤더 — 제목 + 카운트 */
     var y = PAD;
@@ -1637,7 +1883,7 @@
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     shrinkFit(ctx, title, W_ - PAD * 2 - 260, [52, 46, 40, 34], 800);
-    ctx.fillStyle = '#23224A';
+    ctx.fillStyle = INK.title;
     ctx.fillText(fitText(ctx, title, W_ - PAD * 2 - 260), PAD, y + 52);
 
     var want = 0;
@@ -1645,7 +1891,7 @@
     st.items.forEach(function (it) { if (it.dir === 'want') want += 1; else offer += 1; });
     ctx.font = font(23, 700);
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#5B5FD6';
+    ctx.fillStyle = INK.count;
     ctx.fillText('원해요 ' + want + ' · 드려요 ' + offer, W_ - PAD, y + 46);
     ctx.textAlign = 'left';
 
@@ -1659,7 +1905,7 @@
     var any = want + offer > 0;
     if (!any) {
       ctx.font = font(24, 700);
-      ctx.fillStyle = '#7B78A8';
+      ctx.fillStyle = INK.empty;
       ctx.textAlign = 'center';
       ctx.fillText('포켓몬을 넣으면 여기에 카드가 깔린단다', W_ / 2, y + 90);
       ctx.textAlign = 'left';
@@ -1731,8 +1977,8 @@
     }
 
     var lg = ctx.createLinearGradient(PAD + 40, 0, cx - pw / 2 - 18, 0);
-    lg.addColorStop(0, 'rgba(150,140,210,0)');
-    lg.addColorStop(1, 'rgba(150,140,210,.5)');
+    lg.addColorStop(0, INK.foot + '0)');
+    lg.addColorStop(1, INK.foot + '.5)');
     ctx.strokeStyle = lg;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -1741,8 +1987,8 @@
     ctx.stroke();
 
     var rg = ctx.createLinearGradient(cx + pw / 2 + 18, 0, W_ - PAD - 40, 0);
-    rg.addColorStop(0, 'rgba(150,140,210,.5)');
-    rg.addColorStop(1, 'rgba(150,140,210,0)');
+    rg.addColorStop(0, INK.foot + '.5)');
+    rg.addColorStop(1, INK.foot + '0)');
     ctx.strokeStyle = rg;
     ctx.beginPath();
     ctx.moveTo(cx + pw / 2 + 18, pillY + pillH / 2);
@@ -1985,6 +2231,15 @@
     if (areaWrap) areaWrap.classList.toggle('is-muted', state.chips.indexOf('area') < 0);
   }
 
+  /* 전체 배경 테마 버튼 — 지금 고른 것만 켜 두고 스크린리더에도 알린다 */
+  function renderSheets() {
+    $$('#tl-sheets .tl-sheet').forEach(function (b) {
+      var on = b.getAttribute('data-sheet') === state.sheet;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function bind() {
     /* 제목·코멘트 */
     var titleEl = $('#tl-title');
@@ -2018,8 +2273,7 @@
     });
 
     var areaEl = $('#tl-area');
-    areaEl.value = state.area;
-    areaEl.addEventListener('input', function () {
+    areaEl.value = state.area;    areaEl.addEventListener('input', function () {
       state.area = areaEl.value.slice(0, 10);
       /* 지역을 적기 시작하면 직거래 칩도 자동으로 켜 준다 */
       if (state.area.trim() && state.chips.indexOf('area') < 0) {
@@ -2029,6 +2283,22 @@
       scheduleDraw();
       saveSoon();
     });
+
+    /* 전체 배경 테마 — 오박사 연구소 / 스타더스트 나이트 / 포켓볼 클린 */
+    var sheetsEl = $('#tl-sheets');
+    if (sheetsEl) {
+      sheetsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.tl-sheet');
+        if (!btn) return;
+        var id = normSheet(btn.getAttribute('data-sheet'));
+        if (id === state.sheet) return;
+        state.sheet = id;
+        renderSheets();
+        scheduleDraw();
+        saveSoon();
+        track('trade_sheet_theme', { theme: id });
+      });
+    }
 
     /* 원해요 / 드려요 */
     $$('#tl-dir .seg').forEach(function (btn) {
@@ -2273,6 +2543,7 @@
     bind();
     buildPicker();
     bindThumbFallback();
+    loadSheetArt();
 
     if (window.HUB_POKEDEX) {
       $('#tl-add-hint').textContent =
@@ -2285,6 +2556,7 @@
 
     syncDir();
     renderChips();
+    renderSheets();
     renderQuick();
     renderRows();
     render();

@@ -259,6 +259,52 @@ def main():
         if taint != 'ok':
             fails.append('캔버스가 오염됨: %s' % taint)
 
+        # ── 전체 배경 테마 3종: 버튼·저장·바탕색이 실제로 바뀌는지 ──
+        sheets = page.evaluate("""() => {
+            const btns = Array.from(document.querySelectorAll('#tl-sheets .tl-sheet'));
+            const on = document.querySelector('#tl-sheets .tl-sheet.is-on');
+            return {
+                ids: btns.map(b => b.getAttribute('data-sheet')),
+                on: on ? on.getAttribute('data-sheet') : '',
+                art: performance.getEntriesByType('resource')
+                    .filter(e => e.name.indexOf('trade-sheet-obaksa') >= 0).length
+            };
+        }""")
+        print('배경 테마 버튼:', sheets)
+        if sheets['ids'] != ['lab', 'night', 'clean']:
+            fails.append('배경 테마 버튼이 3종이 아님: %s' % sheets['ids'])
+        if sheets['art'] < 1:
+            fails.append('오박사 워터마크 그림을 받지 못함')
+
+        def board_lum():
+            return page.evaluate("""() => {
+                const c = document.querySelector('#tl-canvas');
+                const d = c.getContext('2d').getImageData(8, c.height - 8, 1, 1).data;
+                return Math.round((d[0] + d[1] + d[2]) / 3);
+            }""")
+
+        lum_lab = board_lum()
+        page.evaluate("() => document.querySelector('#tl-sheets [data-sheet=\"night\"]').click()")
+        page.wait_for_timeout(500)
+        lum_night = board_lum()
+        saved_sheet = page.evaluate("() => (JSON.parse(localStorage.getItem('pgoTradeList.v1') || '{}').sheet) || ''")
+        print('바탕 밝기 — 연구소 %s / 나이트 %s / 저장값 %s' % (lum_lab, lum_night, saved_sheet))
+        if lum_lab < 200:
+            fails.append('오박사 연구소 바탕이 밝지 않음: %s' % lum_lab)
+        if lum_night > 90:
+            fails.append('스타더스트 나이트 바탕이 어둡지 않음: %s' % lum_night)
+        if saved_sheet != 'night':
+            fails.append('배경 테마가 저장되지 않음: %s' % saved_sheet)
+
+        page.evaluate("() => document.querySelector('#tl-sheets [data-sheet=\"clean\"]').click()")
+        page.wait_for_timeout(400)
+        lum_clean = board_lum()
+        page.evaluate("() => document.querySelector('#tl-sheets [data-sheet=\"lab\"]').click()")
+        page.wait_for_timeout(400)
+        print('포켓볼 클린 바탕 밝기:', lum_clean)
+        if lum_clean < 220:
+            fails.append('포켓볼 클린 바탕이 밝지 않음: %s' % lum_clean)
+
         # 실제 PNG 저장
         try:
             with page.expect_download(timeout=30000) as dl:

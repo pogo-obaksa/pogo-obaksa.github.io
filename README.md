@@ -156,6 +156,21 @@ python3 tools/build_trade_forms.py --check        # 규칙 검사(이름 겹침�
 - 배경의 `ch`(그림이 있는 높이 비율)·`dark`·`tint` 는 스크립트가 그림을 재서 채웁니다. 같은 스크립트가 배경 고르기 판에 쓸 썸네일 `assets/trade-bg/{id}.webp`(256px, 75장 약 660KB)도 함께 굽고, `data/trade-themes.js` 의 `t` 에 그 경로를 넣습니다 — 배경을 새로 넣으면 썸네일까지 같이 커밋하세요(`--check` 가 빠진 썸네일을 잡습니다).
 - 캐시는 `tools/cache/` 에 남습니다(아이콘 목록 JSON · 배경 PNG). `--refresh` 없이 돌리면 캐시로만 다시 굽습니다.
 
+### 전체 배경(교환표 종이) 테마 · 오박사 워터마크
+
+PNG 바닥 전체에 까는 테마 3종(`오박사 연구소`·`스타더스트 나이트`·`포켓볼 클린`)은 `js/trade.js` 의 `SHEETS` 에 있습니다.
+테마마다 바탕 그라데이션·모눈·별·몬스터볼 선·글자색(`ink`)을 함께 들고 있어서, 어두운 밤 테마에서도 제목과 카드 이름이 읽힙니다.
+오박사 워터마크 그림은 `assets/trade-sheet-obaksa.png` 이고, 저장소가 이미 쓰는 오박사 일러스트(`assets/og-obaksa.jpg`)에서
+선만 추려 흰색+알파로 굽습니다 — 테마 색은 브라우저가 `source-in` 으로 입히므로 그림 한 장이면 됩니다.
+
+```bash
+python3 tools/make_trade_sheet_obaksa.py   # assets/trade-sheet-obaksa.png 다시 굽기
+```
+
+같은 사이트 안의 그림이라 캔버스가 오염되지 않습니다(`toDataURL`·`getImageData` 그대로).
+워터마크는 `globalAlpha` 0.085(연구소)·0.10(나이트)로만 깔아 글씨 가독성을 해치지 않습니다.
+
+
 ## 이미지(스프라이트·일러스트) 호스트
 
 포켓몬 이미지는 모두 같은 저장소(PokeAPI/sprites)에서 받아 오는데, 국내 PC 네트워크에서
