@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261209a">
+<link rel="stylesheet" href="styles.css?v=20261209b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -220,7 +220,7 @@
     <ol class="tl-help-list">
       <li><strong>1,024종 + 폼 395종 + 의상 322종</strong> — 한글 이름으로 찾고, 목록에 넣은 뒤 카드마다 <strong>이로치 ✨ · 암컷 ♀ · 잡은 볼 · 스페셜 배경 · 배지 · 한 줄 메모</strong>를 고르면 된단다. ‘메가’, ‘언노운’, ‘비비용’, ‘고글 2026’처럼 폼·의상 이름으로도 찾아진다.</li>
       <li><strong>메가진화·합체·특수 폼</strong> — 메가진화(메가 X·Y·원시회귀 포함), 거다이맥스·무한다이맥스, 디아루가·펄기아·기라티나 오리진폼, 큐레무 블랙·화이트, 네크로즈마 황혼의 갈기·새벽의 날개, 안농(언노운) A~Z·!·?, 비비용 무늬 20종, 아르세우스 타입 17종처럼 게임에 있는 폼을 거의 다 담았단다. 그림은 그 폼의 실제 인게임 아이콘을 쓴단다.</li>
-      <li><strong>의상(코스튬)</strong> — 할로윈·홀리데이·고페스트·GO투어·WCS·새해·꽃관처럼 옷을 입은 포켓몬은 ‘포켓몬 넣기’ 아래 <strong>👕 의상(코스튬)</strong> 칩을 누르면 한 번에 모아 볼 수 있단다. 이름에 ‘의상’·‘할로윈’·‘고글’을 쳐도 찾아지고, 카드에는 <strong>파이리 (고글 2026)</strong>·<strong>꼬부기 (여름 2018 · 선글라스)</strong>처럼 의상 이름이 붙고 그림 아래에 작은 <strong>‘의상’ 알약</strong>이 찍힌단다.</li>
+      <li><strong>의상(코스튬)</strong> — 할로윈·홀리데이·고페스트·GO투어·WCS·새해·꽃관처럼 옷을 입은 포켓몬은 ‘포켓몬 넣기’ 아래 <strong>👕 의상(코스튬)</strong> 칩을 누르면 한 번에 모아 볼 수 있단다. 이름에 ‘의상’·‘할로윈’·‘고글’을 쳐도 찾아지고, 카드에는 <strong>파이리 (고글 2026)</strong>·<strong>꼬부기 (선글라스)</strong>처럼 의상 이름이 붙고 그림 아래에 작은 <strong>‘의상’ 알약</strong>이 찍힌단다. 2021·2023년에 다시 풀린 옷처럼 같은 모델이 여러 해 나온 의상은 연도를 붙이지 않으니, 연도가 꼭 필요한 의상에만 ‘2026’처럼 적혀 있단다.</li>
       <li><strong>암컷 ♀ 표시</strong> — 그림이 암컷과 다른 종·의상(피카츄 꼬리, 이상해꽃 꽃잎 등)은 ♀ 버튼으로 암컷 그림으로 바꿀 수 있단다. 암컷 그림이 없는 항목에는 ♀ 버튼이 나오지 않지.</li>
       <li><strong>잡은 볼</strong> — 게임 카드 오른 아래에 찍히는 볼(몬스터볼·슈퍼볼·하이퍼볼·마스터볼·프리미어볼·사파리볼·울트라볼)을 골라 같이 그린단다. 교환 상대가 어느 볼로 잡았는지 한눈에 보인단다.</li>
       <li><strong>카드 배지</strong> — 그림 왼쪽 위에 <strong>다이맥스·거다이맥스·전용기·반짝확정</strong> 중 하나를 작은 알약으로 붙인단다. 거다이맥스 폼은 넣는 순간 자동으로 골라지고, 원하면 ‘배지 없음’으로 바꿀 수 있지. 이로치 ✨ 별은 오른쪽 위에 그대로라 서로 겹치지 않아.</li>
@@ -265,18 +265,47 @@
   <p class="footer-legal">© 2026 오박사의 포켓몬 백과사전. 일정·배율 정보는 참고용이며 게임 안 수치가 우선한다.</p>
 </footer>
 
+<!-- 카드 배경 고르기 판 — 썸네일 76종을 눈으로 보고 검색해서 고른다 -->
+<dialog class="tl-picker" id="tl-picker" aria-labelledby="tl-picker-title" tabindex="-1">
+  <div class="tl-picker-head">
+    <div class="tl-picker-title-wrap">
+      <h2 id="tl-picker-title">카드 배경 고르기</h2>
+      <p class="tl-picker-sub" id="tl-picker-sub">썸네일을 눌러 바로 바뀐단다. 이름으로 찾아도 되고.</p>
+    </div>
+    <button class="tl-picker-x" type="button" data-bg="close" aria-label="배경 고르기 닫기">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <div class="tl-picker-tools">
+    <label class="tl-picker-search" for="tl-picker-q">
+      <svg class="ui-ico" aria-hidden="true"><use href="#ico-search"></use></svg>
+      <input id="tl-picker-q" type="search" autocomplete="off" spellcheck="false" placeholder="배경 이름으로 찾기 (예: 서울, 고페스트)">
+      <button class="tl-picker-clear" type="button" data-bg="clear" aria-label="검색어 지우기" hidden>✕</button>
+    </label>
+    <div class="tl-picker-tabs" role="tablist" aria-label="배경 종류">
+      <button class="tl-picker-tab is-on" type="button" role="tab" data-bg-tab="all" aria-selected="true">전체 <span data-bg-count="all">76</span></button>
+      <button class="tl-picker-tab" type="button" role="tab" data-bg-tab="special" aria-selected="false">스페셜 <span data-bg-count="special">44</span></button>
+      <button class="tl-picker-tab" type="button" role="tab" data-bg-tab="location" aria-selected="false">로케이션 <span data-bg-count="location">31</span></button>
+    </div>
+  </div>
+  <div class="tl-picker-grid" id="tl-picker-grid" role="listbox" aria-label="카드 배경 목록"></div>
+  <p class="tl-picker-empty" id="tl-picker-empty" hidden>찾는 배경이 없단다. ‘서울’·‘고페스트’·‘시즌’처럼 다른 말로 찾아보렴.</p>
+  <p class="tl-picker-foot" id="tl-picker-foot"></p>
+</dialog>
+
 <!-- 아이콘 스프라이트(이 페이지에서 쓰는 것만) -->
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
   <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></symbol>
   <symbol id="ico-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M4 21h16"></path></symbol>
   <symbol id="ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H5.5A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"></path></symbol>
   <symbol id="ico-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.6l6.8-4.2"></path><path d="M8.6 13.4l6.8 4.2"></path></symbol>
+  <symbol id="ico-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></symbol>
 </svg>
 
 <script src="data/pokedex.js"></script>
 <script src="data/trade-themes.js?v=20261209a"></script>
 <script src="data/trade-forms.js?v=20261209a"></script>
 <script src="data/trade-costumes.js?v=20261209a"></script>
-<script src="js/trade.js?v=20261209a"></script>
+<script src="js/trade.js?v=20261209b"></script>
 </body>
 </html>

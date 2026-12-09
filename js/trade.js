@@ -585,7 +585,10 @@
   function bindThumbFallback() {
     document.addEventListener('error', function (e) {
       var img = e.target;
-      if (!img || img.tagName !== 'IMG' || !img.hasAttribute('data-tl-thumb')) return;
+      if (!img || img.tagName !== 'IMG') return;
+      /* 배경 썸네일은 못 받으면 바탕색만 남기고 그림을 감춘다 — 판이 깨져 보이지 않게 */
+      if (img.hasAttribute('data-tl-bg')) { img.style.display = 'none'; return; }
+      if (!img.hasAttribute('data-tl-thumb')) return;
       var urls = img.getAttribute('data-tl-thumb').split('|');
       var i = Number(img.getAttribute('data-i') || 0) + 1;
       if (i < urls.length) {
@@ -597,21 +600,40 @@
     }, true);
   }
 
-  /* 배경 고르기 — 실제 인게임 배경을 묶어서 보여 준다 */
-  function themeOptions(selected) {
-    var head = '';
-    var groups = [];
-    var at = {};
-    THEMES.forEach(function (t) {
-      var opt = '<option value="' + t.id + '"' + (t.id === selected ? ' selected' : '') + '>' +
-        esc(t.label) + '</option>';
-      if (!t.g) { head += opt; return; }
-      if (!at[t.g]) { at[t.g] = []; groups.push(t.g); }
-      at[t.g].push(opt);
-    });
-    return head + groups.map(function (g) {
-      return '<optgroup label="' + esc(g) + '">' + at[g].join('') + '</optgroup>';
-    }).join('');
+  /* ── 배경 고르기 ──
+     목록 줄에는 지금 고른 배경의 실제 그림 썸네일 + 이름을 작게 보여 주고,
+     누르면 76종(배경 없음 포함) 썸네일 판이 열려 눈으로 보고 검색해서 바로 고른다. */
+  function themeCat(t) {
+    if (!t || !t.file) return 'none';
+    /* 인게임 파일 이름으로 나눈다 — sb_ 는 스페셜 배경, lc_ 는 로케이션 카드 */
+    return t.file.indexOf('sb_') === 0 ? 'special' : 'location';
+  }
+
+  var THEME_COUNT = { all: THEMES.length, special: 0, location: 0 };
+  THEMES.forEach(function (t) {
+    var c = themeCat(t);
+    if (c !== 'none') THEME_COUNT[c] += 1;
+  });
+
+  function bgThumbUrl(t) { return BG_CDN + t.file; }
+
+  /* 목록 줄의 배경 버튼 — 썸네일 · 이름 · 화살표 */
+  function themePickHtml(it) {
+    var t = themeById(it.theme);
+    var has = !!(t && t.file);
+    var label = has ? t.label : '배경 없음';
+    var pic = has
+      ? '<span class="tl-theme-pic" style="background-color:' + (t.tint || '#EEF1F7') + '">' +
+          '<img data-tl-bg src="' + bgThumbUrl(t) + '" alt="" loading="lazy" decoding="async">' +
+        '</span>'
+      : '<span class="tl-theme-pic is-none" aria-hidden="true">없음</span>';
+    return '<button class="tl-theme' + (has ? ' has-bg' : '') + '" type="button" data-act="theme"' +
+      ' aria-haspopup="dialog" aria-expanded="false"' +
+      ' aria-label="' + esc(it.name) + ' 카드 배경 고르기 — 지금 ' + esc(label) + '">' +
+      pic +
+      '<span class="tl-theme-name">' + esc(label) + '</span>' +
+      '<svg class="tl-theme-caret" aria-hidden="true"><use href="#ico-caret"></use></svg>' +
+    '</button>';
   }
 
   function markOptions(selected) {
@@ -647,8 +669,7 @@
               markOptions(it.mark) + '</select>' +
             '<select class="tl-ball" data-act="ball" aria-label="' + esc(it.name) + ' 잡은 볼">' +
               ballOptions(it.ball) + '</select>' +
-            '<select class="tl-theme" data-act="theme" aria-label="' + esc(it.name) + ' 배경 테마">' +
-              themeOptions(it.theme) + '</select>' +
+            themePickHtml(it) +
             '<input class="tl-memo" data-act="memo" type="text" maxlength="24" autocomplete="off"' +
               ' value="' + esc(it.memo) + '" placeholder="한 줄 메모 (예: 전용기 보유)"' +
               ' aria-label="' + esc(it.name) + ' 한 줄 메모">' +
@@ -685,6 +706,200 @@
     $('#tl-save').disabled = empty;
     $('#tl-copy').disabled = empty;
     $('#tl-share').disabled = empty;
+  }
+
+  /* ─────────────── 화면: 카드 배경 고르기 판 ─────────────── */
+  var pick = {
+    el: null, grid: null, q: null, empty: null, foot: null, sub: null, clearBtn: null,
+    tabs: [], uid: '', tab: 'all', query: '', opener: null
+  };
+
+  function buildPicker() {
+    var el = $('#tl-picker');
+    if (!el) return;
+    pick.el = el;
+    pick.grid = $('#tl-picker-grid');
+    pick.q = $('#tl-picker-q');
+    pick.empty = $('#tl-picker-empty');
+    pick.foot = $('#tl-picker-foot');
+    pick.sub = $('#tl-picker-sub');
+    pick.clearBtn = el.querySelector('[data-bg="clear"]');
+    pick.tabs = $$('#tl-picker [data-bg-tab]');
+
+    var counts = { all: THEME_COUNT.all, special: THEME_COUNT.special, location: THEME_COUNT.location };
+    Object.keys(counts).forEach(function (k) {
+      var node = el.querySelector('[data-bg-count="' + k + '"]');
+      if (node) node.textContent = String(counts[k]);
+    });
+
+    el.addEventListener('click', function (e) {
+      var card = e.target.closest('[data-theme-id]');
+      if (card) { pickTheme(card.getAttribute('data-theme-id')); return; }
+      var tab = e.target.closest('[data-bg-tab]');
+      if (tab) { setPickTab(tab.getAttribute('data-bg-tab')); return; }
+      var act = e.target.closest('[data-bg]');
+      if (act) {
+        var what = act.getAttribute('data-bg');
+        if (what === 'close') closePicker();
+        else if (what === 'clear') {
+          pick.q.value = '';
+          pick.query = '';
+          pick.clearBtn.hidden = true;
+          renderPicker();
+          pick.grid.scrollTop = 0;
+          pick.q.focus();
+        }
+        return;
+      }
+      /* 판 바깥(백드롭)을 누르면 닫기 */
+      if (e.target === el) closePicker();
+    });
+
+    pick.q.addEventListener('input', function () {
+      pick.query = pick.q.value;
+      pick.clearBtn.hidden = !pick.q.value;
+      renderPicker();
+      pick.grid.scrollTop = 0;
+    });
+
+    /* Esc 로 닫거나 close() 를 부른 뒤 — 잠금을 풀고 누른 버튼으로 초점을 돌린다 */
+    el.addEventListener('close', function () {
+      document.body.classList.remove('tl-lock');
+      if (pick.opener && pick.opener.isConnected) {
+        pick.opener.setAttribute('aria-expanded', 'false');
+        try { pick.opener.focus({ preventScroll: true }); } catch (err) { pick.opener.focus(); }
+      }
+      pick.uid = '';
+      pick.opener = null;
+    });
+  }
+
+  function setPickTab(key) {
+    if (!key) return;
+    pick.tab = key;
+    pick.tabs.forEach(function (b) {
+      var on = b.getAttribute('data-bg-tab') === key;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderPicker();
+    pick.grid.scrollTop = 0;
+  }
+
+  function pickMatch(t, q) {
+    if (!q) return true;
+    return normalize(t.label + ' ' + (t.g || '') + ' ' + t.id).indexOf(q) >= 0;
+  }
+
+  function pickerCardHtml(t, selected) {
+    var has = !!t.file;
+    var pic = has
+      ? '<span class="tl-bg-pic" style="background-color:' + (t.tint || '#EEF1F7') + '">' +
+          '<img data-tl-bg src="' + bgThumbUrl(t) + '" alt="" loading="lazy" decoding="async">' +
+        '</span>'
+      : '<span class="tl-bg-pic is-none">배경 없음</span>';
+    return '<button class="tl-bg-card' + (selected ? ' is-on' : '') + '" type="button" role="option"' +
+      ' aria-selected="' + (selected ? 'true' : 'false') + '" data-theme-id="' + esc(t.id) + '"' +
+      ' title="' + esc(t.label) + '">' +
+      pic + '<span class="tl-bg-name">' + esc(t.label) + '</span>' +
+    '</button>';
+  }
+
+  function renderPicker() {
+    if (!pick.grid) return;
+    var item = null;
+    state.items.forEach(function (it) { if (it.uid === pick.uid) item = it; });
+    var sel = item ? item.theme : '';
+    var q = normalize(pick.query);
+    var groups = [
+      { key: 'none', title: '', list: THEMES.filter(function (t) { return !t.file; }) },
+      { key: 'special', title: '스페셜 · 고페스트 · GO투어 · 월드챔피언십', list: THEMES.filter(function (t) { return themeCat(t) === 'special'; }) },
+      { key: 'location', title: '로케이션 · 도시 · 축제', list: THEMES.filter(function (t) { return themeCat(t) === 'location'; }) }
+    ];
+    var html = '';
+    var shown = 0;
+    groups.forEach(function (g) {
+      /* ‘배경 없음’은 어느 탭에서도 맨 위에 — 배경을 빼는 길이 늘 보이게 */
+      if (g.key !== 'none' && pick.tab !== 'all' && pick.tab !== g.key) return;
+      var list = g.list.filter(function (t) { return pickMatch(t, q); });
+      if (!list.length) return;
+      if (g.title) html += '<h3 class="tl-bg-sec">' + esc(g.title) + ' <span>' + list.length + '</span></h3>';
+      html += list.map(function (t) { return pickerCardHtml(t, t.id === sel); }).join('');
+      shown += list.length;
+    });
+    pick.grid.innerHTML = html;
+    pick.empty.hidden = shown > 0;
+    var selTheme = themeById(sel);
+    pick.foot.innerHTML = '배경 <b>' + shown + '</b>종 보이는 중 · 지금 고른 배경 <b>' +
+      esc(selTheme && selTheme.file ? selTheme.label : '배경 없음') + '</b>';
+  }
+
+  function openPicker(uid, opener) {
+    if (!pick.el) return;
+    pick.uid = uid;
+    pick.opener = opener || null;
+    pick.query = '';
+    pick.q.value = '';
+    if (pick.clearBtn) pick.clearBtn.hidden = true;
+    pick.tab = 'all';
+    pick.tabs.forEach(function (b) {
+      var on = b.getAttribute('data-bg-tab') === 'all';
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderPicker();
+    if (opener) opener.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('tl-lock');
+    if (typeof pick.el.showModal === 'function') {
+      if (!pick.el.open) pick.el.showModal();
+    } else {
+      pick.el.setAttribute('open', '');
+    }
+    try { pick.el.focus({ preventScroll: true }); } catch (err) { /* 초점 이동 실패는 무시 */ }
+    /* 지금 고른 배경이 한가운데 오게 — 76종을 처음부터 훑지 않아도 되게 */
+    var onCard = pick.grid.querySelector('.tl-bg-card.is-on');
+    pick.grid.scrollTop = onCard ? Math.max(0, onCard.offsetTop - pick.grid.clientHeight / 2) : 0;
+  }
+
+  function closePicker() {
+    if (!pick.el) return;
+    if (pick.el.open && typeof pick.el.close === 'function') {
+      pick.el.close();
+      return;
+    }
+    pick.el.removeAttribute('open');
+    document.body.classList.remove('tl-lock');
+    if (pick.opener && pick.opener.isConnected) {
+      pick.opener.setAttribute('aria-expanded', 'false');
+      try { pick.opener.focus({ preventScroll: true }); } catch (err) { /* 무시 */ }
+    }
+    pick.uid = '';
+    pick.opener = null;
+  }
+
+  function pickTheme(id) {
+    var uid = pick.uid;
+    var item = null;
+    state.items.forEach(function (it) { if (it.uid === uid) item = it; });
+    if (!item) { closePicker(); return; }
+    item.theme = normTheme(id);
+    loadBg(item.theme);
+    /* 목록 줄의 썸네일·이름만 그 자리에서 갈아 끼운다 (다시 그리면 입력 중인 메모가 풀린다) */
+    var row = document.querySelector('.tl-row[data-uid="' + uid + '"]');
+    if (row) {
+      var old = row.querySelector('[data-act="theme"]');
+      if (old) {
+        var holder = document.createElement('div');
+        holder.innerHTML = themePickHtml(item);
+        var fresh = holder.firstChild;
+        old.parentNode.replaceChild(fresh, old);
+        pick.opener = fresh;
+      }
+    }
+    scheduleDraw();
+    saveSoon();
+    track('trade_theme', { theme: item.theme || 'none', pokemon: item.name, via: 'picker' });
+    closePicker();
   }
 
   /* ─────────────── 화면: 검색 콤보박스 ─────────────── */
@@ -1915,6 +2130,7 @@
       if (act === 'del') { removeItem(uid); return; }
       if (act === 'up') { moveItem(uid, -1); return; }
       if (act === 'down') { moveItem(uid, 1); return; }
+      if (act === 'theme') { openPicker(uid, btn); return; }
       if (act === 'shiny') {
         item.shiny = !item.shiny;
         btn.classList.toggle('is-on', item.shiny);
@@ -1954,18 +2170,14 @@
     });
 
     document.addEventListener('change', function (e) {
-      var sel = e.target.closest('[data-act="theme"],[data-act="mark"],[data-act="ball"]');
+      var sel = e.target.closest('[data-act="mark"],[data-act="ball"]');
       if (!sel) return;
       var row = sel.closest('.tl-row');
       var uid = row.getAttribute('data-uid');
       var act = sel.getAttribute('data-act');
       state.items.forEach(function (it) {
         if (it.uid !== uid) return;
-        if (act === 'theme') {
-          it.theme = normTheme(sel.value);
-          loadBg(it.theme);
-          track('trade_theme', { theme: it.theme || 'none', pokemon: it.name });
-        } else if (act === 'ball') {
+        if (act === 'ball') {
           it.ball = isBall(sel.value) ? sel.value : '';
           loadBall(it.ball);
           track('trade_ball', { ball: it.ball || 'none', pokemon: it.name });
@@ -2055,6 +2267,7 @@
   function init() {
     restore();
     bind();
+    buildPicker();
     bindThumbFallback();
 
     if (window.HUB_POKEDEX) {

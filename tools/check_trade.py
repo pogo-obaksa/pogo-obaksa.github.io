@@ -25,7 +25,7 @@ CASES = [
     # (검색어, 결과에 반드시 있어야 하는 이름)
     ('고글', '파이리 (고글 2026)'),
     ('파이리', '파이리 (할로윈 2019)'),
-    ('꼬부기', '꼬부기 (여름 2018 · 선글라스)'),
+    ('꼬부기', '꼬부기 (선글라스)'),
     ('메가', '리자몽 (메가 X)'),
     ('언노운', '안농 (A)'),
     ('비비용', '비비용 (몬스터볼 모양)'),
@@ -135,18 +135,119 @@ def main():
         if not female.get('found') or not female.get('button') or not female.get('g2'):
             fails.append('암컷 토글이 동작하지 않음: %s' % female)
 
-        # 이로치·암컷·볼·배경 바꾸기
+        # 이로치·암컷·볼·배지 바꾸기 (배경은 아래 배경 판에서 고른다)
         page.evaluate("""() => {
             const row = document.querySelector('#tl-want-rows .tl-row');
             row.querySelector('[data-act="shiny"]').click();
             const g = row.querySelector('[data-act="gender"]'); if (g) g.click();
             const ball = row.querySelector('[data-act="ball"]');
             ball.value = 'master'; ball.dispatchEvent(new Event('change', {bubbles:true}));
-            const theme = row.querySelector('[data-act="theme"]');
-            theme.value = 'gofest26'; theme.dispatchEvent(new Event('change', {bubbles:true}));
             const mark = row.querySelector('[data-act="mark"]');
             mark.value = 'dmax'; mark.dispatchEvent(new Event('change', {bubbles:true}));
         }""")
+        page.wait_for_timeout(600)
+
+        # ── 배경 고르기 판: 열기 → 썸네일 76종 → 탭 → 검색 → 고르기 ──
+        page.evaluate("""() => {
+            const row = document.querySelector('#tl-want-rows .tl-row');
+            row.querySelector('[data-act="theme"]').click();
+        }""")
+        page.wait_for_timeout(500)
+        picker = page.evaluate("""() => {
+            const dlg = document.querySelector('#tl-picker');
+            return {
+                open: !!(dlg && dlg.open),
+                cards: document.querySelectorAll('#tl-picker-grid [data-theme-id]').length,
+                tabs: Array.from(document.querySelectorAll('#tl-picker [data-bg-tab]'))
+                    .map(b => b.textContent.replace(/\\s+/g, ' ').trim()),
+                thumbImgs: document.querySelectorAll('#tl-picker-grid .tl-bg-pic img').length,
+                overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
+            };
+        }""")
+        print('배경 판:', picker)
+        if not picker['open'] or picker['cards'] != 76:
+            fails.append('배경 판이 열리지 않았거나 76종이 아님: %s' % picker)
+        if picker['overflowX']:
+            fails.append('배경 판에서 가로 넘치기 발생')
+
+        special = page.evaluate("""() => {
+            document.querySelector('#tl-picker [data-bg-tab="special"]').click();
+            return document.querySelectorAll('#tl-picker-grid [data-theme-id]').length;
+        }""")
+        print('스페셜 탭 카드 수(배경 없음 포함):', special)
+        if special != 45:
+            fails.append('스페셜 탭 카드 수가 45가 아님: %s' % special)
+        page.evaluate("() => document.querySelector('#tl-picker [data-bg-tab=\"all\"]').click()")
+
+        for q, must in (('서울', 'seoul'), ('고페스트', 'gofest26')):
+            ids = page.evaluate("""(q) => {
+                const el = document.querySelector('#tl-picker-q');
+                el.value = q; el.dispatchEvent(new Event('input', {bubbles:true}));
+                return Array.from(document.querySelectorAll('#tl-picker-grid [data-theme-id]'))
+                    .map(b => b.getAttribute('data-theme-id'));
+            }""", q)
+            ok = must in ids and 0 < len(ids) < 76
+            print('배경 검색 %-6s %s  %s' % (q, 'OK ' if ok else 'MISS', ids[:6]))
+            if not ok:
+                fails.append('배경 검색 %s 에서 %s 없음: %s' % (q, must, ids[:8]))
+            if q == '서울':
+                page.screenshot(path=os.path.join(OUT, 'trade-check-picker-search.png'))
+
+        # 검색으로 고르기
+        page.evaluate("""() => {
+            const el = document.querySelector('#tl-picker-q');
+            el.value = '2026'; el.dispatchEvent(new Event('input', {bubbles:true}));
+        }""")
+        page.wait_for_timeout(250)
+        page.click('#tl-picker-grid [data-theme-id="gofest26"]')
+        page.wait_for_timeout(500)
+        picked = page.evaluate("""() => {
+            const row = document.querySelector('#tl-want-rows .tl-row');
+            const btn = row.querySelector('[data-act="theme"]');
+            const img = row.querySelector('.tl-theme-pic img');
+            return {
+                open: document.querySelector('#tl-picker').open,
+                name: (row.querySelector('.tl-theme-name') || {}).textContent || '',
+                thumb: img ? img.getAttribute('src') : '',
+                expanded: btn.getAttribute('aria-expanded'),
+                stored: (JSON.parse(localStorage.getItem('pgoTradeList.v1') || '{}').items || [])[0]
+            };
+        }""")
+        print('배경 고르기:', picked['name'], picked['thumb'].split('/')[-1], picked['expanded'])
+        if picked['open'] or picked['name'] != '고페스트 2026':
+            fails.append('배경 고르기가 반영되지 않음: %s' % picked['name'])
+        if 'sb_GoFest2026_global.png' not in picked['thumb']:
+            fails.append('줄 썸네일이 고른 배경이 아님: %s' % picked['thumb'])
+
+        # ‘배경 없음’으로도 돌아가는지, 그리고 다시 고르기
+        page.evaluate("""() => {
+            const row = document.querySelector('#tl-want-rows .tl-row');
+            row.querySelector('[data-act="theme"]').click();
+        }""")
+        page.wait_for_timeout(300)
+        page.evaluate("""() => {
+            const el = document.querySelector('#tl-picker-q');
+            el.value = '없음'; el.dispatchEvent(new Event('input', {bubbles:true}));
+        }""")
+        page.wait_for_timeout(200)
+        page.click('#tl-picker-grid [data-theme-id=""]')
+        page.wait_for_timeout(300)
+        none_name = page.evaluate("() => document.querySelector('#tl-want-rows .tl-row .tl-theme-name').textContent")
+        print('배경 없음:', none_name)
+        if none_name != '배경 없음':
+            fails.append('배경 없음 되돌리기 실패: %s' % none_name)
+        page.evaluate("""() => {
+            document.querySelector('#tl-want-rows .tl-row [data-act="theme"]').click();
+        }""")
+        page.wait_for_timeout(300)
+        page.click('#tl-picker [data-bg="close"]')
+        page.wait_for_timeout(300)
+        page.evaluate("""() => {
+            const row = document.querySelector('#tl-want-rows .tl-row');
+            row.querySelector('[data-act="theme"]').click();
+        }""")
+        page.wait_for_timeout(300)
+        page.click('#tl-picker-grid [data-theme-id="gofest26"]')
         page.wait_for_timeout(4000)
 
         taint = page.evaluate("""() => {
