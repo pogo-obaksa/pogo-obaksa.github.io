@@ -539,8 +539,9 @@ def page_champions_5star(data, events):
         b = boss_of(data, bid)
         if not b:
             continue
-        rows.append([f'<a href="../raid/{bid}.html">{esc(b["kr"])}</a>',
-                     ' · '.join(data.type_ko(t) for t in b['types']),
+        types = ' · '.join(data.type_ko(t) for t in b['types'])
+        rows.append([f'<a href="../raid/{bid}.html">{esc(b["kr"])}</a>'
+                     f'<span class="gsub">{esc(types)}</span>',
                      boss_weak_txt(data, b), boss_cp(data, b)])
 
     body = article_head(
@@ -562,7 +563,7 @@ def page_champions_5star(data, events):
     body += sec('ev-roster', '8종 약점과 포획 CP 한 표',
                 para('보스 로테이션은 매일 06:00에 바뀐단다. 어제와 오늘 열린 보스가 다를 수 있으니 접속할 때마다 '
                      '일정 탭에서 그날 보스를 확인하렴. 아래 표는 8종의 타입·약점·포획 CP를 정리한 것이란다.')
-                + table('챔피언스 기념 5성 레이드 8종', ['보스', '타입', '약점', '포획 CP 100% (Lv.20)'], rows)
+                + table('챔피언스 기념 5성 레이드 8종', ['보스', '약점', '포획 CP 100% (Lv.20)'], rows)
                 + para('표의 CP는 <strong>Lv.20 100% 개체</strong> 기준이란다. 날씨 부스트를 받으면 Lv.25로 잡혀서 '
                        'CP가 더 높게 나오니, 잡은 뒤 숫자만 보고 개체값을 판단하지 말고 도감 탭의 '
                        'CP→개체값 역산을 써 보렴.')
@@ -1388,16 +1389,18 @@ def build_month(data, events, by_id, year=2026, month=12):
             rows.append([span(e),
                          f'<a href="../raid/{b["id"]}.html">{esc(b["kr"])}</a>'
                          f'<span class="gsub">{esc(b["tier"])}</span>',
-                         boss_weak_txt(data, b), boss_cp(data, b)])
+                         f'{boss_weak_txt(data, b)}'
+                         f'<span class="gsub">100% CP {boss_cp(data, b)}</span>'])
         elif e['id'] in PAGE_META:
             rows.append([span(e),
-                         f'<a href="{e["id"]}.html">{esc(e["title"])}</a>', '보스별 상이', '—'])
+                         f'<a href="{e["id"]}.html">{esc(e["title"])}</a>',
+                         f'<span class="gsub">보스별 상이 · 상세 페이지에서 확인</span>'])
         else:
-            rows.append([span(e), esc(e['title']), '—', '—'])
+            rows.append([span(e), esc(e['title']), '—'])
     body += sec('ev-raids', f'{month}월 레이드 로테이션',
                 para('5성·메가·그림자 레이드만 모았단다. 표의 약점과 포획 CP는 100% 개체 기준이니, '
                      '보스 이름을 누르면 카운터 TOP 6까지 볼 수 있단다.')
-                + table(f'{year}년 {month}월 레이드 로테이션', ['기간', '보스', '약점', '포획 CP'], rows))
+                + table(f'{year}년 {month}월 레이드 로테이션', ['기간', '보스', '약점 · 100% CP'], rows))
 
     # 4) 한 시간·하루 일정 (스포트라이트·레이드 아워·맥스 먼데이·레이드 데이)
     rows = []
