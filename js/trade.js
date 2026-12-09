@@ -615,7 +615,11 @@
     if (c !== 'none') THEME_COUNT[c] += 1;
   });
 
-  function bgThumbUrl(t) { return BG_CDN + t.file; }
+  function bgThumbUrl(t) {
+    /* 판·미리보기에는 빌드 때 만들어 둔 작은 그림(assets/trade-bg/*.webp)을 쓴다.
+       예전 데이터처럼 썸네일이 없으면 원본 그림으로 넘어간다. */
+    return t.t || (BG_CDN + t.file);
+  }
 
   /* 목록 줄의 배경 버튼 — 썸네일 · 이름 · 화살표 */
   function themePickHtml(it) {

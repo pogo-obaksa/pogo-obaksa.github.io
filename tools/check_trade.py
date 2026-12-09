@@ -216,7 +216,7 @@ def main():
         print('배경 고르기:', picked['name'], picked['thumb'].split('/')[-1], picked['expanded'])
         if picked['open'] or picked['name'] != '고페스트 2026':
             fails.append('배경 고르기가 반영되지 않음: %s' % picked['name'])
-        if 'sb_GoFest2026_global.png' not in picked['thumb']:
+        if 'trade-bg/gofest26.webp' not in picked['thumb']:
             fails.append('줄 썸네일이 고른 배경이 아님: %s' % picked['thumb'])
 
         # ‘배경 없음’으로도 돌아가는지, 그리고 다시 고르기

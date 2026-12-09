@@ -26,6 +26,8 @@ import urllib.request
 BASE = ('https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/'
         'Images/LocationCards/')
 CACHE_DIR = os.path.join('tools', 'cache', 'themes')
+THUMB_DIR = os.path.join('assets', 'trade-bg')
+THUMB_W = 256          # 배경 고르기 판 썸네일 가로 크기(px)
 OUT = 'data/trade-themes.js'
 
 # (화면 id, 화면 이름, 묶음, 파일 이름)
@@ -117,6 +119,7 @@ HEADER = """/* =========================================================
    HUB_TRADE_THEMES : 카드 뒤에 깔 배경 배열
      id 저장값 id / label 화면 이름 / g 묶음 / file 인게임 파일 이름
      ch 그림이 있는 높이 비율(아래 단색 여백은 잘라 낸다) / dark 어두운 배경 / tint 대체 색
+     t 배경 고르기 판에 쓰는 작은 썸네일(assets/trade-bg/{id}.webp)
    ========================================================= */
 """
 
@@ -140,6 +143,25 @@ def fetch(file, force=False):
             if attempt == 2:
                 raise
             time.sleep(1.5 * (attempt + 1))
+
+
+def make_thumb(path, tid, ch):
+    """배경 고르기 판에 쓸 작은 그림 — assets/trade-bg/{id}.webp.
+
+    원본은 몇 백 KB씩 되는 PNG 라 76장을 한 번에 받으면 느리다. 게임에서 잘려 나가는
+    아래 여백(ch)을 덜어 내고 256px 로 줄여 두면 판이 자기 사이트에서 바로 뜬다.
+    """
+    from PIL import Image
+    os.makedirs(THUMB_DIR, exist_ok=True)
+    out = os.path.join(THUMB_DIR, tid + '.webp')
+    im = Image.open(path).convert('RGB')
+    w, h = im.size
+    keep = max(1, int(round(h * ch)))
+    im = im.crop((0, 0, w, keep))
+    if w > THUMB_W:
+        im = im.resize((THUMB_W, max(1, int(round(keep * THUMB_W / w)))), Image.LANCZOS)
+    im.save(out, 'WEBP', quality=76, method=4)
+    return out
 
 
 def measure(path):
@@ -169,16 +191,19 @@ def measure(path):
 def build(refresh=False):
     rows = []
     for tid, label, group, file in THEMES:
-        ch, lum, tint = measure(fetch(file, force=refresh))
+        src = fetch(file, force=refresh)
+        ch, lum, tint = measure(src)
+        make_thumb(src, tid, ch)
         rows.append({
             'id': tid, 'label': label, 'g': group, 'file': file,
             'ch': ch, 'dark': 1 if lum < 128 else 0, 'tint': tint,
+            't': THUMB_DIR.replace(os.sep, '/') + '/' + tid + '.webp',
         })
     lines = []
     for r in rows:
-        lines.append('{"id":"%s","label":"%s","g":"%s","file":"%s","ch":%s%s,"tint":"%s"}' % (
+        lines.append('{"id":"%s","label":"%s","g":"%s","file":"%s","ch":%s%s,"tint":"%s","t":"%s"}' % (
             r['id'], r['label'], r['g'], r['file'], r['ch'],
-            ',"dark":1' if r['dark'] else '', r['tint']))
+            ',"dark":1' if r['dark'] else '', r['tint'], r['t']))
     text = (HEADER + '\nwindow.HUB_TRADE_THEMES = [\n{"id":"","label":"배경 없음"},\n' +
             ',\n'.join(lines) + '\n];\n')
     return text, rows
@@ -201,7 +226,10 @@ def check():
             raise SystemExit('ch 값이 이상합니다: %s' % r)
         if not r['tint'].startswith('#'):
             raise SystemExit('tint 값이 이상합니다: %s' % r)
-    print('id 겹침 없음 · ch·tint 값 정상')
+        thumb = r.get('t') or ''
+        if not thumb or not os.path.exists(thumb):
+            raise SystemExit('썸네일이 없습니다: %s — build_trade_themes.py 를 다시 돌려 주세요' % r['id'])
+    print('id 겹침 없음 · ch·tint 값 정상 · 썸네일 75장 있음')
 
 
 def main():
@@ -211,7 +239,7 @@ def main():
     text, rows = build(refresh='--refresh' in sys.argv)
     with open(OUT, 'w', encoding='utf-8') as fh:
         fh.write(text)
-    print('%s — 배경 %d종' % (OUT, len(rows)))
+    print('%s — 배경 %d종 · 썸네일 %s' % (OUT, len(rows), THUMB_DIR))
     for r in rows[:3]:
         print('  %s ch=%s dark=%d %s' % (r['label'], r['ch'], r['dark'], r['tint']))
 

@@ -3467,6 +3467,9 @@ body{word-break:keep-all;overflow-wrap:break-word;}
   font-family:var(--font);font-size:13.5px;font-weight:600;color:var(--text);
 }
 .tl-picker-search input:focus{outline:none;}
+/* 브라우저가 스스로 붙이는 검색 지우기 단추는 감춘다 — 우리 ✕ 하나만 */
+.tl-picker-search input::-webkit-search-cancel-button,
+.tl-picker-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none;}
 .tl-picker-search:focus-within{border-color:#93C5FD;background:#fff;box-shadow:0 0 0 3px rgba(147,197,253,.22);}
 .tl-picker-clear{
   flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:0;background:#E6EAF2;
