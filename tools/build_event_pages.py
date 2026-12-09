@@ -524,7 +524,7 @@ def page_champions_celebration(data, events):
     body += source_line([ev, r5])
 
     body += related_block('함께 보면 좋은 페이지', [
-        ('champions-5star.html', '05', '🎯', '챔피언스 기념 5성 레이드 8종 로테이션', '라티아스부터 레지드래고까지 약점·포획 CP'),
+        ('champions-5star.html', 'E2', '🎯', '챔피언스 기념 5성 레이드 8종 로테이션', '라티아스부터 레지드래고까지 약점·포획 CP'),
         ('2026-12.html', '월간', '🗓', '2026년 12월 포켓몬 GO 이벤트 일정 총정리', '스포트라이트·커뮤니티 데이·연말 이벤트까지'),
         guide_card_tuple('raid-catch-party'),
     ])
@@ -1428,7 +1428,11 @@ def build_month(data, events, by_id, year=2026, month=12):
             continue
         detail = f'<a href="{e["id"]}.html">정리</a>' if e['id'] in PAGE_META else '—'
         summary = (e.get('bonuses') or [(e.get('desc') or '').split('\n')[0]])[0]
-        rows.append([span(e), esc(e['title']), esc(summary), detail])
+        if e['start'] and dt(e['start']).date() == dt(e['end']).date():
+            when = mdw(dt(e['start']))
+        else:
+            when = span(e)
+        rows.append([when, esc(e['title']), esc(summary), detail])
     body += sec('ev-main', f'{month}월 시즌·메인 이벤트',
                 para('한 주 이상 이어지는 큰 일정이란다. 기간이 길어서 잊기 쉬우니, 시작일과 종료일을 같이 적어 두렴.')
                 + table(f'{year}년 {month}월 시즌·메인 이벤트', ['기간', '일정', '내용', '정리'], rows))
@@ -1447,12 +1451,19 @@ def build_month(data, events, by_id, year=2026, month=12):
                        '<a href="/#tier">배틀리그 TOP 30 · 내 파티 진단</a>을 써 보렴.'))
 
     # 7) 다음 달 미리보기
-    jan = [e for e in events if e['category'] != 'gbl' and overlaps_month(e, year + 1, 1)]
-    jan.sort(key=lambda e: dt(e['start']))
-    rows = [[f'{mdw(dt(e["start"]))}', esc(e['title']), esc(e['badge'] or '')] for e in jan]
+    jan_start = [e for e in events if e['category'] != 'gbl' and e['start'] and
+                 dt(e['start']).year == year + 1 and dt(e['start']).month == 1]
+    jan_start.sort(key=lambda e: dt(e['start']))
+    rows = [[f'{mdw(dt(e["start"]))}', esc(e['title']), esc(e['badge'] or '')] for e in jan_start]
+    carried = [e for e in events if e['category'] != 'gbl' and overlaps_month(e, year + 1, 1) and
+               (e['start'] is None or dt(e['start']).month == month) and dt(e['end']) > datetime(year + 1, 1, 1, tzinfo=KST)]
+    carried.sort(key=lambda e: dt(e['end']))
+    carried_txt = ', '.join(f'{esc(e["title"])}(~{md(dt(e["end"]))})' for e in carried)
     body += sec('ev-next', '다음 달(2027년 1월) 미리보기',
                 para('12월 말에 이어지는 1월 일정이란다. 연말에 패스와 별의모래를 어떻게 쓸지 정할 때 같이 보렴.')
-                + table('2027년 1월 예정 일정', ['날짜', '일정', '구분'], rows)
+                + table('2027년 1월에 시작하는 일정', ['시작', '일정', '구분'], rows)
+                + (para('12월에 시작해 1월까지 이어지는 일정도 있단다 — ' + carried_txt + '. '
+                        '연말 계획을 세울 때 같이 놓고 보렴.') if carried_txt else '')
                 + warn('예정 일정은 바뀔 수 있단다',
                        '1월 이후 일정은 공지 기준이란다. 확정되면 홈 일정 탭에 먼저 올라오니, 날짜가 가까워지면 다시 확인하렴.'))
 
