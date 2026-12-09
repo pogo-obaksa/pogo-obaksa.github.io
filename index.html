@@ -47,7 +47,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f5f7ff' stroke='%230b1020' stroke-width='8'/%3E%3Cpath d='M6 50h88' stroke='%230b1020' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%230b1020'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23f5f7ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="styles.css?v=20261209a">
+<link rel="stylesheet" href="styles.css?v=20261209b">
 </head>
 <body>
 
@@ -92,12 +92,14 @@
 
 <header class="site-header">
   <div class="header-inner">
+    <!-- 홈의 대표 제목(h1) — 헤더 브랜드를 그대로 h1 으로 쓴다. 글자·크기·줄바꿈은 .brand-text 규칙 그대로라 화면은 바뀌지 않는다.
+         검색엔진·스크린리더가 이 페이지의 제목 하나를 잡을 수 있게 여기에만 h1 을 둔다(다른 페이지는 각 글 제목이 h1). -->
     <a class="brand" href="#events" id="brand-home" title="홈으로 이동" aria-label="오박사의 포켓몬 백과사전 — 홈으로 이동">
       <span class="brand-ball" aria-hidden="true"></span>
-      <span class="brand-text">
+      <h1 class="brand-text">
         <strong>오박사의 포켓몬 백과사전</strong>
         <span>포켓몬고 허브 · 한국 시간 기준</span>
-      </span>
+      </h1>
     </a>
   </div>
 
@@ -318,6 +320,19 @@
           <span class="hq-title">핵심 공략 12편</span>
           <span class="hq-desc">재화·그림자·메가진화·PvP·맥스배틀까지 한 편씩 정리</span>
           <span class="hq-go">읽으러 가기 <span aria-hidden="true">→</span></span>
+        </a>
+        <!-- 이벤트 총정리·상세 페이지는 자바스크립트 탭이 아니라 정적 페이지(/events/)로 보낸다 — 크롤러도 따라갈 수 있게 -->
+        <a class="hub-quick-card" href="/events/2026-12.html">
+          <span class="hq-emoji" aria-hidden="true"><svg class="ui-ico"><use href="#ico-calendar"></use></svg></span>
+          <span class="hq-title">12월 이벤트 총정리</span>
+          <span class="hq-desc">레이드 로테이션·스포트라이트·연말 이벤트를 날짜별 글로</span>
+          <span class="hq-go">읽어 보기 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="hub-quick-card" href="/events/">
+          <span class="hq-emoji" aria-hidden="true"><svg class="ui-ico"><use href="#ico-fireworks"></use></svg></span>
+          <span class="hq-title">이벤트 일정 전체</span>
+          <span class="hq-desc">진행 중·곧 시작 이벤트의 보너스와 준비물까지 한 장씩</span>
+          <span class="hq-go">보러 가기 <span aria-hidden="true">→</span></span>
         </a>
       </div>
 
@@ -1434,6 +1449,7 @@
     <a href="/friends.html">친구추가</a>
     <a href="/trade.html">교환 목록 이미지</a>
     <a href="/guide/">공략 12편</a>
+    <a href="/events/">이벤트 일정</a>
     <a href="/raid/">레이드 보스 33종</a>
     <button type="button" data-modal="contact">문의</button>
     <a href="/disclaimer.html">면책조항</a>
@@ -1509,6 +1525,6 @@
 <script src="data/sprites.js?v=20261209b"></script>
 <script src="data/guides.js?v=20261209a"></script>
 <script src="data/evolutions.js?v=20261128r1"></script>
-<script src="app.js?v=20261209a"></script>
+<script src="app.js?v=20261209b"></script>
 </body>
 </html>

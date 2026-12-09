@@ -1019,6 +1019,11 @@
       acts += '<a class="ev-sheet-btn is-guide" href="guide/' + encodeURIComponent(ev.guideSlug) + '.html">' +
         uiIco('compass') + ' 관련 공략 보기</a>';
     }
+    /* 이 일정을 글로 정리한 정적 페이지(events/<id>.html) — 카톡·검색으로 들어온 사람도 같은 내용을 본다 */
+    if (ev.page && st !== 'past') {
+      acts += '<a class="ev-sheet-btn is-guide" href="' + escHTML(ev.page) + '">' +
+        uiIco('book') + ' 이벤트 정리 보기</a>';
+    }
     /* 같은 콜라보·같은 기간의 다른 일정으로 넘어가는 단추 */
     if (ev.relatedEvent) {
       var relEv = null;

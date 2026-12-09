@@ -54,7 +54,7 @@
       tags: ['초보', '복귀', '재화'],
       related: ['stardust-candy-farming', 'mega-beginner', 'shadow-purify'],
       readMin: 8,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'powerup', label: '육성 계산기 열기', desc: '20→30, 30→40 비용을 직접 비교', from: '20', to: '30' },
         { tab: 'raids', label: '레이드 카운터 보기', desc: '지금 보스에 쓸 딜러부터 확인', boss: 'mega-metagross' },
@@ -190,7 +190,7 @@
       tags: ['그림자', '정화', '초보'],
       related: ['stardust-priority', 'type-tier-top10', 'raid-catch-party'],
       readMin: 9,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'powerup', label: '그림자 정화 판독기', desc: '내 그림자 개체값으로 100%·비용·유지/정화 판정', anchor: 'purify-panel' },
         { tab: 'powerup', label: '그림자 육성비 계산', desc: '그림자 1.2배 비용을 바로 확인', from: '20', to: '40', kind: 'shadow' },
@@ -301,7 +301,7 @@
       tags: ['메가진화', '레이드', '입문'],
       related: ['type-tier-top10', 'raid-catch-party', 'stardust-priority'],
       readMin: 9,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'raids', label: '메가 레이드 카운터 보기', desc: '메가 보스의 약점과 카운터 확인', boss: 'mega-metagross' },
         { tab: 'pokedex', label: '도감에서 메가 종 확인', desc: '타입과 최대 CP를 미리 보자', q: '메타그로스' },
@@ -407,7 +407,7 @@
       tags: ['교환', 'IV', '이로치'],
       related: ['stardust-priority', 'returning-trainer-week1', 'gbl-pvp-beginner'],
       readMin: 8,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'pokedex', label: '도감에서 최대 CP 확인', desc: 'IV 100% 기준 상한을 보자', q: '리자몽' },
         { tab: 'powerup', label: '육성 계산기 열기', desc: '강화 전에 비용부터 확인', from: '20', to: '40' },
@@ -518,7 +518,7 @@
       tags: ['레이드', '티어', 'TOP10'],
       related: ['mega-beginner', 'raid-catch-party', 'shadow-purify'],
       readMin: 14,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'raids', label: '레이드 카운터 열기', desc: '지금 보스 약점과 추천 6마리', boss: 'mega-metagross' },
         { tab: 'pokedex', label: '도감에서 종족값 보기', desc: '키우기 전에 공격·방어 확인', q: '메타그로스' },
@@ -696,7 +696,7 @@
       tags: ['PvP', '배틀리그', '입문'],
       related: ['shiny-trade-iv', 'type-tier-top10', 'stardust-priority'],
       readMin: 12,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'powerup', label: '상한 레벨 비용 계산', desc: '1,500에 맞는 레벨까지 얼마', from: '20', to: '30' },
         { tab: 'pokedex', label: '도감에서 종족값 보기', desc: 'PvP 후보의 내구 확인', q: '마릴리' },
@@ -815,7 +815,7 @@
       tags: ['맥스배틀', '다이맥스', '입문'],
       related: ['type-tier-top10', 'raid-catch-party', 'go-pass-guide'],
       readMin: 11,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'raids', label: '맥스 보스 안내 보기', desc: '맥스배틀 계산 차이 확인', boss: 'cryogonal' },
         { tab: 'pokedex', label: '다이맥스 후보 확인', desc: '종족값과 최대 CP 비교', q: '리자몽' },
@@ -933,7 +933,7 @@
       tags: ['GO패스', '보상', '효율'],
       related: ['stardust-candy-farming', 'pokecoin-priority', 'max-battle-guide'],
       readMin: 10,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'events', label: '이벤트 일정 보기', desc: 'GO패스 시즌 시작일 확인' },
         { tab: 'powerup', label: '육성비 계산', desc: '보상 모래를 어디에 쓸지', from: '30', to: '40' },
@@ -1048,7 +1048,7 @@
       tags: ['복귀', '박스 정리', '럭키'],
       related: ['stardust-priority', 'shiny-trade-iv', 'go-pass-guide'],
       readMin: 11,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'pokedex', label: '도감에서 종 확인', desc: '남길 종의 성능부터 보자', q: '마기라스' },
         { tab: 'powerup', label: '육성비 계산', desc: '복귀 후 첫 강화 비용', from: '20', to: '30' },
@@ -1156,7 +1156,7 @@
       tags: ['별의모래', '사탕', '파밍'],
       related: ['stardust-priority', 'go-pass-guide', 'max-battle-guide'],
       readMin: 11,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'powerup', label: '육성비 계산', desc: '모은 모래로 몇 레벨까지', from: '20', to: '40' },
         { tab: 'events', label: '별모래 이벤트 보기', desc: '2배·스포트라이트 일정 확인' },
@@ -1274,7 +1274,7 @@
       tags: ['레이드', '포획', '파티'],
       related: ['type-tier-top10', 'mega-beginner', 'gbl-pvp-beginner'],
       readMin: 11,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'raids', label: '보스 카운터 보기', desc: '지금 보스의 약점과 6마리', boss: 'mega-metagross' },
         { tab: 'pokedex', label: '보스 종족값 보기', desc: '체력·방어로 난이도 판단', q: '메타그로스' },
@@ -1378,7 +1378,7 @@
       tags: ['포켓코인', '무과금', '상점'],
       related: ['go-pass-guide', 'stardust-candy-farming', 'returning-trainer-week1'],
       readMin: 10,
-      updated: '2026-11-26',
+      updated: '2026-12-09',
       tools: [
         { tab: 'events', label: '이벤트 일정 보기', desc: '패스를 쓸 레이드 날 확인' },
         { tab: 'raids', label: '레이드 카운터 보기', desc: '패스 낭비 줄이는 카운터' },

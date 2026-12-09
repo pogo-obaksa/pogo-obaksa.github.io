@@ -39,6 +39,8 @@
          확인된 글만 넣고, 없는 일정은 비워 둔다(가짜 주소 금지).
    guideSlug: 사이트 안 공략 글(/guide/<슬러그>.html) 연결(선택) — 'go-pass-guide' 처럼.
    tabLink: 그 밖의 내부 페이지 연결(선택) — { href: 'raid/regidrago.html', label: '레지드래고 보스 공략' }
+   page: 이 일정을 글로 정리한 정적 페이지 주소(선택) — 'events/2026-12.html' 처럼.
+         값이 있으면 상세 시트에 '이벤트 정리 보기' 단추가 붙는다(tools/build_event_pages.py 가 만든 페이지).
    icon: 주인공 포켓몬도, 공식 배너도 아직 없는 일정(보스 미발표 레이드 데이·해치 데이·
          세부 미공개 메인 이벤트 등)에 쓰는 사이트 자체 게임풍 아이콘 이름.
          index.html 의 <symbol id="ico-…"> 와 짝을 이룬다 — raid · egg · gift · fireworks ·
@@ -85,6 +87,7 @@
       blogUrl: o.blogUrl || '',
       guideSlug: o.guideSlug || '',
       tabLink: o.tabLink || null,
+      page: o.page || '',
       source: o.source || 'https://leekduck.com/events/'
     };
   };
@@ -190,7 +193,8 @@
         '메가눈여아·메가할비롱 레이드 데이가 예정되어 있단다',
         '거다이맥스 인텔리레온·스트린더 맥스배틀 데이도 예고됐단다'
       ],
-      blogUrl: 'https://blog.naver.com/seopp/224489682087'
+      blogUrl: 'https://blog.naver.com/seopp/224489682087',
+      page: 'events/daydream-destinations.html'
     }),
     E('tropical-paradise', '트로피컬 파라다이스', '2026-12-01T10:00:00+09:00', '2026-12-07T20:00:00+09:00', 'event', {
       badge: '메인 이벤트', emoji: '🏝️', thumb: 'assets/events/tropical-paradise.jpg', priority: 45,
@@ -234,7 +238,8 @@
         '랭크 75 · 알 부화 XP와 별의모래 증가',
         '1/2~1/3 · GO 포인트 일일 획득 한도 없음'
       ],
-      guideSlug: 'go-pass-guide'
+      guideSlug: 'go-pass-guide',
+      page: 'events/go-pass-dec.html'
     }),
     E('duolingo-timed-research', '포켓몬고 × 듀오링고 시간 제한 리서치', '2026-11-17T10:00:00+09:00', '2026-12-31T23:59:00+09:00', 'event', {
       badge: '시간 제한 리서치', emoji: '🎁', pokemonId: 448, icon: 'gift', priority: 25,
@@ -372,7 +377,8 @@
         '특별 교환 하루 2회 · 교환 별의모래 50% 할인',
         '12/12 09:00 ~ 12/13 21:00 · 자망칼을 대도각참으로 진화시키는 조건이 풀린단다'
       ],
-      blogUrl: 'https://blog.naver.com/seopp/224484243878'
+      blogUrl: 'https://blog.naver.com/seopp/224484243878',
+      page: 'events/dec-community-day.html'
     }),
 
     // ── 12월 중순 ~ 연말 (2026-11-30 leekduck.com/events/ 에 실제로 올라온 일정만) ──────
@@ -414,6 +420,7 @@
         '1·3·5성 레이드 보스 포획 시 특별 배경 등장 가능',
         '포켓몬 HOME → 챔피언스 전송 시 챔피언스 우편함 선물'
       ],
+      page: 'events/champions-celebration.html',
       relatedEvent: 'champions-5star', relatedLabel: '5성 8종 시간표·카운터',
       tabLink: { href: '#raids', label: '지금 열린 레이드 보기' }
     }),
@@ -438,6 +445,7 @@
         '1·3·5성 레이드 보스 포획 시 특별 배경 등장 가능',
         '12/9 18:00~19:00 · 8종 레이드 아워도 열린단다'
       ],
+      page: 'events/champions-5star.html',
       relatedEvent: 'champions-celebration', relatedLabel: '챔피언스 기념 이벤트 전체 보기'
     }),
     E('mega-gengar', '메가팬텀 메가 레이드', '2026-12-09T06:00:00+09:00', '2026-12-15T22:00:00+09:00', 'raid', {
@@ -489,7 +497,8 @@
       ],
       bonuses: [
         '잡기 별의모래 2배'
-      ]
+      ],
+      page: 'events/starly-spotlight.html'
     }),
     E('minior-geminids', '메테노 유성우: 쌍둥이자리', '2026-12-11T17:00:00+09:00', '2026-12-16T23:59:00+09:00', 'event', {
       badge: '유성우 이벤트', pokemonId: 774, priority: 40,
@@ -503,7 +512,8 @@
         '잡으면 별의모래 1,000',
         '매일 17:00~21:00에 만날 확률이 가장 높단다',
         '이번 유성우에 코어 색 두 가지가 새로 열린단다'
-      ]
+      ],
+      page: 'events/minior-geminids.html'
     }),
     E('max-monday-eevee', '다이맥스 이브이 맥스 먼데이', '2026-12-14T06:00:00+09:00', '2026-12-14T21:00:00+09:00', 'max', {
       badge: '맥스 먼데이', pokemonId: 133, priority: 45, boss: 'dmax-eevee',
@@ -588,7 +598,8 @@
         '무료 레이드 패스 최대 6장 (00:00~23:59)',
         '리모트 레이드 1일 상한 20회 (12/18 19:00 ~ 12/20 18:59)',
         '아머드 뮤츠 전용기 사이코브레이크 습득'
-      ]
+      ],
+      page: 'events/raid-day-dec19.html'
     }),
     E('max-monday-sandshrew', '다이맥스 알로라 모래두지 맥스 먼데이', '2026-12-21T06:00:00+09:00', '2026-12-21T21:00:00+09:00', 'max', {
       badge: '맥스 먼데이', pokemonId: 10101, priority: 45, boss: 'dmax-sandshrew-alola',
@@ -623,7 +634,8 @@
         'GO 패스 랭크 20 · 레이드 XP 1.5배',
         '메가얼음귀신 슈퍼 맥스 메가 레벨 · 냉동빔+ 첫 개방',
         '12/26~28 · GO 포인트 일일 획득 한도 없음'
-      ]
+      ],
+      page: 'events/winter-holiday.html'
     }),
     E('lugia', '루기아 5성 레이드', '2026-12-23T06:00:00+09:00', '2026-12-29T22:00:00+09:00', 'raid', {
       badge: '5성 레이드', pokemonId: 249, priority: 65, boss: 'lugia',
