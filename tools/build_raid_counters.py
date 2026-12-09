@@ -14,7 +14,8 @@
       타격당 데미지 = floor(0.5 × 위력 × 공격/보스방어 × 자속1.2 × 상성) + 1
       사이클 DPS = 합계 데미지 / (n × 노말 쿨 + 스페셜 쿨)
   · 종합 지수 = DPS^0.75 × TDO^0.25  (TDO = DPS × 방어×체력/1000)
-  · 같은 종족은 메가·원시 한 자리, 일반·그림자 한 자리만 두고, 메가·원시는 2마리까지만 넣는다
+  · 같은 종족은 일반·그림자 한 자리만 두고, 메가·원시는 종족 기준 2자리까지 넣는다
+    (같은 종족의 X·Y 폼은 그 한 자리를 나눠 쓰므로 둘 다 표시된다)
     (한 파티에 메가진화는 1마리뿐이라 6마리를 모두 메가로 채우면 쓸 수 없는 목록이 된다)
 
 사용법
@@ -41,6 +42,23 @@ BOSS_DEF = {'deoxys-normal': 115, 'deoxys-attack': 46, 'deoxys-defense': 330, 'd
 BOSS_SPECIES = {'gmax-inteleon': '인텔리레온', 'shadow-tornadus': '토네로스',
                 'tornadus-therian': '토네로스', 'thundurus-therian': '볼트로스',
                 'landorus-therian': '랜드로스'}
+
+# pogoapi.net 캐시(mega_pokemon.json)에 아직 없는 메가폼 — 2026 GO Fest 에서 정식 출시된 메가뮤츠 X·Y.
+#   종족값·타입 출처: Pokémon GO Hub · Serebii · Bulbapedia (2026-12)
+#   X 399/215/228 (에스퍼·격투) · Y 413/223/228 (에스퍼), 둘 다 체력 228
+#   캐시가 나중에 이 폼을 담으면 캐시 쪽을 쓰고 여기 값은 건너뛴다.
+MEGA_FORMS = [
+    {'pokemon_id': 150, 'form': 'X', 'mega_name': 'Mega Mewtwo X', 'type': ['Psychic', 'Fighting'],
+     'stats': {'base_attack': 399, 'base_defense': 215, 'base_stamina': 228}},
+    {'pokemon_id': 150, 'form': 'Y', 'mega_name': 'Mega Mewtwo Y', 'type': ['Psychic'],
+     'stats': {'base_attack': 413, 'base_defense': 223, 'base_stamina': 228}},
+]
+
+# 폼 전용 기술 — 도감 종족 기술 목록에 없는, 그 폼만 배우는 기술(한글명).
+#   메가뮤츠 X 는 기본 뮤츠가 배우지 못하는 카운터(격투 · 엘리트 노말 기술)를 쓴다.
+MEGA_FORM_MOVES = {
+    '메가뮤츠 X': {'ef': ['카운터']},
+}
 
 
 def type_chart():
@@ -108,9 +126,9 @@ def main():
     # ── 후보 만들기 (일반·그림자·메가·원시) ──────────────────────
     cands = []
 
-    def add(pid, name, tag, types, stats, base):
+    def add(pid, name, tag, types, stats, base, extra=None):
         cands.append(dict(pid=pid, name=name, tag=tag, types=types,
-                          a=stats[0], d=stats[1], s=stats[2], base=base))
+                          a=stats[0], d=stats[1], s=stats[2], base=base, extra=extra or {}))
 
     shadow_ids = {int(k) for k in data['shadow_pokemon'].keys()}
     for p in dex:
@@ -119,7 +137,9 @@ def main():
         if p['id'] in shadow_ids:
             add(p['id'], '그림자 ' + p['n'], '그림자', ko_types,
                 (p['a'] * 1.2, p['d'] * 0.8, p['s']), p)
-    for m in data['mega_pokemon']:
+    cache_megas = list(data['mega_pokemon'])
+    have = {(m['pokemon_id'], m['form']) for m in cache_megas}
+    for m in cache_megas + [f for f in MEGA_FORMS if (f['pokemon_id'], f['form']) not in have]:
         base = by_id.get(m['pokemon_id'])
         if not base:
             continue
@@ -129,10 +149,24 @@ def main():
             name += ' ' + m['form']
         add(base['id'], name, '원시' if primal else '메가',
             [ko_type(t) for t in m['type']],
-            (m['stats']['base_attack'], m['stats']['base_defense'], m['stats']['base_stamina']), base)
+            (m['stats']['base_attack'], m['stats']['base_defense'], m['stats']['base_stamina']), base,
+            MEGA_FORM_MOVES.get(name))
+
+    def form_move(names):
+        """폼 전용 기술 한글명 → 영문명. 캐시 기술 표에 없으면 빌드를 멈춘다."""
+        out = []
+        for kr in names:
+            en = k2e.get(kr)
+            if not en:
+                raise SystemExit('폼 전용 기술의 영문명을 찾을 수 없다: %s' % kr)
+            out.append(en)
+        return out
 
     def best_combo(cand, boss_types, boss_def):
         f, ef, c, ec = moveset_en(cand['base'])
+        extra = cand.get('extra') or {}
+        f, ef = f + form_move(extra.get('f', [])), ef + form_move(extra.get('ef', []))
+        c, ec = c + form_move(extra.get('c', [])), ec + form_move(extra.get('ec', []))
         best = None
         stab = cand['types']
         for fm in f + ef:
@@ -173,17 +207,19 @@ def main():
             score = (b['dps'] ** 0.75) * (tdo ** 0.25)
             rows.append(dict(cand, **b, score=score))
         rows.sort(key=lambda x: -x['score'])
-        out, seen, megas = [], set(), 0
+        out, seen, mega_species = [], set(), []
         for r in rows:
             is_mega = r['tag'] in ('메가', '원시')
-            if is_mega and megas >= mega_max:
+            # 메가·원시 자리는 '종족'으로 센다 — 한 파티에서 메가진화는 한 마리뿐이라
+            # 같은 종족의 다른 폼(메가뮤츠 X·Y)은 한 자리를 나눠 쓰고 둘 다 보여 준다.
+            if is_mega and r['pid'] not in mega_species and len(mega_species) >= mega_max:
                 continue
-            key = ('mega' if is_mega else 'normal', r['pid'])
+            key = ('mega', r['name']) if is_mega else ('normal', r['pid'])
             if key in seen:
                 continue
             seen.add(key)
-            if is_mega:
-                megas += 1
+            if is_mega and r['pid'] not in mega_species:
+                mega_species.append(r['pid'])
             out.append(r)
             if len(out) >= top:
                 break
@@ -223,7 +259,7 @@ def main():
     lines.append('   · dps: 그 보스의 방어 종족값을 넣고 계산한 실제 사이클 DPS(자속·상성 반영)')
     lines.append('   · eff: 스페셜 기술의 상성 배율(1.6 배 · 2.56 이중 약점 · 1.0 중립)')
     lines.append('   · score: DPS^0.75 × TDO^0.25 를 100점 만점으로 환산한 종합 지수')
-    lines.append('   · 같은 종족은 메가·원시 한 자리, 일반·그림자 한 자리만 두고 메가·원시는 최대 2마리')
+    lines.append('   · 같은 종족은 일반·그림자 한 자리, 메가·원시는 종족 기준 2자리(같은 종족의 X·Y 폼은 한 자리를 나눠 씀)')
     lines.append('   · fe·ce 가 1이면 엘리트(기술머신·이벤트 한정) 기술')
     lines.append('   · 맥스배틀(max) 보스는 data/raids.js 의 MAX_COUNTERS 를 따로 쓴다')
     lines.append('   ========================================================= */')

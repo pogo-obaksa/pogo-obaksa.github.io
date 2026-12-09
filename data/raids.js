@@ -295,8 +295,9 @@
       C('파이어', 'Moltres', 'B', '날개치기', 'Wing Attack', 'flying', '스카이어택', 'Sky Attack', 'flying')
     ],
     psychic: [
-      C('뮤츠', 'Mewtwo', 'S', '사이코커터', 'Psycho Cut', 'psychic', '사이코버스트', 'Psystrike', 'psychic'),
-      C('메가뮤츠 Y', 'Mega Mewtwo Y', 'S', '사이코커터', 'Psycho Cut', 'psychic', '사이코버스트', 'Psystrike', 'psychic'),
+      C('메가뮤츠 Y', 'Mega Mewtwo Y', 'S', '염동력', 'Confusion', 'psychic', '사이코브레이크', 'Psystrike', 'psychic'),
+      C('메가뮤츠 X', 'Mega Mewtwo X', 'S', '염동력', 'Confusion', 'psychic', '사이코브레이크', 'Psystrike', 'psychic'),
+      C('뮤츠', 'Mewtwo', 'S', '염동력', 'Confusion', 'psychic', '사이코브레이크', 'Psystrike', 'psychic'),
       C('후파 (굴레를 벗은 모습)', 'Hoopa (Unbound)', 'A', '염동력', 'Confusion', 'psychic', '사이코키네시스', 'Psychic', 'psychic'),
       C('메가가디안', 'Mega Gardevoir', 'A', '염동력', 'Confusion', 'psychic', '사이코키네시스', 'Psychic', 'psychic'),
       C('라티오스', 'Latios', 'B', '염동력', 'Confusion', 'psychic', '사이코키네시스', 'Psychic', 'psychic'),

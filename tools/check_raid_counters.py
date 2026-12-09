@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from jsdata import read_literal  # noqa: E402
+from build_raid_counters import MEGA_FORM_MOVES  # noqa: E402  (폼 전용 기술 = 생성기와 같은 기준)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIME_LIMIT = 300
@@ -107,6 +108,11 @@ def main():
                 errors.append(where + ': 도감에서 종족을 찾을 수 없음')
                 continue
             f, ef, c, ec = pools(p)
+            extra = MEGA_FORM_MOVES.get(name) or {}
+            f |= set(extra.get('f') or [])
+            ef |= set(extra.get('ef') or [])
+            c |= set(extra.get('c') or [])
+            ec |= set(extra.get('ec') or [])
             base_f = re.sub(r'\s*\([^)]*\)\s*$', '', r.get('f', '')).strip()
             base_c = re.sub(r'\s*\([^)]*\)\s*$', '', r.get('c', '')).strip()
             if base_f not in f | ef:
