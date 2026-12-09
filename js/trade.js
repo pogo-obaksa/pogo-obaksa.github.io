@@ -129,8 +129,8 @@
   var GAP = 20;
   var CARD = (W - PAD * 2 - GAP * (COLS - 1)) / COLS;   // 166
   var ROW_GAP = 18;
-  var NAME_GAP = 34;
-  var MEMO_GAP = 21;
+  var NAME_GAP = 44;   /* 카드 아래 이름 자리 — 긴 이름은 두 줄(이름 + 괄호 속 의상·폼) */
+  var MEMO_GAP = 18;   /* 이름 아래 메모 한 줄 */
   var BLOCK = CARD + NAME_GAP + MEMO_GAP;               // 카드 + 이름 + 메모
 
   /* ─────────────── 작은 도우미 ─────────────── */
@@ -1300,20 +1300,38 @@
     /* 잡은 볼 · 암컷 표시 — 카드 오른 아래 */
     drawCornerBadges(ctx, it, x, y);
 
-    /* 이름 */
+    /* 이름 — 한 줄에 다 들어가면 그대로, 넘치면 '이름'과 '(의상·폼)'을 두 줄로 나눈다 */
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
-    var nameY = y + CARD + NAME_GAP - 6;
-    shrinkFit(ctx, it.name, CARD + 4, [20, 18, 16, 15, 14], 800);
-    ctx.fillStyle = '#1E2040';
-    ctx.fillText(fitText(ctx, it.name, CARD + 4), x + CARD / 2, nameY);
+    var full = String(it.name || '');
+    var paren = full.match(/^(.*?)\s*\((.+)\)$/);
+    var head = paren ? paren[1] : full;
+    var detail = paren ? paren[2] : '';
+    var nameMax = CARD + 4;
+    var nameY = y + CARD + 30;
+
+    ctx.font = font(20, 800);
+    if (ctx.measureText(full).width <= nameMax) {
+      shrinkFit(ctx, full, nameMax, [20, 18, 16, 15, 14], 800);
+      ctx.fillStyle = '#1E2040';
+      ctx.fillText(fitText(ctx, full, nameMax), x + CARD / 2, nameY);
+    } else {
+      shrinkFit(ctx, head, nameMax, [20, 18, 17, 16], 800);
+      ctx.fillStyle = '#1E2040';
+      ctx.fillText(fitText(ctx, head, nameMax), x + CARD / 2, nameY - 8);
+      if (detail) {
+        shrinkFit(ctx, detail, nameMax, [14.5, 13.5, 12.5, 11.5], 700);
+        ctx.fillStyle = '#5A63D8';
+        ctx.fillText(fitText(ctx, detail, nameMax), x + CARD / 2, nameY + 11);
+      }
+    }
 
     /* 한 줄 메모 — 파란 작은 글씨 */
     var memo = String(it.memo || '').trim();
     if (memo) {
       ctx.font = font(14.5, 600);
       ctx.fillStyle = '#5A63D8';
-      ctx.fillText(fitText(ctx, memo, CARD + 8), x + CARD / 2, nameY + MEMO_GAP);
+      ctx.fillText(fitText(ctx, memo, CARD + 8), x + CARD / 2, y + CARD + NAME_GAP + MEMO_GAP + 2);
     }
     ctx.textAlign = 'left';
   }
