@@ -3169,7 +3169,7 @@
     { until: 40, dust: 10000, candy: 15 }
   ];
 
-  /* 40 → 50 : 반 레벨 단위 모래 / XL사탕 */
+  /* 40 → 50 : 반 레벨 단위 모래 / 사탕XL */
   var XL_DUST = [10000, 10000, 11000, 11000, 11000, 11000, 12000, 12000, 12000, 12000,
                  13000, 13000, 13000, 13000, 14000, 14000, 14000, 14000, 15000, 15000];
   var XL_CANDY = [10, 10, 10, 10, 12, 12, 12, 12, 15, 15,
@@ -3284,7 +3284,7 @@
       line = '목표 레벨이 현재보다 낮으면 계산할 수 없단다.';
     } else {
       line = '<b>' + levelLabel(from) + ' → ' + levelLabel(to) + '</b> · ' + kindLabel + ' · 강화 ' + res.steps + '회' +
-        (raw.xl > 0 ? ' · 40레벨 이후 구간에 XL사탕이 섞여 있지' : '');
+        (raw.xl > 0 ? ' · 40레벨 이후 구간에 사탕XL이 섞여 있지' : '');
     }
     $('#powerup-summary').innerHTML = line;
 
@@ -3691,7 +3691,7 @@
   }
 
   /* ─────────────── 사탕·별의모래 도달 레벨 역산기 ───────────────
-     지금 가진 모래·사탕·XL사탕을 다 넣으면 어디까지 오르는지, 40·50레벨까지 얼마나 모자란지를
+     지금 가진 모래·사탕·사탕XL을 다 넣으면 어디까지 오르는지, 40·50레벨까지 얼마나 모자란지를
      위 육성 계산기와 같은 비용 테이블(costAt)로 계산한다. 강화 1회 = 0.5레벨. */
   var revState = { from: 20, kind: 'normal', mon: null, a: 15, d: 15, s: 15 };
 
@@ -3862,7 +3862,7 @@
     } else {
       if (shortDust) bits.push('모래 <span class="short">' + num(shortDust) + '</span>');
       if (shortCandy) bits.push('사탕 <span class="short">' + num(shortCandy) + '</span>');
-      if (shortXl) bits.push('XL사탕 <span class="short">' + num(shortXl) + '</span>');
+      if (shortXl) bits.push('사탕XL <span class="short">' + num(shortXl) + '</span>');
     }
     return '<div class="rev-goal ' + (allOk ? 'is-ok' : 'is-short') + '">' +
       '<div class="rev-goal-head"><span class="rev-goal-title">' + target + '레벨까지</span>' +
@@ -3881,24 +3881,24 @@
 
     var head;
     if (reach.level <= from + 0.0001) {
-      /* 어느 재화가 발목을 잡는지 정확히 짚어 준다 (XL사탕 0개면 모래가 넘쳐도 40레벨에서 멈춘다) */
+      /* 어느 재화가 발목을 잡는지 정확히 짚어 준다 (사탕XL 0개면 모래가 넘쳐도 40레벨에서 멈춘다) */
       var step = revNeed(from, from + 0.5);
       var lack = [];
       if (step.dust > have.dust) lack.push('모래 ' + num(step.dust - have.dust) + '개');
       if (step.candy > have.candy) lack.push('사탕 ' + num(step.candy - have.candy) + '개');
-      if (step.xl > have.xl) lack.push('XL사탕 ' + num(step.xl - have.xl) + '개');
+      if (step.xl > have.xl) lack.push('사탕XL ' + num(step.xl - have.xl) + '개');
       head = '<span class="rev-hero-label">지금 가진 자원으로는</span>' +
         '<strong class="rev-hero-level">' + levelLabel(from) + ' 그대로</strong>' +
         '<span class="rev-hero-sub">강화 한 번에 모래 ' + num(step.dust) +
           (step.candy ? ' · 사탕 ' + num(step.candy) : '') +
-          (step.xl ? ' · XL사탕 ' + num(step.xl) : '') + '이 든단다. ' +
+          (step.xl ? ' · 사탕XL ' + num(step.xl) : '') + '이 든단다. ' +
           (lack.length ? lack.join(' · ') + '만 더 모으면 ' + levelLabel(from + 0.5) + '까지 갈 수 있단다.' : '') + '</span>';
     } else {
       head = '<span class="rev-hero-label">지금 가진 자원으로 도달 가능</span>' +
         '<strong class="rev-hero-level">' + levelLabel(reach.level) + '</strong>' +
         '<span class="rev-hero-sub">' + levelLabel(from) + ' → ' + levelLabel(reach.level) + ' · ' + kindLabel +
           ' · 강화 ' + reach.steps + '회 · 모래 ' + num(reach.used.dust) + ' · 사탕 ' + num(reach.used.candy) +
-          (reach.used.xl ? ' · XL사탕 ' + num(reach.used.xl) : '') + ' 소모</span>';
+          (reach.used.xl ? ' · 사탕XL ' + num(reach.used.xl) : '') + ' 소모</span>';
     }
 
     var p = revState.mon;
@@ -4855,7 +4855,7 @@
             '<strong>' + num(perfectCP(p, r.lv)) + '</strong></div>';
         }).join('') +
       '</div>' +
-      '<p class="dex-cp-note">XL사탕 없이 Lv.40에서 멈추면 <b>' + num(maxCP(p, CPM40)) + '</b>이란다.</p>' +
+      '<p class="dex-cp-note">사탕XL 없이 Lv.40에서 멈추면 <b>' + num(maxCP(p, CPM40)) + '</b>이란다.</p>' +
       '<h4 class="dex-h">CP → 개체값 역산 <span class="dex-h-sub">이 CP가 몇 %인지 바로</span></h4>' +
       '<div class="dex-iv" id="dex-iv-panel">' + dexIVPanelHTML() + '</div>' +
       '<div class="dex-mine">' +
@@ -7016,7 +7016,7 @@
 
   /* ─────────────── 커뮤데이 · 스포트라이트 1시간 파밍 계산기 ───────────────
      별의조각(모래 ×1.5) · 이벤트 배수 · 파인열매(사탕 ×2) · 메가진화(같은 타입 사탕 +1~2, XL 확률 ↑)를
-     한 시간 포획량에 곱해 모래·사탕·XL사탕 기대값을 보여 준다. 수치는 게임 공개 자료 기준이다. */
+     한 시간 포획량에 곱해 모래·사탕·사탕XL 기대값을 보여 준다. 수치는 게임 공개 자료 기준이다. */
   var FARM_TARGET = {
     wild:   { ko: '야생 일반', dust: 100, candy: 3,  xlFloor: 0 },
     stage2: { ko: '야생 2차 진화', dust: 300, candy: 5,  xlFloor: 1 },

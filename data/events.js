@@ -147,7 +147,7 @@
     E('noibat-spotlight', '음뱃 스포트라이트 아워', '2026-11-26T18:00:00+09:00', '2026-11-26T19:00:00+09:00', 'spotlight', {
       badge: '스포트라이트', emoji: '🦇', pokemonId: 714, priority: 60,
       desc: '18:00~19:00 음뱃 대량 발생이란다.\n음번까지 진화하려면 사탕 400개가 필요하단다.',
-      tip: '파인베리를 먹여 잡으면 사탕 2배라 진화용으로 딱이란다.\n이로치도 노려 볼 만하구나.',
+      tip: '파인열매를 먹여 잡으면 사탕 2배라 진화용으로 딱이란다.\n이로치도 노려 볼 만하구나.',
       source: 'https://leekduck.com/events/pokemonspotlighthour2026-11-26/',
       featuredMons: [
         { dex: 714, name: '음뱃', shiny: true, role: '대량 발생' }
@@ -306,7 +306,7 @@
       badge: '스포트라이트', emoji: '🪲', pokemonId: 767, priority: 45,
       searchPreset: { base: 'today', species: '꼬시레', label: '꼬시레 0~2성' },
       desc: '18:00~19:00 꼬시레 대량 발생에 사탕 2배까지란다.',
-      tip: '꼬시레는 도망을 잘 가니까 파인베리를 꼭 먹이렴.',
+      tip: '꼬시레는 도망을 잘 가니까 파인열매를 꼭 먹이렴.',
       source: 'https://leekduck.com/events/pokemonspotlighthour2026-12-03/',
       featuredMons: [
         { dex: 767, name: '꼬시레', shiny: true, role: '대량 발생' }
@@ -410,7 +410,7 @@
         'GO패스 랭크 1 · 포켓몬 HOME 전송 에너지 충전량 7배',
         'GO패스 랭크 10 · 포획 사탕 2배 (12월 커뮤니티 데이와 중첩 불가)',
         'GO패스 랭크 20 · 레이드 완료 시 XP 3,000 추가',
-        'GO패스 디럭스 · 일일 무료 레이드패스 최대 2개',
+        'GO패스 델럭스 · 일일 무료 레이드패스 최대 2개',
         '1·3·5성 레이드 보스 포획 시 특별 배경 등장 가능',
         '포켓몬 HOME → 챔피언스 전송 시 챔피언스 우편함 선물'
       ],
@@ -482,7 +482,7 @@
       badge: '스포트라이트', pokemonId: 396, priority: 50,
       searchPreset: { base: 'today', species: '찌르꼬', label: '찌르꼬 0~2성' },
       desc: '18:00~19:00 찌르꼬가 쏟아지고, 잡을 때마다 별의모래가 2배로 들어온단다.',
-      tip: '별의모래가 모자랄 때 제일 이득인 스포트라이트란다.\n파인베리를 먹여 잡으면 사탕까지 같이 챙긴단다.',
+      tip: '별의모래가 모자랄 때 제일 이득인 스포트라이트란다.\n파인열매를 먹여 잡으면 사탕까지 같이 챙긴단다.',
       source: 'https://leekduck.com/events/pokemonspotlighthour2026-12-10/',
       featuredMons: [
         { dex: 396, name: '찌르꼬', shiny: true, role: '대량 발생' }
