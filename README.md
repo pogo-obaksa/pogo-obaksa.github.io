@@ -153,7 +153,7 @@ python3 tools/build_trade_forms.py --check        # 규칙 검사(이름 겹침�
 - 아이콘은 같은 저장소의 두 폴더를 **합쳐서** 봅니다. 최근(2025~2026) 의상은 `Images/Pokemon - 256x256/…` 에만 있습니다
   (예: 고글 쓴 파이리 = `pm4.fGOGGLES_2026.icon.png`).
 - 꼬리표 → 한글 이름 표는 `tools/trade_assets.py` 의 `COSTUME` · `FORM` 에 있습니다. 새 이벤트 의상이 생기면 여기에 한 줄 추가하고 다시 굽습니다(표에 없는 꼬리표는 `unknown_suffixes()` 가 알려 줍니다).
-- 배경의 `ch`(그림이 있는 높이 비율)·`dark`·`tint` 는 스크립트가 그림을 재서 채웁니다.
+- 배경의 `ch`(그림이 있는 높이 비율)·`dark`·`tint` 는 스크립트가 그림을 재서 채웁니다. 같은 스크립트가 배경 고르기 판에 쓸 썸네일 `assets/trade-bg/{id}.webp`(256px, 75장 약 660KB)도 함께 굽고, `data/trade-themes.js` 의 `t` 에 그 경로를 넣습니다 — 배경을 새로 넣으면 썸네일까지 같이 커밋하세요(`--check` 가 빠진 썸네일을 잡습니다).
 - 캐시는 `tools/cache/` 에 남습니다(아이콘 목록 JSON · 배경 PNG). `--refresh` 없이 돌리면 캐시로만 다시 굽습니다.
 
 ## 이미지(스프라이트·일러스트) 호스트
