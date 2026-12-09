@@ -574,3 +574,80 @@ def icon_name(dex, suffix, shiny=False, female=False):
     """아이콘 파일 이름 — pm{도감}.{꼬리표}.{g2.}{s.}icon.png"""
     mid = (suffix + '.') if suffix else ''
     return 'pm%d.%s%s%sicon.png' % (dex, mid, 'g2.' if female else '', 's.' if shiny else '')
+
+
+# ── 그림이 기본 종과 똑같은 꼬리표 걸러 내기 ──────────────────────────────
+# 게임 에셋에는 이름만 다르고 그림이 기본 종과 완전히 같은 꼬리표가 섞여 있다
+# (예: cONE_YEAR_ANNIVERSARY 가 붙은 뮤츠·루기아는 그냥 기본 그림).
+# 이름만 보고 넣으면 '뮤츠 (1주년)'처럼 없는 의상이 생기므로, 아이콘을 16×16
+# 회색조로 줄여 지문을 만들고 기본 종과 비교해 같은 것은 뺀다.
+HASH_CACHE = os.path.join('tools', 'cache', 'icon-hashes.json')
+_hashes = None
+
+
+def _load_hashes():
+    global _hashes
+    if _hashes is None:
+        try:
+            with open(HASH_CACHE, encoding='utf-8') as fh:
+                _hashes = json.load(fh)
+        except Exception:
+            _hashes = {}
+    return _hashes
+
+
+def _save_hashes():
+    os.makedirs(os.path.dirname(HASH_CACHE), exist_ok=True)
+    with open(HASH_CACHE, 'w', encoding='utf-8') as fh:
+        json.dump(_hashes, fh)
+
+
+def icon_sig(dex, suffix):
+    """16×16 회색조 지문(리스트) — 없거나 못 받으면 None."""
+    cache = _load_hashes()
+    key = '%d|%s' % (dex, suffix)
+    if key in cache:
+        return cache[key]
+    try:
+        import io
+        from PIL import Image
+    except Exception:
+        return None
+    name = icon_name(dex, suffix)
+    data = None
+    for host in (ICON_RAW, ICON2_RAW):
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(host + name,
+                                             headers={'User-Agent': 'pogo-obaksa-build/1.0'})
+                with urllib.request.urlopen(req, timeout=30) as res:
+                    data = res.read()
+                break
+            except Exception:
+                data = None
+                time.sleep(0.3)
+        if data:
+            break
+    if not data:
+        return None
+    im = Image.open(io.BytesIO(data)).convert('RGBA')
+    bg = Image.new('RGBA', im.size, (255, 255, 255, 255))
+    bg.alpha_composite(im)
+    small = bg.convert('L').resize((16, 16), Image.BILINEAR)
+    sig = [int(v) for v in small.tobytes()]
+    cache[key] = sig
+    _save_hashes()
+    return sig
+
+
+def same_art(dex, a, b, tol=0.0):
+    """두 꼬리표의 그림이 사실상 같은지 (평균 차이 tol 이하).
+
+    기본값 0 = 픽셀까지 같은 복사본만 잡는다. 16×16 지문은 작아서 1~2 정도의
+    차이는 진짜 의상에서도 나온다(모자·선글라스가 작은 경우).
+    """
+    sa, sb = icon_sig(dex, a), icon_sig(dex, b)
+    if not sa or not sb or len(sa) != len(sb):
+        return False
+    diff = sum(abs(x - y) for x, y in zip(sa, sb)) / float(len(sa))
+    return diff <= tol

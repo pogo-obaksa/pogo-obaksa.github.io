@@ -46,6 +46,7 @@ def build(refresh=False):
     rows = []
     missing_label = []
     skipped = []
+    same_as_base = []
     for poke_id in sorted(icons):
         base = dex.get(poke_id)
         if not base:
@@ -63,6 +64,10 @@ def build(refresh=False):
             label = ta.costume_label(poke_id, suffix)
             if not label:
                 missing_label.append('%d %s' % (poke_id, suffix))
+                continue
+            # 이름만 다르고 그림이 기본 종과 똑같은 에셋(예: 뮤츠 '1주년')은 뺀다
+            if ta.same_art(poke_id, suffix, ''):
+                same_as_base.append('%s %s' % (base['n'], label))
                 continue
             rows.append({
                 'b': poke_id,
@@ -91,7 +96,7 @@ def build(refresh=False):
     text = (HEADER +
             '\nwindow.HUB_TRADE_COSTUMES = [\n' + body + '\n];\n' +
             '\nwindow.HUB_TRADE_G2 = [' + g2 + '];\n')
-    return text, rows, skipped
+    return text, rows, skipped, same_as_base
 
 
 def check():
@@ -117,7 +122,7 @@ def main():
     if '--check' in sys.argv:
         check()
         return
-    text, rows, skipped = build(refresh='--refresh' in sys.argv)
+    text, rows, skipped, same_as_base = build(refresh='--refresh' in sys.argv)
     if '--list' in sys.argv:
         for r in rows:
             print('%-4d %-28s %s' % (r['b'], r['c'], r['n']))
@@ -126,6 +131,8 @@ def main():
         fh.write(text)
     print('%s — 의상 %d종 (기본 종 %d)' % (
         OUT, len(rows), len({r['b'] for r in rows})))
+    if same_as_base:
+        print('기본 그림과 같아 뺀 것:', ', '.join(same_as_base))
     if skipped:
         print('건너뜀:', ', '.join(skipped[:10]))
 
