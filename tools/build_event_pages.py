@@ -1388,18 +1388,16 @@ def build_month(data, events, by_id, year=2026, month=12):
             rows.append([span(e),
                          f'<a href="../raid/{b["id"]}.html">{esc(b["kr"])}</a>'
                          f'<span class="gsub">{esc(b["tier"])}</span>',
-                         boss_weak_txt(data, b), boss_cp(data, b),
-                         f'<a href="../raid/{b["id"]}.html">공략</a>'])
+                         boss_weak_txt(data, b), boss_cp(data, b)])
         elif e['id'] in PAGE_META:
             rows.append([span(e),
-                         f'<a href="{e["id"]}.html">{esc(e["title"])}</a>', '보스별 상이', '—',
-                         f'<a href="{e["id"]}.html">정리</a>'])
+                         f'<a href="{e["id"]}.html">{esc(e["title"])}</a>', '보스별 상이', '—'])
         else:
-            rows.append([span(e), esc(e['title']), '—', '—', '—'])
+            rows.append([span(e), esc(e['title']), '—', '—'])
     body += sec('ev-raids', f'{month}월 레이드 로테이션',
                 para('5성·메가·그림자 레이드만 모았단다. 표의 약점과 포획 CP는 100% 개체 기준이니, '
                      '보스 이름을 누르면 카운터 TOP 6까지 볼 수 있단다.')
-                + table(f'{year}년 {month}월 레이드 로테이션', ['기간', '보스', '약점', '포획 CP', '공략'], rows))
+                + table(f'{year}년 {month}월 레이드 로테이션', ['기간', '보스', '약점', '포획 CP'], rows))
 
     # 4) 한 시간·하루 일정 (스포트라이트·레이드 아워·맥스 먼데이·레이드 데이)
     rows = []
@@ -1426,16 +1424,17 @@ def build_month(data, events, by_id, year=2026, month=12):
     for e in day_events:
         if e['category'] != 'event':
             continue
-        detail = f'<a href="{e["id"]}.html">정리</a>' if e['id'] in PAGE_META else '—'
         summary = (e.get('bonuses') or [(e.get('desc') or '').split('\n')[0]])[0]
         if e['start'] and dt(e['start']).date() == dt(e['end']).date():
             when = mdw(dt(e['start']))
         else:
             when = span(e)
-        rows.append([when, esc(e['title']), esc(summary), detail])
+        title_html = (f'<a href="{e["id"]}.html">{esc(e["title"])}</a>' if e['id'] in PAGE_META
+                      else esc(e['title']))
+        rows.append([when, title_html, esc(summary)])
     body += sec('ev-main', f'{month}월 시즌·메인 이벤트',
                 para('한 주 이상 이어지는 큰 일정이란다. 기간이 길어서 잊기 쉬우니, 시작일과 종료일을 같이 적어 두렴.')
-                + table(f'{year}년 {month}월 시즌·메인 이벤트', ['기간', '일정', '내용', '정리'], rows))
+                + table(f'{year}년 {month}월 시즌·메인 이벤트', ['기간', '일정', '내용'], rows))
 
     # 6) 배틀리그 주간
     rows = []
