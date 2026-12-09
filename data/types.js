@@ -38,7 +38,7 @@
     electric: { super: ['water', 'flying'], weak: ['electric', 'grass', 'dragon'], none: ['ground'] },
     grass:    { super: ['water', 'ground', 'rock'], weak: ['fire', 'grass', 'poison', 'flying', 'bug', 'dragon', 'steel'], none: [] },
     ice:      { super: ['grass', 'ground', 'flying', 'dragon'], weak: ['fire', 'water', 'ice', 'steel'], none: [] },
-    fighting: { super: ['normal', 'ice', 'rock', 'dark', 'steel'], weak: ['poison', 'flying', 'psychic', 'bug', 'fairy'], none: [] },
+    fighting: { super: ['normal', 'ice', 'rock', 'dark', 'steel'], weak: ['poison', 'flying', 'psychic', 'bug', 'fairy'], none: ['ghost'] },
     poison:   { super: ['grass', 'fairy'], weak: ['poison', 'ground', 'rock', 'ghost'], none: ['steel'] },
     ground:   { super: ['fire', 'electric', 'poison', 'rock', 'steel'], weak: ['grass', 'bug'], none: ['flying'] },
     flying:   { super: ['grass', 'fighting', 'bug'], weak: ['electric', 'rock', 'steel'], none: [] },

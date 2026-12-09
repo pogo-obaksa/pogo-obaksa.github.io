@@ -155,7 +155,7 @@
       id: 'mega-skarmory', kr: '메가무장조', en: 'Mega Skarmory', types: ['steel', 'flying'],
       tier: '메가 레이드', status: 'soon', dex: 227, avail: '12/16 06:00 ~ 12/22 22:00',
       start: '2026-12-16T06:00:00+09:00', end: '2026-12-22T22:00:00+09:00',
-      note: '강철·비행이란다.\n불꽃·전기가 1.6배로 들어가고, 얼음·바위도 약점이구나.'
+      note: '강철·비행이란다.\n불꽃·전기가 1.6배로 들어가는데, 얼음·바위는 강철이 막아 1배로밖에 안 꽂히구나.'
     },
     {
       id: 'lugia', kr: '루기아', en: 'Lugia', types: ['psychic', 'flying'],
@@ -179,7 +179,7 @@
       id: 'thundurus-therian', kr: '볼트로스 (영물 폼)', en: 'Thundurus (Therian)', types: ['electric', 'flying'],
       tier: '5성 레이드', status: 'soon', dex: 10020, avail: '12/30 06:00 ~ 2027/01/05 22:00',
       start: '2026-12-30T06:00:00+09:00', end: '2027-01-05T22:00:00+09:00',
-      note: '전기·비행이란다.\n바위·얼음이 1.6배로 강하고, 땅은 비행에 막혀 아예 들어가지 않으니 땅 딜러는 피하렴.'
+      note: '전기·비행이란다.\n바위·얼음이 1.6배로 강하고, 땅은 비행에 막혀 0.625배로 오히려 반감되니 땅 딜러는 피하렴.'
     },
     {
       id: 'landorus-therian', kr: '랜드로스 (영물 폼)', en: 'Landorus (Therian)', types: ['ground', 'flying'],
@@ -203,7 +203,7 @@
       id: 'dmax-sandshrew-alola', kr: '다이맥스 알로라 모래두지', en: 'Dynamax Alolan Sandshrew', types: ['ice', 'steel'],
       tier: '다이맥스 (맥스배틀)', status: 'soon', dex: 10101, avail: '12/21 06:00 ~ 21:00 (맥스 먼데이)', max: true,
       start: '2026-12-21T06:00:00+09:00', end: '2026-12-21T21:00:00+09:00',
-      note: '얼음·강철이란다.\n불꽃·격투·땅 맥스무브가 1.6배로 들어가구나.'
+      note: '얼음·강철이란다.\n불꽃·격투 맥스무브가 2.56배로 들어가고, 땅은 1.6배구나.'
     },
     {
       id: 'dmax-magikarp', kr: '다이맥스 잉어킹', en: 'Dynamax Magikarp', types: ['water'],

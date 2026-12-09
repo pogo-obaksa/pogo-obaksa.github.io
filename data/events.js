@@ -443,7 +443,7 @@
     E('mega-gengar', '메가팬텀 메가 레이드', '2026-12-09T06:00:00+09:00', '2026-12-15T22:00:00+09:00', 'raid', {
       badge: '메가 레이드', pokemonId: 10038, priority: 45, boss: 'mega-gengar',
       desc: '메가팬텀이 12/9 06:00 ~ 12/15 22:00 메가 레이드에 나온단다.\n고스트·독 복합이라 땅·에스퍼·고스트·악이 약점이구나.',
-      tip: '독 타입이 붙어 있어 땅 공격이 2.56배로 꽂힌단다.\n메가 에너지를 모아 두면 고스트 딜러로 오래 써먹는단다.',
+      tip: '독 타입이 붙어 있어 땅 공격이 1.6배로 꽂힌단다.\n메가 에너지를 모아 두면 고스트 딜러로 오래 써먹는단다.',
       source: 'https://leekduck.com/events/mega-gengar-in-mega-raids-december-2026/',
       featuredMons: [
         { dex: 10038, name: '메가팬텀', role: '메가 레이드 보스' },
@@ -540,7 +540,7 @@
     }),
     E('mega-skarmory', '메가무장조 메가 레이드', '2026-12-16T06:00:00+09:00', '2026-12-22T22:00:00+09:00', 'raid', {
       badge: '메가 레이드', pokemonId: 227, priority: 40, boss: 'mega-skarmory',
-      desc: '메가무장조가 12/16 06:00 ~ 12/22 22:00 메가 레이드에 나온단다.\n강철·비행이라 불꽃·전기가 1.6배로 들어가고, 얼음·바위도 약점이구나.',
+      desc: '메가무장조가 12/16 06:00 ~ 12/22 22:00 메가 레이드에 나온단다.\n강철·비행이라 불꽃·전기가 1.6배로 들어가는데, 얼음·바위는 강철이 막아 1배로밖에 안 꽂히구나.',
       tip: '방어가 아주 높아서 시간이 걸린단다.\n불꽃 딜러를 넉넉히 데려가렴.',
       source: 'https://leekduck.com/events/mega-skarmory-in-mega-raids-december-2026/',
       featuredMons: [
@@ -593,7 +593,7 @@
     E('max-monday-sandshrew', '다이맥스 알로라 모래두지 맥스 먼데이', '2026-12-21T06:00:00+09:00', '2026-12-21T21:00:00+09:00', 'max', {
       badge: '맥스 먼데이', pokemonId: 10101, priority: 45, boss: 'dmax-sandshrew-alola',
       desc: '12/21 맥스 먼데이 메인은 알로라 모래두지(얼음·강철)란다.\n06:00~21:00 파워스팟이 평소보다 많이 열린단다.',
-      tip: '불꽃·격투·땅 맥스무브가 1.6배로 꽂힌단다.\n강철이 붙어 있어 불꽃 하나만 믿기엔 아쉬우니 격투도 챙기렴.',
+      tip: '불꽃·격투 맥스무브가 2.56배로 꽂히고, 땅은 1.6배로 들어간단다.\n얼음 기술은 강철에 막히니 불꽃과 격투를 같이 챙기렴.',
       source: 'https://leekduck.com/events/max-mondays-2026-12-21/',
       featuredMons: [
         { dex: 10101, name: '알로라 모래두지', shiny: true, role: '맥스배틀 메인 · 다이맥스' }
@@ -713,7 +713,7 @@
     }),
     E('trio-therian', '토네로스·볼트로스·랜드로스 (영물 폼) 5성 레이드', '2026-12-30T06:00:00+09:00', '2027-01-05T22:00:00+09:00', 'raid', {
       badge: '5성 레이드', pokemonId: 10019, priority: 62, boss: 'tornadus-therian',
-      desc: '12/30 06:00 ~ 1/5 22:00 영물 폼 세 전설이 5성 레이드에 나온단다.\n비행·전기·땅 조합이라 얼음과 바위가 잘 꽂히구나.',
+      desc: '12/30 06:00 ~ 1/5 22:00 영물 폼 세 전설이 5성 레이드에 나온단다.\n비행·전기·땅 조합이라 얼음이 셋 모두에게 1.6~2.56배로 꽂히고, 바위도 토네로스·볼트로스엔 잘 먹히구나.',
       tip: '세 마리 모두 이로치가 열려 있단다.\n12/30 18~19시 레이드 아워에 몰아 돌리렴.',
       source: 'https://leekduck.com/events/tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026/',
       featuredMons: [
