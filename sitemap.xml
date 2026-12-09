@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 오박사의 포켓몬 백과사전 (포켓몬고 허브) — https://pogo-obaksa.github.io/
-     홈 1 + 친구추가 1 + 공략 12편 + 정책 3 + 단독 도구 3 + 레이드 34 = 총 54개 URL.
+     홈 1 + 친구추가 1 + 교환 목록 1 + 공략 12편 + 정책 3 + 단독 도구 3 + 레이드 34 = 총 55개 URL.
      레이드 항목은 tools/build_raid_pages.py 가 생성한다. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -20,6 +20,12 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pogo-obaksa.github.io/trade.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://pogo-obaksa.github.io/trade-cost.html</loc>

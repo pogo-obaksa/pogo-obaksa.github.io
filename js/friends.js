@@ -326,6 +326,29 @@ function toggleQR(btn) {
 initSeg('fr-team', 'data-team');
 initSeg('fr-purpose', 'data-purpose');
 
+/* 교환 목록(trade.html)에서 넘어오면 목적을 ‘배틀·교환’으로 맞춰 둔다 — ?purpose=trade */
+(function applyQuery() {
+  let purpose = '';
+  try { purpose = String(new URLSearchParams(location.search).get('purpose') || ''); } catch (e) { purpose = ''; }
+  const alias = { raid: 'raid', gift: 'gift', battle: 'battle', trade: 'battle', exchange: 'battle' };
+  const key = alias[purpose];
+  if (!key) return;
+  state.purpose = key;
+  $$('#fr-purpose button').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-purpose') === key));
+  updateExpiryText();
+  if (purpose === 'trade') {
+    /* 게시판 목록도 교환 글만 보이게 맞춘다 */
+    state.filter = key;
+    $$('#fr-filters .chip').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-filter') === key));
+    /* 좁은 화면에서 걸러진 칩이 가려지지 않게 가로 스크롤을 맞춰 준다 */
+    const row = $('#fr-filters');
+    const on = $('#fr-filters .chip.is-active');
+    if (row && on) row.scrollLeft = Math.max(0, on.offsetLeft - 12);
+    setStatus('교환표를 만들고 왔구나. 목적을 ‘배틀·교환’으로 맞춰 뒀단다 — 메모에 원하는 포켓몬과 내줄 포켓몬을 적어 보렴.', 'ok');
+    if (window.gtag) window.gtag('event', 'friends_from_trade', {});
+  }
+})();
+
 const codeInput = $('#fr-code');
 if (codeInput) {
   codeInput.addEventListener('input', () => {
