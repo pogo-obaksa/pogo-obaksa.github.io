@@ -28,6 +28,9 @@
   var ICON2_RAW = 'https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon%20-%20256x256/Addressable%20Assets/';
   var BG_CDN = 'https://cdn.jsdelivr.net/gh/PokeMiners/pogo_assets@master/Images/LocationCards/';
   var BG_RAW = 'https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/LocationCards/';
+  /* 잡은 볼 아이콘 — Images/Items 의 인게임 스프라이트 */
+  var ITEM_CDN = 'https://cdn.jsdelivr.net/gh/PokeMiners/pogo_assets@master/Images/Items/';
+  var ITEM_RAW = 'https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Items/';
 
   var WATERMARK = 'pogo-obaksa.github.io/trade.html';
 
@@ -40,38 +43,13 @@
   };
 
   /* 카드 배경 — 실제 포켓몬고 인게임 스페셜 배경(sb_*)과 로케이션 카드(lc_*).
+     목록 자체는 data/trade-themes.js (tools/build_trade_themes.py 가 굽는다)에서 온다.
      ch  : 그림에서 실제로 그림이 있는 높이 비율(아래는 게임에서 잘려 나가는 여백이라 잘라 낸다)
      dark: 어두운 배경이라 포켓몬 뒤에 빛무리를 깔아야 하는지
      tint: 그림을 못 받았을 때 대신 까는 색 */
-  var THEMES = [
-    { id: '', label: '배경 없음' },
-
-    { id: 'wormhole', label: '울트라홀', g: '고페스트 · GO투어', file: 'sb_GoFest2024_wormhole.png', ch: 0.87, dark: true, tint: '#36204C' },
-    { id: 'wormhole_moon', label: '울트라홀 · 달', g: '고페스트 · GO투어', file: 'sb_GoFest2024_wormhole_moon.png', ch: 0.87, dark: true, tint: '#233673' },
-    { id: 'wormhole_sun', label: '울트라홀 · 해', g: '고페스트 · GO투어', file: 'sb_GoFest2024_wormhole_sun.png', ch: 0.87, dark: true, tint: '#3B2741' },
-    { id: 'radiance', label: '고페스트 2024 · 빛', g: '고페스트 · GO투어', file: 'sb_GoFest2024_radiance.png', ch: 1, dark: false, tint: '#E69850' },
-    { id: 'umbra', label: '고페스트 2024 · 어둠', g: '고페스트 · GO투어', file: 'sb_GoFest2024_umbra.png', ch: 0.85, dark: true, tint: '#2B5F9E' },
-    { id: 'go_fest25', label: '고페스트 2025', g: '고페스트 · GO투어', file: 'sb_GoFest2025.png', ch: 0.72, dark: true, tint: '#4A3328' },
-    { id: 'dmax', label: '다이맥스 · 에터나투스', g: '고페스트 · GO투어', file: 'sb_GoFest2025_Eternatus.png', ch: 0.79, dark: true, tint: '#3E1494' },
-    { id: 'wild', label: '와일드에어리어', g: '고페스트 · GO투어', file: 'sb_GOWA2025_Global.png', ch: 0.82, dark: true, tint: '#533559' },
-    { id: 'black', label: '블랙 (GO투어 2025)', g: '고페스트 · GO투어', file: 'sb_GoTour2025_black.png', ch: 0.87, dark: true, tint: '#121212' },
-    { id: 'white', label: '화이트 (GO투어 2025)', g: '고페스트 · GO투어', file: 'sb_GoTour2025_white.png', ch: 0.94, dark: false, tint: '#B1B1B1' },
-    { id: 'gold', label: '골드 (GO투어 2026)', g: '고페스트 · GO투어', file: 'sb_GoTour2026_gold.png', ch: 1, dark: false, tint: '#A5893B' },
-    { id: 'silver', label: '실버 (GO투어 2026)', g: '고페스트 · GO투어', file: 'sb_GoTour2026_silver.png', ch: 1, dark: false, tint: '#6F767B' },
-    { id: 'ruby', label: '루비 (GO투어 2026)', g: '고페스트 · GO투어', file: 'sb_GoTour2026_ruby.png', ch: 1, dark: false, tint: '#B37D6A' },
-    { id: 'sapphire', label: '사파이어 (GO투어 2026)', g: '고페스트 · GO투어', file: 'sb_GoTour2026_sapphire.png', ch: 0.75, dark: true, tint: '#2E4DA0' },
-    { id: 'midautumn', label: '한가위', g: '고페스트 · GO투어', file: 'sb_MidAutumn.png', ch: 1, dark: true, tint: '#2034B4' },
-    { id: 'colors', label: '축제의 색', g: '고페스트 · GO투어', file: 'sb_FestivalofColors_2026.png', ch: 1, dark: true, tint: '#4B4576' },
-    { id: 'anniv9', label: '9주년', g: '고페스트 · GO투어', file: 'sb_9thAnniversary.png', ch: 1, dark: true, tint: '#65360E' },
-    { id: 'season20', label: '시즌 20 (변신)', g: '고페스트 · GO투어', file: 'sb_Season20_TalesOfTransformation.png', ch: 0.83, dark: true, tint: '#602F5D' },
-
-    { id: 'seoul', label: '서울 (시티사파리 2023)', g: '로케이션', file: 'lc_CitySafari2023_seoul_2023.png', ch: 0.85, dark: false, tint: '#6D8191' },
-    { id: 'incheon', label: '인천 (시티사파리 2024)', g: '로케이션', file: 'lc_CitySafari2024_incheon.png', ch: 0.85, dark: false, tint: '#92A2B3' },
-    { id: 'busan', label: '부산 (불꽃축제 2025)', g: '로케이션', file: 'lc_busanFireworksFestival_2025.png', ch: 0.79, dark: false, tint: '#80AEC7' },
-    { id: 'yeouido', label: '여의도 벚꽃 (2025)', g: '로케이션', file: 'lc_CherryBlossomFest2025_yeouido.png', ch: 0.77, dark: false, tint: '#B59AA2' },
-    { id: 'osaka', label: '오사카 (고페스트 2025)', g: '로케이션', file: 'lc_GoFest2025_osaka.png', ch: 0.93, dark: false, tint: '#8B9EB8' },
-    { id: 'paris', label: '파리 (고페스트 2025)', g: '로케이션', file: 'lc_GoFest2025_paris.png', ch: 0.86, dark: false, tint: '#949FA7' }
-  ];
+  var THEMES = (window.HUB_TRADE_THEMES && window.HUB_TRADE_THEMES.length)
+    ? window.HUB_TRADE_THEMES
+    : [{ id: '', label: '배경 없음' }];
 
   /* 예전 저장값의 배경 이름은 지금 배경으로 옮겨 준다 */
   var THEME_ALIAS = { pink: 'ruby', ultra: 'wormhole', aurora: 'umbra', primal: 'radiance' };
@@ -90,12 +68,14 @@
   /* 카드 왼쪽 위 미니 배지 — 그림만 보고도 바로 구분되게 */
   var MARKS = [
     { id: '', label: '배지 없음' },
+    { id: 'dmax', label: '다이맥스' },
     { id: 'gmax', label: '거다이맥스' },
     { id: 'sig', label: '전용기' },
     { id: 'guar', label: '반짝확정' }
   ];
 
   var MARK_STYLE = {
+    dmax: { label: '다이맥스', c1: '#7C9CF5', c2: '#3B5BC8', ink: '#FFFFFF', glyph: 'cloud' },
     gmax: { label: '거다이맥스', c1: '#FF5F7E', c2: '#E23157', ink: '#FFFFFF', glyph: 'cloud' },
     sig: { label: '전용기', c1: '#8B5CF6', c2: '#4F46E5', ink: '#FFFFFF', glyph: 'diamond' },
     guar: { label: '반짝확정', c1: '#FFD86B', c2: '#F0A81B', ink: '#4A2B00', glyph: 'spark' }
@@ -119,7 +99,28 @@
     return CHIPS.some(function (c) { return c.id === id; });
   }
 
-  var FORM_LABEL = { alola: '알로라', galar: '가라르', hisui: '히스이', paldea: '팔데아', gmax: '거다이맥스', costume: '의상' };
+  /* 잡았을 때 쓰인 볼 — 게임에서 포켓몬 카드 오른 아래에 작게 찍힌다 */
+  var BALLS = [
+    { id: '', label: '볼 표시 없음' },
+    { id: 'poke', label: '몬스터볼', file: 'pokeball_sprite.png' },
+    { id: 'great', label: '슈퍼볼', file: 'greatball_sprite.png' },
+    { id: 'ultra', label: '하이퍼볼', file: 'ultraball_sprite.png' },
+    { id: 'master', label: '마스터볼', file: 'masterball_sprite.png' },
+    { id: 'premier', label: '프리미어볼', file: 'premierball_sprite.png' },
+    { id: 'safari', label: '사파리볼', file: 'wildball_sprite.png' },
+    { id: 'beast', label: '울트라볼', file: 'beastball_sprite.png' }
+  ];
+
+  function isBall(id) {
+    return BALLS.some(function (b) { return b.id === id; });
+  }
+
+  function ballById(id) {
+    for (var i = 0; i < BALLS.length; i++) if (BALLS[i].id === id) return BALLS[i];
+    return null;
+  }
+
+  var FORM_LABEL = { alola: '알로라', galar: '가라르', hisui: '히스이', paldea: '팔데아', gmax: '거다이맥스', mega: '메가', special: '특수', costume: '의상' };
 
   /* 캔버스 레이아웃 — 출력 PNG 는 폭 1,200px, 카드 6열 */
   var W = 1200;
@@ -154,7 +155,9 @@
   var INDEX = [];
   var FORM_BY_ID = {};
   var COSTUMES = [];
+  var G2 = {};   /* 암컷 그림이 있는 조합: '도감번호|아이콘 꼬리표' → true */
   (function buildIndex() {
+    (window.HUB_TRADE_G2 || []).forEach(function (key) { G2[key] = 1; });
     var dex = window.HUB_POKEDEX || [];
     var forms = window.HUB_TRADE_FORMS || [];
     var costumes = window.HUB_TRADE_COSTUMES || [];
@@ -162,8 +165,9 @@
       INDEX.push({ dex: p.id, name: p.n, en: p.e || '', form: '', base: p.id, icon: '', tag: '' });
     });
     forms.forEach(function (f) {
-      INDEX.push({ dex: f.id, name: f.n, en: '', form: f.k, base: f.b, icon: '', tag: '' });
-      FORM_BY_ID[f.id] = f;
+      INDEX.push({ dex: f.id, name: f.n, en: '', form: f.k, base: f.b, icon: f.c || '', tag: f.t || '' });
+      /* 예전 저장값 호환 — 도감에 따로 번호가 있는 폼(지역 폼·거다이맥스)만 기억한다 */
+      if (f.id >= 10000) FORM_BY_ID[f.id] = f;
     });
     /* 의상(코스튬) — 도감번호는 기본 종과 같고, 인게임 의상 아이콘 꼬리표(icon)를 들고 다닌다 */
     costumes.forEach(function (c) {
@@ -208,7 +212,8 @@
     out.sort(function (a, b) {
       return a.score - b.score || a.e.name.length - b.e.name.length || a.e.dex - b.e.dex;
     });
-    var max = (only || costumeWord) ? 60 : 8;
+    /* 폼·의상 이름으로 찾으면 결과가 수십 개다 — 후보를 넉넉히 보여 준다 */
+    var max = (only || costumeWord) ? 80 : 60;
     return out.slice(0, max).map(function (x) { return x.e; });
   }
 
@@ -239,7 +244,19 @@
     return 'sprites/pokemon/other/official-artwork/' + (shiny ? 'shiny/' : '') + dex + '.png';
   }
   function imgKey(it) {
-    return String(it.base || it.dex) + '|' + (it.form || '') + '|' + (it.shiny ? 's' : 'n') + '|' + it.dex + '|' + (it.icon || '');
+    return String(it.base || it.dex) + '|' + (it.form || '') + '|' + (it.shiny ? 's' : 'n') + '|' +
+      it.dex + '|' + (it.icon || '') + '|' + (it.gender || '');
+  }
+
+  /* 인게임 아이콘 파일 이름 — pm{도감}.{꼬리표.}{g2.}{s.}icon.png */
+  function iconFile(b, fs, shiny, female) {
+    return 'pm' + b + '.' + (fs ? fs + '.' : '') + (female ? 'g2.' : '') +
+      (shiny ? 's.' : '') + 'icon.png';
+  }
+
+  /* 이 항목에 암컷 그림이 있는지 */
+  function hasFemale(it) {
+    return !!G2[(it.base || it.dex) + '|' + (it.icon || '')];
   }
 
   function pushIcon(urls, file) {
@@ -251,19 +268,19 @@
   /* 포켓몬고 인게임 아이콘 → (없으면) 3D home → 공식 일러스트 순서.
      지역 폼·거다이맥스는 인게임 아이콘이 아직 없는 종이 있어서, 그때는 폼이 살아 있는
      home/일러스트로 먼저 넘어가고 인게임 기본 아이콘은 맨 뒤에 둔다. */
-  function artUrls(dex, base, form, name, shiny, icon) {
+  function artUrls(dex, base, form, name, shiny, icon, female) {
     var urls = [];
-    /* 의상(코스튬)은 인게임 아이콘 꼬리표를 폼 자리에 그대로 끼워 넣는다
-       (pm25.cHALLOWEEN_2017.icon.png · 이로치는 ….s.icon.png) */
+    /* 의상(코스튬)·특수 폼은 인게임 아이콘 꼬리표를 폼 자리에 그대로 끼워 넣는다
+       (pm25.cHALLOWEEN_2017.icon.png · 암컷은 ….g2.icon.png · 이로치는 ….s.icon.png) */
     var fs = icon || formSuffix(form, name);
     var b = base || dex;
-    if (fs) {
-      if (shiny) pushIcon(urls, 'pm' + b + '.' + fs + '.s.icon.png');
-      pushIcon(urls, 'pm' + b + '.' + fs + '.icon.png');
-    } else {
-      if (shiny) pushIcon(urls, 'pm' + b + '.s.icon.png');
-      pushIcon(urls, 'pm' + b + '.icon.png');
+    var fem = !!(female && G2[b + '|' + fs]);
+    if (fem) {
+      if (shiny) pushIcon(urls, iconFile(b, fs, true, true));
+      pushIcon(urls, iconFile(b, fs, false, true));
     }
+    if (shiny) pushIcon(urls, iconFile(b, fs, true, false));
+    pushIcon(urls, iconFile(b, fs, false, false));
     urls.push(CDN + homePath(dex, shiny), RAW + homePath(dex, shiny));
     /* home 그림이 아직 없는 폼(일부 거다이맥스 등)은 공식 일러스트로 넘어간다 */
     urls.push(CDN + artPath(dex, shiny), RAW + artPath(dex, shiny));
@@ -271,9 +288,9 @@
       urls.push(CDN + homePath(dex, false), RAW + homePath(dex, false));
       urls.push(CDN + artPath(dex, false), RAW + artPath(dex, false));
     }
-    if (fs) {
-      if (shiny) pushIcon(urls, 'pm' + b + '.s.icon.png');
-      pushIcon(urls, 'pm' + b + '.icon.png');
+    if (fs || fem) {
+      if (shiny) pushIcon(urls, iconFile(b, '', true, false));
+      pushIcon(urls, iconFile(b, '', false, false));
     }
     urls.push(CDN + 'sprites/pokemon/' + dex + '.png', RAW + 'sprites/pokemon/' + dex + '.png');
     return urls;
@@ -284,7 +301,7 @@
     if (imgCache[key]) return imgCache[key];
     var rec = { img: null, done: false, waiters: [] };
     imgCache[key] = rec;
-    var urls = artUrls(it.dex, it.base, it.form, it.name, !!it.shiny, it.icon);
+    var urls = artUrls(it.dex, it.base, it.form, it.name, !!it.shiny, it.icon, it.gender === 'f');
     var i = 0;
     function next() {
       if (i >= urls.length) {
@@ -392,6 +409,58 @@
     });
   }
 
+  /* 잡은 볼 아이콘 (인게임 스프라이트) */
+  var ballCache = {};
+
+  function loadBall(id) {
+    var b = ballById(id);
+    if (!b || !b.file) return null;
+    if (ballCache[id]) return ballCache[id];
+    var rec = { img: null, done: false, waiters: [] };
+    ballCache[id] = rec;
+    var urls = [ITEM_RAW + b.file, ITEM_CDN + b.file];
+    var i = 0;
+    function next() {
+      if (i >= urls.length) { rec.done = true; flush(rec); return; }
+      var im = new Image();
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        next();
+      }, 8000);
+      im.crossOrigin = 'anonymous';
+      im.onload = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        rec.img = im;
+        rec.done = true;
+        flush(rec);
+      };
+      im.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        next();
+      };
+      im.src = urls[i];
+      i += 1;
+    }
+    next();
+    return rec;
+  }
+
+  function whenBall(id) {
+    return new Promise(function (resolve) {
+      var rec = loadBall(id);
+      if (!rec) { resolve(null); return; }
+      if (rec.done) { resolve(rec.img); return; }
+      rec.waiters.push(function () { resolve(rec.img); });
+      setTimeout(function () { resolve(rec.img); }, 9000);
+    });
+  }
+
   /* ─────────────── 상태 ─────────────── */
   var state = { title: '교환 목록', comment: '', dir: 'want', chips: [], area: '', items: [], costumeOnly: false };
   var uidSeq = 1;
@@ -410,6 +479,10 @@
       theme: '',
       /* 거다이맥스 폼은 넣을 때 배지도 자동으로 — 사용자가 바꿀 수 있다 */
       mark: entry.form === 'gmax' ? 'gmax' : '',
+      /* 암컷 그림이 있는 종·의상은 ♀ 토글로 암컷 모습을 고른다 */
+      gender: '',
+      /* 잡은 볼 표시 (게임 카드 오른 아래) */
+      ball: '',
       memo: ''
     };
   }
@@ -468,6 +541,8 @@
           mark: Object.prototype.hasOwnProperty.call(it, 'mark') && isMark(it.mark)
             ? (it.mark || '')
             : (it.form === 'gmax' ? 'gmax' : ''),
+          gender: it.gender === 'f' ? 'f' : '',
+          ball: isBall(it.ball) ? it.ball : '',
           memo: typeof it.memo === 'string' ? it.memo.slice(0, 40) : ''
         };
       });
@@ -477,28 +552,30 @@
   /* ─────────────── 화면: 목록 ─────────────── */
   /* 목록·검색 썸네일도 같은 포켓몬고 인게임 아이콘을 쓴다 — 이로치면 이로치 색.
      캔버스와 같은 순서(인게임 폼 아이콘 → 3D home → 공식 일러스트)로 넘긴다. */
-  function thumbSrcs(dex, base, form, name, shiny, icon) {
+  function thumbSrcs(dex, base, form, name, shiny, icon, female) {
     var fs = icon || formSuffix(form, name);
     var b = base || dex;
+    var fem = !!(female && G2[b + '|' + fs]);
     var out = [];
-    if (fs) {
-      if (shiny) out.push(ICON_RAW + 'pm' + b + '.' + fs + '.s.icon.png');
-      out.push(ICON_RAW + 'pm' + b + '.' + fs + '.icon.png');
-      out.push(ICON2_RAW + 'pm' + b + '.' + fs + '.icon.png');
-      out.push(ICON_RAW + 'pm' + b + (shiny ? '.s' : '') + '.icon.png');
-    } else {
-      if (shiny) out.push(ICON_RAW + 'pm' + b + '.s.icon.png');
-      out.push(ICON_RAW + 'pm' + b + '.icon.png');
-      out.push(ICON2_RAW + 'pm' + b + (shiny ? '.s' : '') + '.icon.png');
-      out.push(ICON2_RAW + 'pm' + b + '.icon.png');
+    if (fem) {
+      if (shiny) out.push(ICON_RAW + iconFile(b, fs, true, true));
+      out.push(ICON_RAW + iconFile(b, fs, false, true));
+      out.push(ICON2_RAW + iconFile(b, fs, false, true));
+    }
+    if (shiny) out.push(ICON_RAW + iconFile(b, fs, true, false));
+    out.push(ICON_RAW + iconFile(b, fs, false, false));
+    out.push(ICON2_RAW + iconFile(b, fs, false, false));
+    if (fs || fem) {
+      out.push(ICON_RAW + iconFile(b, '', shiny, false));
+      out.push(ICON2_RAW + iconFile(b, '', shiny, false));
     }
     out.push(CDN + homePath(dex, !!shiny));
     out.push(CDN + artPath(dex, !!shiny));
     return out;
   }
 
-  function thumbTag(dex, base, form, name, shiny, icon, size, cls) {
-    var urls = thumbSrcs(dex, base, form, name, !!shiny, icon);
+  function thumbTag(dex, base, form, name, shiny, icon, size, cls, female) {
+    var urls = thumbSrcs(dex, base, form, name, !!shiny, icon, !!female);
     return '<img' + (cls ? ' class="' + cls + '"' : '') +
       ' src="' + urls[0] + '" data-tl-thumb="' + urls.join('|') + '" data-i="0"' +
       ' alt="" width="' + size + '" height="' + size + '" loading="lazy">';
@@ -544,18 +621,32 @@
     }).join('');
   }
 
+  function ballOptions(selected) {
+    return BALLS.map(function (b) {
+      return '<option value="' + b.id + '"' + (b.id === selected ? ' selected' : '') + '>' +
+        esc(b.label) + '</option>';
+    }).join('');
+  }
+
   function rowHtml(it) {
     var badge = it.form ? '<span class="tl-badge is-' + it.form + '">' + esc(FORM_LABEL[it.form] || '') + '</span>' : '';
+    var gender = hasFemale(it)
+      ? '<button class="tl-gender' + (it.gender === 'f' ? ' is-on' : '') + '" type="button" data-act="gender"' +
+        ' aria-pressed="' + (it.gender === 'f' ? 'true' : 'false') + '" title="암컷 그림으로 표시">♀</button>'
+      : '';
     return '' +
       '<li class="tl-row" data-uid="' + it.uid + '">' +
-        thumbTag(it.dex, it.base, it.form, it.name, it.shiny, it.icon, 44, 'tl-thumb') +
+        thumbTag(it.dex, it.base, it.form, it.name, it.shiny, it.icon, 44, 'tl-thumb', it.gender === 'f') +
         '<div class="tl-row-main">' +
           '<p class="tl-name">' + esc(it.name) + ' ' + badge + '</p>' +
           '<div class="tl-row-tools">' +
             '<button class="tl-shiny' + (it.shiny ? ' is-on' : '') + '" type="button" data-act="shiny"' +
               ' aria-pressed="' + (it.shiny ? 'true' : 'false') + '" title="이로치 표시">✨ 이로치</button>' +
+            gender +
             '<select class="tl-mark" data-act="mark" aria-label="' + esc(it.name) + ' 그림 위 배지">' +
               markOptions(it.mark) + '</select>' +
+            '<select class="tl-ball" data-act="ball" aria-label="' + esc(it.name) + ' 잡은 볼">' +
+              ballOptions(it.ball) + '</select>' +
             '<select class="tl-theme" data-act="theme" aria-label="' + esc(it.name) + ' 배경 테마">' +
               themeOptions(it.theme) + '</select>' +
             '<input class="tl-memo" data-act="memo" type="text" maxlength="24" autocomplete="off"' +
@@ -648,7 +739,7 @@
         ' aria-selected="' + (i === 0 ? 'true' : 'false') + '">' +
         thumbTag(e.dex, e.base, e.form, e.name, false, e.icon, 34, '') +
         '<span class="tl-suggest-name">' + esc(e.name) + '</span>' + badge +
-        '<span class="tl-suggest-no">#' + e.dex + '</span>' +
+        '<span class="tl-suggest-no">#' + (e.base || e.dex) + '</span>' +
         '</li>';
     }).join('');
     box.hidden = false;
@@ -1080,6 +1171,67 @@
     ctx.textBaseline = 'alphabetic';
   }
 
+  /* 카드 오른 아래 — 잡은 볼과 암컷(♀) 표시. 왼쪽 아래 ‘의산’ 알약과 짝을 이룬다. */
+  function drawGenderBadge(ctx, x, y, size) {
+    ctx.save();
+    ctx.shadowColor = 'rgba(20,16,50,.20)';
+    ctx.shadowBlur = 7;
+    ctx.shadowOffsetY = 1.5;
+    ctx.fillStyle = '#E8548E';
+    ctx.beginPath();
+    ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(255,255,255,.75)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(x + size / 2, y + size / 2, size / 2 - 0.5, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.font = font(15, 800);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText('♀', x + size / 2, y + size / 2 + 0.5);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  function drawCornerBadges(ctx, it, x, y) {
+    var size = 30;
+    var bottom = y + CARD - 8;
+    var cx = x + CARD - 8 - size;
+    var cy = bottom - size;
+
+    if (it.ball) {
+      var rec = ballCache[it.ball];
+      var img = rec && rec.img;
+      ctx.save();
+      ctx.shadowColor = 'rgba(20,16,50,.22)';
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 1.5;
+      ctx.fillStyle = 'rgba(255,255,255,.92)';
+      ctx.beginPath();
+      ctx.arc(cx + size / 2, cy + size / 2, size / 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(120,112,180,.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx + size / 2, cy + size / 2, size / 2 - 0.5, 0, Math.PI * 2);
+      ctx.stroke();
+      if (img) ctx.drawImage(img, cx + 3, cy + 3, size - 6, size - 6);
+      cx -= size + 8;
+    }
+
+    if (it.gender === 'f' && hasFemale(it)) {
+      var gs = 23;
+      drawGenderBadge(ctx, cx + (size - gs), bottom - gs, gs);
+    }
+  }
+
   function drawCard(ctx, it, x, y) {
     var theme = themeById(it.theme);
     var hasBg = !!(theme && theme.file);
@@ -1144,6 +1296,9 @@
 
     /* 의상(코스튬) — 카드 아래쪽에 작은 ‘의상’ 알약 */
     if (it.form === 'costume') drawCostumeTag(ctx, x, y);
+
+    /* 잡은 볼 · 암컷 표시 — 카드 오른 아래 */
+    drawCornerBadges(ctx, it, x, y);
 
     /* 이름 */
     ctx.textAlign = 'center';
@@ -1489,6 +1644,10 @@
       if (t && t.file) themes[t.id] = 1;
     });
     Object.keys(themes).forEach(function (id) { jobs.push(whenBg(id)); });
+    /* 잡은 볼 아이콘도 */
+    var balls = {};
+    state.items.forEach(function (it) { if (it.ball) balls[it.ball] = 1; });
+    Object.keys(balls).forEach(function (id) { jobs.push(whenBall(id)); });
     return Promise.all(jobs).then(function () { return makeCanvas(); });
   }
 
@@ -1745,7 +1904,7 @@
         /* 목록 썸네일도 이로치 3D 그림으로 바꾸고, 캔버스용 그림을 미리 받아 둔다 */
         var thumb = row.querySelector('.tl-thumb');
         if (thumb) {
-          var srcs = thumbSrcs(item.dex, item.base, item.form, item.name, item.shiny, item.icon);
+          var srcs = thumbSrcs(item.dex, item.base, item.form, item.name, item.shiny, item.icon, item.gender === 'f');
           thumb.setAttribute('data-tl-thumb', srcs.join('|'));
           thumb.setAttribute('data-i', '0');
           thumb.style.visibility = '';
@@ -1755,11 +1914,29 @@
         scheduleDraw();
         saveSoon();
         track('trade_shiny', { on: item.shiny, pokemon: item.name });
+        return;
+      }
+      if (act === 'gender') {
+        item.gender = item.gender === 'f' ? '' : 'f';
+        btn.classList.toggle('is-on', item.gender === 'f');
+        btn.setAttribute('aria-pressed', item.gender === 'f' ? 'true' : 'false');
+        var t2 = row.querySelector('.tl-thumb');
+        if (t2) {
+          var s2 = thumbSrcs(item.dex, item.base, item.form, item.name, item.shiny, item.icon, item.gender === 'f');
+          t2.setAttribute('data-tl-thumb', s2.join('|'));
+          t2.setAttribute('data-i', '0');
+          t2.style.visibility = '';
+          t2.src = s2[0];
+        }
+        loadArt(item);
+        scheduleDraw();
+        saveSoon();
+        track('trade_gender', { female: item.gender === 'f', pokemon: item.name });
       }
     });
 
     document.addEventListener('change', function (e) {
-      var sel = e.target.closest('[data-act="theme"],[data-act="mark"]');
+      var sel = e.target.closest('[data-act="theme"],[data-act="mark"],[data-act="ball"]');
       if (!sel) return;
       var row = sel.closest('.tl-row');
       var uid = row.getAttribute('data-uid');
@@ -1770,6 +1947,10 @@
           it.theme = normTheme(sel.value);
           loadBg(it.theme);
           track('trade_theme', { theme: it.theme || 'none', pokemon: it.name });
+        } else if (act === 'ball') {
+          it.ball = isBall(sel.value) ? sel.value : '';
+          loadBall(it.ball);
+          track('trade_ball', { ball: it.ball || 'none', pokemon: it.name });
         } else {
           it.mark = isMark(sel.value) ? sel.value : '';
           track('trade_mark', { mark: it.mark || 'none', pokemon: it.name });
@@ -1881,8 +2062,8 @@
       });
     }
 
-    /* 목록에 있는 그림과 배경은 미리 받아 둔다 */
-    state.items.forEach(function (it) { loadArt(it); loadBg(it.theme); });
+    /* 목록에 있는 그림과 배경·볼은 미리 받아 둔다 */
+    state.items.forEach(function (it) { loadArt(it); loadBg(it.theme); loadBall(it.ball); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

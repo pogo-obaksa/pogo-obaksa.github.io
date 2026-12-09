@@ -1,172 +1,180 @@
 #!/usr/bin/env python3
 """data/trade-forms.js 를 만든다 — 교환 목록 이미지 생성기의 '폼' 목록.
 
-도감(data/pokedex.js)은 기본 종(1~1025)만 담고 있어서 알로라·가라르·히스이·팔데아
-지역 폼과 거다이맥스 폼이 빠져 있다. 교환 목록에는 그 폼들이 자주 올라오므로,
-PokeAPI 의 포켓몬 목록에서 폼 id 를 받아 도감의 한글 이름과 이어 붙인다.
+도감(data/pokedex.js)은 기본 종(1~1025)만 담고 있어서 지역 폼·메가진화·거다이맥스·
+합체·모습 변화 같은 폼이 빠져 있다. 교환 글에는 그 폼이 자주 올라오므로,
+PokeMiners/pogo_assets 의 인게임 아이콘 목록 전체에서 폼 꼬리표(f*)를 모아 만든다.
 
-  · 입력  : https://pokeapi.co/api/v2/pokemon?limit=100000  (폼 id = 10000 이상)
-  · 이름  : 도감의 영문명(e) → 한글명(n). '이름 (알로라)' 처럼 괄호로 폼을 붙인다.
-  · 그림  : 공식 일러스트(other/official-artwork/{id}.png)가 실제로 있는 폼만 넣는다.
+  · 이름 : 도감의 한글 이름 + ' (폼 이름)'   예) 리자몽 (메가 X) · 큐레무 (블랙)
+  · 그림 : 인게임 아이콘 pm{도감}.{꼬리표}.icon.png
+  · id   : PokeAPI 폼 번호(동결 표 · 예전 저장값 호환). 없으면 기본 종 도감번호.
 
-사용:  python3 tools/build_trade_forms.py            (내려받아 다시 생성)
-       python3 tools/build_trade_forms.py --check    (파일만 검사)
+거다이맥스처럼 인게임 아이콘이 아직 없는 폼(멜메탈·아머까오 등)은 PokeAPI 폼 번호를
+그대로 두고, 화면에서는 공식 일러스트로 대신 그린다.
+
+사용:  python3 tools/build_trade_forms.py            (캐시로 다시 생성)
+       python3 tools/build_trade_forms.py --refresh  (아이콘 목록을 새로 받고 생성)
+       python3 tools/build_trade_forms.py --check    (지금 파일이 규칙에 맞는지 검사)
+       python3 tools/build_trade_forms.py --list     (생성될 목록만 출력)
 """
 
 import json
-import re
+import os
 import sys
-import time
-import urllib.request
 
-from jsdata import read_literal  # 같은 폴더의 최소 JS 리터럴 파서
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import trade_assets as ta  # noqa: E402
 
-API = 'https://pokeapi.co/api/v2/pokemon?limit=100000'
-ART = 'https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/'
-ART_RAW = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'
 OUT = 'data/trade-forms.js'
 
-# 폼 꼬리표 → 한글 폼 이름. 끝에 붙는 순서대로 본다(긴 것 먼저).
-FORM_LABEL = [
-    ('-totem-alola', None),          # 토템 폼은 교환 대상이 아니라 뺀다
-    ('-amped-gmax', '거다이맥스'),
-    ('-low-key-gmax', '거다이맥스'),
-    ('-single-strike-gmax', '거다이맥스'),
-    ('-rapid-strike-gmax', '거다이맥스'),
-    ('-gmax', '거다이맥스'),
-    ('-alola', '알로라'),
-    ('-galar', '가라르'),
-    ('-hisui', '히스이'),
-    ('-paldea-combat-breed', '팔데아 컴뱃'),
-    ('-paldea-blaze-breed', '팔데아 블레이즈'),
-    ('-paldea-aqua-breed', '팔데아 아쿠아'),
-    ('-paldea', '팔데아'),
+# PokeAPI 폼 번호 — 예전 파일에서 그대로 가져온 표(기본 종|폼 이름 → 폼 번호).
+# 도감에 폼 id 가 따로 있는 폼(지역 폼·거다이맥스)만 값이 있고, 나머지는 기본 종 번호를 쓴다.
+POKEAPI_IDS = {
+    19: {'알로라': 10091}, 20: {'알로라': 10092}, 26: {'알로라': 10100},
+    27: {'알로라': 10101}, 28: {'알로라': 10102}, 37: {'알로라': 10103},
+    38: {'알로라': 10104}, 50: {'알로라': 10105}, 51: {'알로라': 10106},
+    52: {'알로라': 10107, '가라르': 10161}, 53: {'알로라': 10108},
+    74: {'알로라': 10109}, 75: {'알로라': 10110}, 76: {'알로라': 10111},
+    88: {'알로라': 10112}, 89: {'알로라': 10113}, 103: {'알로라': 10114},
+    105: {'알로라': 10115},
+    77: {'가라르': 10162}, 78: {'가라르': 10163}, 79: {'가라르': 10164},
+    80: {'가라르': 10165}, 83: {'가라르': 10166}, 110: {'가라르': 10167},
+    122: {'가라르': 10168}, 144: {'가라르': 10169}, 145: {'가라르': 10170},
+    146: {'가라르': 10171}, 199: {'가라르': 10172}, 222: {'가라르': 10173},
+    263: {'가라르': 10174}, 264: {'가라르': 10175}, 554: {'가라르': 10176},
+    562: {'가라르': 10179}, 618: {'가라르': 10180},
+    58: {'히스이': 10229}, 59: {'히스이': 10230}, 100: {'히스이': 10231},
+    101: {'히스이': 10232}, 157: {'히스이': 10233}, 211: {'히스이': 10234},
+    215: {'히스이': 10235}, 503: {'히스이': 10236}, 549: {'히스이': 10237},
+    570: {'히스이': 10238}, 571: {'히스이': 10239}, 628: {'히스이': 10240},
+    705: {'히스이': 10241}, 706: {'히스이': 10242}, 713: {'히스이': 10243},
+    724: {'히스이': 10244},
+    128: {'팔데아 컴뱃': 10250, '팔데아 블레이즈': 10251, '팔데아 아쿠아': 10252},
+    194: {'팔데아': 10253},
+    3: {'거다이맥스': 10195}, 6: {'거다이맥스': 10196}, 9: {'거다이맥스': 10197},
+    12: {'거다이맥스': 10198}, 25: {'거다이맥스': 10199}, 52: {'거다이맥스': 10200},
+    68: {'거다이맥스': 10201}, 94: {'거다이맥스': 10202}, 99: {'거다이맥스': 10203},
+    131: {'거다이맥스': 10204}, 133: {'거다이맥스': 10205}, 143: {'거다이맥스': 10206},
+    569: {'거다이맥스': 10207}, 809: {'거다이맥스': 10208}, 812: {'거다이맥스': 10209},
+    815: {'거다이맥스': 10210}, 818: {'거다이맥스': 10211}, 823: {'거다이맥스': 10212},
+    826: {'거다이맥스': 10213}, 834: {'거다이맥스': 10214}, 839: {'거다이맥스': 10215},
+    841: {'거다이맥스': 10216}, 842: {'거다이맥스': 10217}, 844: {'거다이맥스': 10218},
+    849: {'거다이맥스·하이톤': 10219, '거다이맥스·로우톤': 10228},
+    851: {'거다이맥스': 10220}, 858: {'거다이맥스': 10221}, 861: {'거다이맥스': 10222},
+    869: {'거다이맥스': 10223}, 879: {'거다이맥스': 10224}, 884: {'거다이맥스': 10225},
+    892: {'거다이맥스·일격': 10226, '거다이맥스·연격': 10227},
+}
+
+# 인게임 아이콘 없이 폼 번호만 있는 거다이맥스 — (기본 종, 화면에 보일 이름)
+GMAX_EXTRA = [
+    (809, '멜메탈'), (823, '아머까오'), (826, '이올브'), (834, '갈가부기'),
+    (839, '석탄산'), (841, '애프룡'), (842, '단지래플'), (844, '사다이사'),
+    (851, '다태우지네'), (858, '브리무음'), (869, '마휘핑'), (879, '대왕끼리동'),
 ]
 
-# 영문 기본 이름이 도감 영문명과 글자로 맞지 않는 예외
-BASE_ALIAS = {
-    'toxtricity': 'Toxtricity',
-    'urshifu': 'Urshifu',
-}
-
-# 같은 이름이 두 번 나오면 목록에서 헷갈린다 — 폼이 둘인 종은 이름에 폼을 더 붙인다
-NAME_OVERRIDE = {
-    'toxtricity-amped-gmax': '스트린더 (거다이맥스·하이톤)',
-    'toxtricity-low-key-gmax': '스트린더 (거다이맥스·로우톤)',
-    'urshifu-single-strike-gmax': '우라오스 (거다이맥스·일격)',
-    'urshifu-rapid-strike-gmax': '우라오스 (거다이맥스·연격)',
-}
+KIND_RANK = {'alola': 0, 'galar': 1, 'hisui': 2, 'paldea': 3, 'mega': 4,
+             'gmax': 5, 'special': 6}
 
 HEADER = """/* =========================================================
    오박사의 포켓몬고 허브 — 교환 목록용 폼 데이터 (자동 생성 파일, 직접 고치지 마세요)
    생성: tools/build_trade_forms.py
-   원본: data/pokedex.js (한글 이름) + PokeAPI 포켓몬 목록 (폼 id·공식 일러스트)
-   HUB_TRADE_FORMS : 도감에 없는 지역 폼·거다이맥스 폼 배열
-     id 그림 id / n 화면에 보일 이름 / b 기본 종 도감번호 / k 폼 종류(alola·galar·hisui·paldea·gmax)
+   원본: data/pokedex.js (한글 이름) + PokeMiners/pogo_assets (인게임 폼 아이콘)
+   HUB_TRADE_FORMS : 도감에 없는 지역 폼·메가진화·거다이맥스·특수 폼 배열
+     id 그림 id(폼 번호·없으면 기본 종) / n 화면에 보일 이름 / b 기본 종 도감번호
+     k 폼 종류(alola·galar·hisui·paldea·mega·gmax·special) / c 인게임 아이콘 꼬리표
    ========================================================= */
 """
 
 
-def norm(text):
-    return re.sub(r'[^a-z0-9]', '', str(text).lower())
-
-
-def load_dex():
-    with open('data/pokedex.js', encoding='utf-8') as fh:
-        src = fh.read()
-    dex = read_literal(src, 'HUB_POKEDEX')
-    if not dex:
-        raise SystemExit('data/pokedex.js 에서 HUB_POKEDEX 를 찾지 못했습니다')
-    return dex
-
-
-def get(url, method='GET'):
-    req = urllib.request.Request(url, method=method, headers={'User-Agent': 'pogo-obaksa-build/1.0'})
-    return urllib.request.urlopen(req, timeout=60)
-
-
-def fetch_index():
-    with get(API) as res:
-        payload = json.load(res)
-    rows = []
-    for item in payload['results']:
-        m = re.search(r'/pokemon/(\d+)/$', item['url'])
-        if m:
-            rows.append((int(m.group(1)), item['name']))
-    return rows
-
-
-def artwork_ok(poke_id, tries=3):
-    """공식 일러스트가 실제로 있는지. jsDelivr 가 연속 요청을 잠깐 막을 때가 있어 두어 번 다시 본다."""
-    for host in (ART, ART_RAW):
-        for attempt in range(tries):
-            try:
-                with get(host + str(poke_id) + '.png', 'HEAD') as res:
-                    if res.status == 200 and int(res.headers.get('content-length') or 0) > 2000:
-                        return True
-            except Exception:
-                pass
-            time.sleep(0.4 * (attempt + 1))
-    return False
-
-
-def build():
-    dex = load_dex()
-    by_en = {}
-    for p in dex:
-        by_en[norm(p['e'])] = p
-    by_en.update({norm(k): by_en[norm(v)] for k, v in BASE_ALIAS.items() if norm(v) in by_en})
+def build(refresh=False):
+    icons, _ = ta.fetch_inventory(force=refresh)
+    dex = ta.load_dex()
 
     rows = []
-    skipped = []
-    for poke_id, slug in sorted(fetch_index()):
-        if poke_id < 10000:
-            continue
-        label = kind = None
-        base_slug = slug
-        for suffix, name in FORM_LABEL:
-            if slug.endswith(suffix):
-                label, kind = name, suffix.lstrip('-')
-                base_slug = slug[:-len(suffix)]
-                break
-        if kind is None or label is None:
-            continue
-        base = by_en.get(norm(base_slug))
+    for poke_id in sorted(icons):
+        base = dex.get(poke_id)
         if not base:
-            skipped.append(slug)
             continue
-        if not artwork_ok(poke_id):
-            skipped.append(slug + ' (그림 없음)')
+        for suffix in sorted(icons[poke_id]):
+            got = ta.form_of(poke_id, suffix)
+            if not got:
+                continue
+            kind, label = got
+            alias = ta.form_alias(poke_id, suffix)
+            rows.append({
+                'id': POKEAPI_IDS.get(poke_id, {}).get(label, poke_id),
+                'n': '%s (%s)' % (base['n'], label),
+                'b': poke_id,
+                'k': kind,
+                'c': suffix,
+                'l': label,
+                't': alias,
+            })
+
+    have_gmax = {r['b'] for r in rows if r['k'] == 'gmax'}
+    for poke_id, name in GMAX_EXTRA:
+        base = dex.get(poke_id)
+        if not base or poke_id in have_gmax:
             continue
-        kind_key = 'gmax' if kind.endswith('gmax') else kind.split('-')[0]
         rows.append({
-            'id': poke_id,
-            'n': NAME_OVERRIDE.get(slug) or '%s (%s)' % (base['n'], label),
-            'b': base['id'],
-            'k': kind_key,
+            'id': POKEAPI_IDS[poke_id]['거다이맥스'],
+            'n': '%s (거다이맥스)' % name,
+            'b': poke_id,
+            'k': 'gmax',
+            'c': '',
+            'l': '거다이맥스',
+            't': '',
         })
 
-    order = {'alola': 0, 'galar': 1, 'hisui': 2, 'paldea': 3, 'gmax': 4}
-    rows.sort(key=lambda r: (order[r['k']], r['b'], r['id']))
+    names = [r['n'] for r in rows]
+    dupes = sorted({n for n in names if names.count(n) > 1})
+    if dupes:
+        raise SystemExit('이름이 겹칩니다: ' + ', '.join(dupes))
+    ids = [r['id'] for r in rows]
+    id_dupes = sorted({i for i in ids if ids.count(i) > 1})
+    if id_dupes:
+        # 같은 종의 폼이 여럿이면 그림 id 가 같을 수 있다 — 아이콘 꼬리표로 구분되므로 괜찮다
+        print('알림: 그림 id 공유 %d개' % len(id_dupes))
 
-    body = ',\n'.join(
-        '{"id":%d,"n":"%s","b":%d,"k":"%s"}' % (r['id'], r['n'], r['b'], r['k']) for r in rows
-    )
-    return HEADER + '\nwindow.HUB_TRADE_FORMS = [\n' + body + '\n];\n', skipped
+    rows.sort(key=lambda r: (KIND_RANK[r['k']], r['b'], r['l'], r['c']))
+    lines = ['{"id":%d,"n":"%s","b":%d,"k":"%s","c":"%s"%s}' % (
+        r['id'], r['n'], r['b'], r['k'], r['c'],
+        ', "t":"%s"' % r['t'] if r['t'] else '') for r in rows]
+    body = ',\n'.join(lines)
+    return HEADER + '\nwindow.HUB_TRADE_FORMS = [\n' + body + '\n];\n', rows
+
+
+def check():
+    with open(OUT, encoding='utf-8') as fh:
+        text = fh.read()
+    start = text.index('window.HUB_TRADE_FORMS = [') + len('window.HUB_TRADE_FORMS = ')
+    rows = json.loads(text[start:text.rindex(']') + 1])
+    print('줄 수 %d · 폼 %d종 (기본 종 %d)' % (
+        len(text.splitlines()), len(rows), len({r['b'] for r in rows})))
+    names = [r['n'] for r in rows]
+    dupes = sorted({n for n in names if names.count(n) > 1})
+    if dupes:
+        raise SystemExit('이름이 겹칩니다: ' + ', '.join(dupes))
+    must = {'id', 'n', 'b', 'k', 'c'}
+    bad = [r for r in rows if not must.issubset(set(r)) or not r['n'] or not r['b']]
+    if bad:
+        raise SystemExit('형식이 다른 항목: %s' % bad[:3])
+    print('이름 겹침 없음 · 항목 형식 정상')
 
 
 def main():
-    text, skipped = build()
+    if '--check' in sys.argv:
+        check()
+        return
+    text, rows = build(refresh='--refresh' in sys.argv)
+    if '--list' in sys.argv:
+        for r in rows:
+            print('%-4d %-10s %-30s %s' % (r['b'], r['k'], r['c'], r['n']))
+        return
     with open(OUT, 'w', encoding='utf-8') as fh:
         fh.write(text)
-    print('%s — 폼 %d개' % (OUT, text.count('{"id"')))
-    if skipped:
-        print('건너뜀:', ', '.join(skipped))
+    print('%s — 폼 %d종 (기본 종 %d)' % (OUT, len(rows), len({r['b'] for r in rows})))
 
 
 if __name__ == '__main__':
-    if '--check' in sys.argv:
-        with open(OUT, encoding='utf-8') as fh:
-            print('줄 수', len(fh.readlines()))
-    else:
-        main()
+    main()
