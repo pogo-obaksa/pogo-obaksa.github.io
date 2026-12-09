@@ -943,7 +943,7 @@
   global.HUB_EVENTS = EVENTS;
 
   global.HUB_META = {
-    verifiedAt: '2026-12-08',
+    verifiedAt: '2026-12-09',
     verifiedFrom: 'leekduck.com/events/ · GO 배틀리그 시즌 공지 (한국 시간 기준으로 변환)',
     disclaimer: '일정은 해외 공지 기반을 한국 시간으로 정리한 값이란다. 게임 내 공지와 다르면 게임이 우선이니, 게임 안 공지를 믿으렴.'
   };

@@ -47,7 +47,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f5f7ff' stroke='%230b1020' stroke-width='8'/%3E%3Cpath d='M6 50h88' stroke='%230b1020' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%230b1020'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23f5f7ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="styles.css?v=20261207h">
+<link rel="stylesheet" href="styles.css?v=20261209a">
 </head>
 <body>
 
@@ -122,27 +122,6 @@
     </button>
   </nav>
 </header>
-
-<!-- 자바스크립트 없이 들어온 방문자·검색 크롤러용 공략 바로가기 (평소에는 화면에 보이지 않는다) -->
-<noscript>
-  <section class="nojs-guides" aria-label="공략 12편 바로가기">
-    <p>공략 12편 — 자바스크립트 없이도 아래 링크로 바로 읽을 수 있단다.</p>
-    <ul>
-      <li><a href="guide/stardust-priority.html">01 별의모래·기술머신·XL사탕 투자 우선순위</a></li>
-      <li><a href="guide/shadow-purify.html">02 그림자 포켓몬, 정화할까 그대로 둘까</a></li>
-      <li><a href="guide/mega-beginner.html">03 메가진화 입문 & 추천 TOP 10</a></li>
-      <li><a href="guide/shiny-trade-iv.html">04 반짝반짝 교환 & 개체값(IV) 보는 법</a></li>
-      <li><a href="guide/type-tier-top10.html">05 타입별 레이드 티어 TOP 10 총정리</a></li>
-      <li><a href="guide/gbl-pvp-beginner.html">06 PvP 고배틀리그 입문</a></li>
-      <li><a href="guide/max-battle-guide.html">07 다이맥스·거다이맥스 맥스배틀 입문</a></li>
-      <li><a href="guide/go-pass-guide.html">08 GO패스 완벽 활용법</a></li>
-      <li><a href="guide/returning-trainer-week1.html">09 복귀 트레이너 1주차 루틴</a></li>
-      <li><a href="guide/stardust-candy-farming.html">10 별의모래·사탕 파밍 총정리</a></li>
-      <li><a href="guide/raid-catch-party.html">11 레이드 파티 구성 & 보스 포획률</a></li>
-      <li><a href="guide/pokecoin-priority.html">12 무과금·소과금 포켓코인 우선순위</a></li>
-    </ul>
-  </section>
-</noscript>
 
 <main id="main">
 
@@ -333,12 +312,13 @@
           <span class="hq-desc">원해요·드려요를 골라 단톡방에 올릴 PNG 한 장으로</span>
           <span class="hq-go">만들어 보기 <span aria-hidden="true">→</span></span>
         </a>
-        <button class="hub-quick-card" type="button" data-hub-goto="guide" data-hub-card="guide">
+        <!-- 공략은 자바스크립트 탭이 아니라 정적 허브(/guide/)로 보낸다 — 크롤러도 따라갈 수 있게 -->
+        <a class="hub-quick-card" href="/guide/">
           <span class="hq-emoji" aria-hidden="true"><svg class="ui-ico"><use href="#ico-compass"></use></svg></span>
           <span class="hq-title">핵심 공략 12편</span>
           <span class="hq-desc">재화·그림자·메가진화·PvP·맥스배틀까지 한 편씩 정리</span>
           <span class="hq-go">읽으러 가기 <span aria-hidden="true">→</span></span>
-        </button>
+        </a>
       </div>
 
       <!-- 카톡 오픈채팅방·단톡봇에 주소 하나만 붙여 넣을 때 쓰는 단독 페이지 -->
@@ -348,6 +328,100 @@
         <a href="/trade-cost.html">🎁 교환 별의모래 계산기</a>
         <a href="/iv.html">📊 배틀리그 IV 순위</a>
       </div>
+    </section>
+
+    <!-- 첫 화면 정적 공략 목록 — 자바스크립트 없이도 읽히는 에디토리얼 블록.
+         app.js 는 이 블록을 건드리지 않는다(가이드 탭의 #guide-list 와 별개). -->
+    <section class="home-guides" id="home-guides" aria-labelledby="home-guides-title">
+      <h3 class="section-title" id="home-guides-title"><svg class="ui-ico sec-ico" aria-hidden="true"><use href="#ico-compass"></use></svg> 공략 12편 — 순서대로 읽으면 빈틈이 적어진단다</h3>
+      <p class="guide-lead">일정·도감·계산기는 오늘 쓰는 도구고, 공략은 다음 달에도 남는 글이란다. 모래를 어디에 쓸지, 그림자를 정화할지, 레이드 파티를 어떻게 짤지처럼 매번 다시 찾게 되는 판단을 12편에 나눠 정리했단다. 처음 시작했거나 오랜만에 복귀했다면 09 → 01 → 10 순서로, 레이드를 뛰기 시작했다면 05 → 11 → 03 순서로 읽으면 된단다.</p>
+      <div class="guide-grid">
+        <a class="guide-card" href="/guide/returning-trainer-week1.html">
+          <span class="guide-card-top"><span class="guide-num">09</span><span class="guide-card-emoji" aria-hidden="true">🧳</span><span class="guide-read">11분</span></span>
+          <span class="guide-card-title">복귀 트레이너 1주차 루틴 — 버릴 것과 남길 것</span>
+          <span class="guide-card-kicker">오래된 포켓몬의 가치부터 박스 정리까지</span>
+          <span class="guide-card-summary">몇 년 쉬다 돌아오면 박스가 꽉 차 있고 시스템은 낯설단다. 1주차에 무엇을 남기고 무엇을 버릴지 순서를 정리했단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#복귀</span><span class="guide-tag">#박스 정리</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/stardust-priority.html">
+          <span class="guide-card-top"><span class="guide-num">01</span><span class="guide-card-emoji" aria-hidden="true">✨</span><span class="guide-read">8분</span></span>
+          <span class="guide-card-title">별의모래·기술머신·XL사탕 투자 우선순위</span>
+          <span class="guide-card-kicker">초보·복귀 트레이너가 모래를 태우기 전에 읽는 글</span>
+          <span class="guide-card-summary">모래는 모든 강화의 공통 화폐란다. 어디에 먼저 쓰고 어디서 멈춰야 하는지만 알아도 한 달치 모래가 남는단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#초보</span><span class="guide-tag">#재화</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/stardust-candy-farming.html">
+          <span class="guide-card-top"><span class="guide-num">10</span><span class="guide-card-emoji" aria-hidden="true">🌟</span><span class="guide-read">11분</span></span>
+          <span class="guide-card-title">별의모래·사탕 파밍 총정리 — 매일·이벤트별 모으는 루트</span>
+          <span class="guide-card-kicker">별조각 타이밍부터 사탕 2배 루트까지</span>
+          <span class="guide-card-summary">별의모래는 한 번 쓰면 끝이고 사탕은 종마다 따로 모인단다. 매일 자동으로 쌓이는 것과 이벤트에 몰아 모는 것을 나눠 정리했단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#별의모래</span><span class="guide-tag">#파밍</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/type-tier-top10.html">
+          <span class="guide-card-top"><span class="guide-num">05</span><span class="guide-card-emoji" aria-hidden="true">🏆</span><span class="guide-read">14분</span></span>
+          <span class="guide-card-title">타입별 레이드 티어 TOP 10 총정리</span>
+          <span class="guide-card-kicker">18타입 최상위 픽부터 주력 5타입 TOP 10까지</span>
+          <span class="guide-card-summary">레이드에서 이 타입은 누구를 키우면 되나를 한 장에 모았단다. 메가와 그림자까지 넣은 순위, 메가가 없을 때 쓸 현실 픽까지 같이 보자꾸나.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#레이드</span><span class="guide-tag">#티어</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/raid-catch-party.html">
+          <span class="guide-card-top"><span class="guide-num">11</span><span class="guide-card-emoji" aria-hidden="true">🎯</span><span class="guide-read">11분</span></span>
+          <span class="guide-card-title">레이드 파티 구성 &amp; 보스 포획률 높이는 법</span>
+          <span class="guide-card-kicker">프리미어볼을 더 받고, 한 개라도 더 잡는 방법</span>
+          <span class="guide-card-summary">레이드는 이겨도 못 잡으면 반쪽이란다. 프리미어볼을 더 받는 조건, 파티 플레이 활용법, 엑설런트 서클을 맞추는 순서를 정리했단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#레이드</span><span class="guide-tag">#포획</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/mega-beginner.html">
+          <span class="guide-card-top"><span class="guide-num">03</span><span class="guide-card-emoji" aria-hidden="true">💥</span><span class="guide-read">9분</span></span>
+          <span class="guide-card-title">메가진화 입문 &amp; 추천 TOP 10</span>
+          <span class="guide-card-kicker">에너지 모으는 법부터 메가 레벨, 추천 종까지</span>
+          <span class="guide-card-summary">메가진화는 모래를 거의 안 쓰고 레이드 전체 딜을 올리는 시스템이란다. 처음 시작할 때 무엇부터 올려야 하는지 정리했단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#메가진화</span><span class="guide-tag">#레이드</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/gbl-pvp-beginner.html">
+          <span class="guide-card-top"><span class="guide-num">06</span><span class="guide-card-emoji" aria-hidden="true">⚔️</span><span class="guide-read">12분</span></span>
+          <span class="guide-card-title">PvP 고배틀리그 입문 — 슈퍼·하이퍼·마스터리그 개체값과 파티 짜기</span>
+          <span class="guide-card-kicker">CP 상한, 0/15/15가 유리한 이유, 3대 리그 핵심 픽</span>
+          <span class="guide-card-summary">PvP는 레이드와 반대로 CP 상한이 있단다. 1,500에 맞춰 멈추는 감각과 공격이 낮은 개체가 유리해지는 이유를 정리했단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#PvP</span><span class="guide-tag">#입문</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/shiny-trade-iv.html">
+          <span class="guide-card-top"><span class="guide-num">04</span><span class="guide-card-emoji" aria-hidden="true">🔄</span><span class="guide-read">8분</span></span>
+          <span class="guide-card-title">반짝반짝 교환 &amp; 개체값(IV) 보는 법</span>
+          <span class="guide-card-kicker">교환 전에 손해 보지 않는 기준</span>
+          <span class="guide-card-summary">IV는 0~15 세 숫자란다. 교환하면 IV가 다시 뽑히고, 친구 레벨에 따라 최소값이 달라진단다. 반짝반짝은 색만 다르고 성능은 같단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#교환</span><span class="guide-tag">#IV</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/shadow-purify.html">
+          <span class="guide-card-top"><span class="guide-num">02</span><span class="guide-card-emoji" aria-hidden="true">🌑</span><span class="guide-read">9분</span></span>
+          <span class="guide-card-title">그림자 포켓몬, 정화할까 그대로 둘까</span>
+          <span class="guide-card-kicker">정화 vs 유지 판단 기준 총정리</span>
+          <span class="guide-card-summary">그림자는 공격이 20% 세고, 정화하면 IV가 오르고 육성비가 싸진단다. 둘 다 장점이 있어서 &ldquo;무조건 정화&rdquo;도 &ldquo;무조건 유지&rdquo;도 답이 아니란다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#그림자</span><span class="guide-tag">#정화</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/max-battle-guide.html">
+          <span class="guide-card-top"><span class="guide-num">07</span><span class="guide-card-emoji" aria-hidden="true">💠</span><span class="guide-read">11분</span></span>
+          <span class="guide-card-title">다이맥스·거다이맥스 맥스배틀 입문 — 맥스파티클과 역할 분담</span>
+          <span class="guide-card-kicker">맥스파티클 수집부터 맥스무브 육성, 3인 역할까지</span>
+          <span class="guide-card-summary">맥스배틀은 일반 레이드와 셈법이 다르단다. 맥스파티클을 모으는 법과 4인 파티에서 누가 무엇을 맡는지 정리했단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#맥스배틀</span><span class="guide-tag">#입문</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/go-pass-guide.html">
+          <span class="guide-card-top"><span class="guide-num">08</span><span class="guide-card-emoji" aria-hidden="true">🎟️</span><span class="guide-read">10분</span></span>
+          <span class="guide-card-title">GO패스 완벽 활용법 — 무료·델럭스 효율과 마일스톤 챙기기</span>
+          <span class="guide-card-kicker">랭크 100까지 포인트 벌기와 만료일 관리</span>
+          <span class="guide-card-summary">GO패스는 한 달짜리 보상 트랙이란다. 무료로도 포켓코인과 전설 조우가 나오고, 델럭스는 보상이 두 배로 늘어난단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#GO패스</span><span class="guide-tag">#효율</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+        <a class="guide-card" href="/guide/pokecoin-priority.html">
+          <span class="guide-card-top"><span class="guide-num">12</span><span class="guide-card-emoji" aria-hidden="true">🪙</span><span class="guide-read">10분</span></span>
+          <span class="guide-card-title">무과금·소과금 포켓코인 우선순위 — 가방·박스 확장 vs 패스</span>
+          <span class="guide-card-kicker">하루 50코인으로 무엇부터 사야 하나</span>
+          <span class="guide-card-summary">포켓코인은 하루 50개씩 모인단다. 가방·박스 확장은 영구고 패스는 한 번 쓰면 끝이란다. 무엇부터 사고 무엇을 미룰지 정리했단다.</span>
+          <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#포켓코인</span><span class="guide-tag">#무과금</span></span><span class="guide-go">읽기 →</span></span>
+        </a>
+      </div>
+      <p class="home-guides-more"><a class="solo-btn" href="/guide/">공략 허브에서 12편 전체 보기 →</a></p>
     </section>
 
     <p class="fineprint" id="events-fineprint"></p>
@@ -1359,10 +1433,11 @@
     <a href="/terms.html">이용약관</a>
     <a href="/friends.html">친구추가</a>
     <a href="/trade.html">교환 목록 이미지</a>
+    <a href="/guide/">공략 12편</a>
     <a href="/raid/">레이드 보스 33종</a>
     <button type="button" data-modal="contact">문의</button>
     <a href="/disclaimer.html">면책조항</a>
-    <button type="button" data-modal="about">소개</button>
+    <a href="/about.html">소개</a>
   </nav>
   <p class="footer-legal">
     본 사이트는 팬이 만든 비공식 정보 도구다. Pokémon 및 Pokémon GO 관련 상표·콘텐츠의 권리는

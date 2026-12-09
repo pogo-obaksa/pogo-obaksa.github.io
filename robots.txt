@@ -5,17 +5,10 @@ Allow: /
 # 운영 주소: https://pogo-obaksa.github.io/
 Sitemap: https://pogo-obaksa.github.io/sitemap.xml
 
-# 다모아툴 (같은 도메인의 하위 경로 · 프로젝트 페이지)
-Sitemap: https://pogo-obaksa.github.io/damoatool/sitemap.xml
-
-# 셈판 (같은 도메인의 하위 경로 · 프로젝트 페이지)
-Sitemap: https://pogo-obaksa.github.io/sempan/sitemap.xml
-
-# 봉투각 (경조사비·호칭·봉투 백과 · 같은 도메인의 하위 경로)
-Sitemap: https://pogo-obaksa.github.io/bongtu/sitemap.xml
-
-# 폰셈 (통신비·지원금·위약금 계산기 · 같은 도메인의 하위 경로)
-Sitemap: https://pogo-obaksa.github.io/phonetool/sitemap.xml
-
-# 프롬프트랩 (Suno·Kling 프롬프트 조립기 · 같은 도메인의 하위 경로)
-Sitemap: https://pogo-obaksa.github.io/promptlab/sitemap.xml
+# 같은 도메인에 올려 둔 다른 주제 프로젝트 페이지 — 검색 수집·노출에서 제외한다.
+# (파일은 지우지 않고 그대로 둔다. 애드센스 승인 뒤 필요하면 이 줄만 지우면 다시 열린다.)
+Disallow: /bongtu/
+Disallow: /phonetool/
+Disallow: /promptlab/
+Disallow: /damoatool/
+Disallow: /sempan/

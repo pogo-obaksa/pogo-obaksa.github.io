@@ -1138,10 +1138,11 @@ def build_sitemap(data, build_date, existing_path):
         raid_blocks.append(sitemap_block(f'{SITE}/raid/{b["id"]}.html', build_date, 'weekly', '0.7'))
 
     total = len(kept) + len(raid_blocks)
+    # 정적 페이지 수는 사이트가 늘 때마다 바뀌므로(공략 허브·소개 등) 고정 문구 대신 실제 개수로 적는다.
     header = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
               f'<!-- {SITE_NAME} (포켓몬고 허브) — {SITE}/\n'
-              f'     홈 1 + 친구추가 1 + 공략 12편 + 정책 3 + 단독 도구 3 + 레이드 {len(data.bosses) + 1} = 총 {total}개 URL.\n'
-              f'     레이드 항목은 tools/build_raid_pages.py 가 생성한다. -->\n'
+              f'     정적 페이지 {len(kept)} + 레이드 {len(raid_blocks)} = 총 {total}개 URL.\n'
+              f'     정적 페이지 항목은 기존 sitemap.xml 값을 그대로 두고, 레이드 항목만 tools/build_raid_pages.py 가 다시 만든다. -->\n'
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     return header + ''.join(kept) + ''.join(raid_blocks) + '</urlset>\n'
 
