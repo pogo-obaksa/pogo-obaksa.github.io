@@ -3,7 +3,7 @@
    18타입 상성표 (포켓몬 GO 기준 배율)
    - 효과가 굉장함: x1.6
    - 효과가 별로 없음: x0.625
-   - 효과 없음(면역): x0.391
+   - 효과 없음(면역): x0.390625 (반감 0.625 x 0.625)
    - 이중 약점(복합 타입): 1.6 x 1.6 = 2.56
    ========================================================= */
 (function (global) {
@@ -30,7 +30,7 @@
     { id: 'fairy',    ko: '페어리', en: 'Fairy',   color: '#C2409C' }
   ];
 
-  /* 공격 타입 -> { super: [1.6배], weak: [0.625배], none: [0.391배] } */
+  /* 공격 타입 -> { super: [1.6배], weak: [0.625배], none: [0.390625배] } */
   var CHART = {
     normal:   { super: [], weak: ['rock', 'steel'], none: ['ghost'] },
     fire:     { super: ['grass', 'ice', 'bug', 'steel'], weak: ['fire', 'water', 'rock', 'dragon'], none: [] },
@@ -71,7 +71,7 @@
     BY_ID: BY_ID,
     CHART: CHART,
     WEATHER: WEATHER,
-    MULT: { super: 1.6, normal: 1, weak: 0.625, none: 0.391 },
+    MULT: { super: 1.6, normal: 1, weak: 0.625, none: 0.390625 },
     typeKo: function (id) { return BY_ID[id] ? BY_ID[id].ko : id; },
     typeKoList: function (ids) { return (ids || []).map(function (i) { return BY_ID[i] ? BY_ID[i].ko : i; }); },
     typeColor: function (id) { return BY_ID[id] ? BY_ID[id].color : '#6B7280'; },
@@ -85,28 +85,40 @@
       return lum > 0.204 ? '#111827' : '#ffffff';
     },
 
-    /* 공격 타입 1개 -> 방어 타입 1개 배율 */
+    /* 공격 타입 1개 -> 방어 타입 1개 배율.
+       면역은 원작에서 0배지만 포켓몬고는 반감(0.625)이 두 번 곱해진 0.390625로 들어간다.
+       그래서 반감이 두 번 겹친 0.625 x 0.625와 값이 같다 — 구분은 라벨(multLabel)로 한다. */
     single: function (atk, def) {
       var row = CHART[atk];
       if (!row) return 1;
-      if (row.none.indexOf(def) >= 0) return 0.391;
+      if (row.none.indexOf(def) >= 0) return 0.390625;
       if (row.super.indexOf(def) >= 0) return 1.6;
       if (row.weak.indexOf(def) >= 0) return 0.625;
       return 1;
     },
 
+    /* 공격 타입 1개 -> 방어 타입 1~2개 배율 + 면역이 걸린 개수 */
+    detail: function (atk, defs) {
+      var m = 1, none = 0;
+      (defs || []).forEach(function (d) {
+        var row = CHART[atk];
+        if (row && row.none.indexOf(d) >= 0) none += 1;
+        m *= this.single(atk, d);
+      }, this);
+      return { mult: Math.round(m * 1000) / 1000, none: none };
+    },
+
     /* 공격 타입 1개 -> 방어 타입 1~2개 배율 */
     multi: function (atk, defs) {
-      var m = 1;
-      (defs || []).forEach(function (d) { m *= this.single(atk, d); }, this);
-      return Math.round(m * 1000) / 1000;
+      return this.detail(atk, defs).mult;
     },
 
     /* 방어 타입 조합에 대해 18타입 전체 배율 목록 (높은 순) */
     defenseTable: function (defs) {
       return TYPES.map(function (t) {
         var id = t.id;
-        return { type: id, ko: t.ko, en: t.en, color: t.color, mult: this.multi(id, defs) };
+        var d = this.detail(id, defs);
+        return { type: id, ko: t.ko, en: t.en, color: t.color, mult: d.mult, none: d.none };
       }, this).sort(function (a, b) { return b.mult - a.mult || a.ko.localeCompare(b.ko, 'ko'); });
     },
 
@@ -122,9 +134,11 @@
       });
     },
 
-    multLabel: function (m) {
+    /* 배율 이름. 면역이 걸린 타입은 배율과 상관없이 '무효'로 부른다
+       (반감이 두 번 겹친 0.391과 이름이 겹치지 않게 none 개수를 같이 받는다) */
+    multLabel: function (m, none) {
+      if (none) return '무효';
       if (m >= 2.5) return '이중 약점';
-      if (m >= 1.5) return '약점';
       if (m > 1.001) return '약점';
       if (m > 0.99) return '보통';
       if (m > 0.4) return '반감';

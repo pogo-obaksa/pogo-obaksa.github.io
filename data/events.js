@@ -15,7 +15,7 @@
    boss: 카운터 탭(data/raids.js)의 보스 id. 넣으면 일정 카드에 '⚔️ 추천 카운터 보기' 단추가 붙어
          그 보스로 바로 넘어갑니다. 카운터 탭에 없는 보스면 단추를 달지 않습니다.
    searchPreset: 이 일정에 맞춘 '박스 정리 검색식' 복사 단추를 카드에 다는 값(선택).
-         - 문자열이면 app.js 의 ES_PRESETS 카드 id('bulk' · 'today' · 'wimpod' · 'pvp')
+         - 문자열이면 app.js 의 ES_PRESETS 카드 id('bulk' · 'today' · 'cd' · 'pvp')
          - 객체면 { base: 'clean'|'today'|'low'|'pvp', species: '꼬시레', label: '꼬시레 0~2성' }
            base 'low' 는 그 이벤트 주인공 한 종만 0~2성으로 골라내고, 전설·환상·울트라비스트는
            빼지 않습니다(전설 레이드에서 정작 잡은 개체가 걸러지면 안 되기 때문).
@@ -116,9 +116,9 @@
       blogUrl: 'https://blog.naver.com/seopp/224490230292',
       tabLink: { href: 'raid/deoxys-normal.html', label: '테오키스 4폼 보스 공략' }
     }),
-    E('deoxys-raid-hour', '테오키스 레이드 아워 (오늘!)', '2026-11-25T18:00:00+09:00', '2026-11-25T19:00:00+09:00', 'raid', {
+    E('deoxys-raid-hour', '테오키스 레이드 아워', '2026-11-25T18:00:00+09:00', '2026-11-25T19:00:00+09:00', 'raid', {
       badge: '레이드 아워', emoji: '⏰', pokemonId: 386, priority: 100,
-      desc: '오늘 18:00~19:00, 모든 체육관 5성 레이드가 테오키스 4폼으로 바뀐단다.',
+      desc: '11/25 18:00~19:00, 모든 체육관 5성 레이드가 테오키스 4폼으로 바뀌었단다.',
       tip: '무료 레이드 패스는 하루 1장, 전날 안 쓴 1장까지 합쳐 최대 2장이란다.\n17:50까지 체육관 앞에서 기다려 보렴.',
       source: 'https://leekduck.com/events/raidhour20261125/'
     }),

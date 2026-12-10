@@ -23,7 +23,7 @@ from build_raid_counters import MEGA_FORM_MOVES  # noqa: E402  (폼 전용 기�
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIME_LIMIT = 300
-EFF_OK = {0.391, 0.625, 1.0, 1.6, 2.56}
+EFF_OK = {0.390625, 0.391, 0.625, 1.0, 1.6, 2.56}
 
 
 def type_chart():
@@ -56,7 +56,7 @@ def effectiveness(atk, defs):
         elif d in c['weak']:
             mult *= 0.625
         elif d in c['none']:
-            mult *= 0.391
+            mult *= 0.390625
     return round(mult, 3)
 
 

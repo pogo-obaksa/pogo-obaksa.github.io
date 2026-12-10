@@ -90,7 +90,7 @@ STRIP_PREFIX = ('Mega ', 'Shadow ', 'Gigantamax ', 'Dynamax ', 'Primal ')
 
 FORM_SUFFIX = ('Normal', 'Attack', 'Defense', 'Speed', 'Therian', 'Incarnate', 'Origin', 'Altered')
 
-PHASE_TEXT = {'now': '진행 중', 'soon': '곧 시작', 'past': '종료', 'ref': '참고'}
+PHASE_TEXT = {'now': '진행 중', 'rot': '로테이션 중', 'soon': '곧 시작', 'past': '종료', 'ref': '참고'}
 
 
 # ────────────────────────────── 공통 유틸 ──────────────────────────────
@@ -140,11 +140,14 @@ def phase_of(boss, now):
     if start is not None and now < start:
         return 'soon'
     if start is not None and end is not None:
-        return 'now'
+        # rot: 하루 한 종만 열리는 로테이션 보스 — 동시 진행으로 보이지 않게 'rot'으로 둔다
+        return 'rot' if boss.get('rot') else 'now'
     return boss.get('status') or 'ref'
 
 
-def mult_label(m):
+def mult_label(m, none=0):
+    if none:
+        return '무효'
     if m > 2.5:
         return '이중 약점'
     if m > 1.001:
@@ -238,7 +241,7 @@ class Data:
         if not row:
             return 1.0
         if dfn in row['none']:
-            return 0.391
+            return 0.390625          # 면역 = 반감(0.625) x 0.625
         if dfn in row['super']:
             return 1.6
         if dfn in row['weak']:
@@ -251,9 +254,14 @@ class Data:
             m *= self.single(atk, d)
         return round(m * 1000) / 1000
 
+    def none_count(self, atk, defs):
+        row = self.chart.get(atk) or {}
+        return sum(1 for d in (defs or []) if d in row.get('none', []))
+
     def defense_table(self, defs):
         rows = [{'type': t['id'], 'ko': t['ko'], 'color': t['color'],
-                 'mult': self.multi(t['id'], defs)} for t in self.types]
+                 'mult': self.multi(t['id'], defs),
+                 'none': self.none_count(t['id'], defs)} for t in self.types]
         rows.sort(key=lambda r: (-r['mult'], r['ko']))
         return rows
 
@@ -518,7 +526,9 @@ def sprite(dex_id, alt, cls='', size=40, lazy=True):
 
 def weak_chip(data, row):
     cls = 'weak-chip is-double' if row['mult'] > 2.5 else 'weak-chip'
-    return f'<span class="{cls}">{type_chip(data, row["type"])}<b>×{row["mult"]:g}</b></span>'
+    # 면역은 배율 대신 '무효'로 적는다 (반감 두 번으로 나온 0.391과 헷갈리지 않게)
+    val = '무효' if row.get('none') and row['mult'] >= 0.39 else f'×{row["mult"]:g}'
+    return f'<span class="{cls}">{type_chip(data, row["type"])}<b>{val}</b></span>'
 
 
 def boss_chip(data, boss, now):
@@ -713,11 +723,14 @@ def weakness_sentence(data, boss, weak, resist):
     head = f'{josa_eun(boss["kr"])} {types_txt} 타입이니까 ' + '. '.join(parts) + '.'
     if resist:
         lowest = sorted(resist, key=lambda r: r['mult'])[:3]
-        by_mult = {}
+        by_key = {}
         for r in lowest:
-            by_mult.setdefault(r['mult'], []).append(data.type_ko(r['type']))
-        segs = [f'{josa_eun("·".join(names))} ×{mult:g}로'
-                for mult, names in sorted(by_mult.items())]
+            key = 'none' if (r.get('none') and r['mult'] >= 0.39) else f'×{r["mult"]:g}'
+            by_key.setdefault(key, []).append(data.type_ko(r['type']))
+        segs = []
+        for key in sorted(by_key):
+            names = '·'.join(by_key[key])
+            segs.append(f'{josa_eun(names)} 무효라' if key == 'none' else f'{josa_eun(names)} {key}로')
         head += f' 반대로 {" ".join(segs)} 막히니 그 타입 딜러는 파티에서 빼렴.'
     return head
 
@@ -820,7 +833,7 @@ def build_boss_page(data, boss, now, build_date, neighbors):
     if weak:
         weak_rows = ''.join(
             f'<tr><td>{esc(data.type_ko(w["type"]))}</td><td>×{w["mult"]:g}</td>'
-            f'<td>{mult_label(w["mult"])}</td></tr>' for w in weak)
+            f'<td>{mult_label(w["mult"], w.get("none", 0))}</td></tr>' for w in weak)
         weak_table = ('<figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable">'
                       f'<caption>{esc(kr)} 약점 타입과 받는 데미지 배율</caption>'
                       '<thead><tr><th scope="col">공격 타입</th><th scope="col">배율</th>'
@@ -1028,7 +1041,7 @@ def build_boss_page(data, boss, now, build_date, neighbors):
 # ────────────────────────────── 목록 페이지 ──────────────────────────────
 
 def build_index_page(data, now, build_date):
-    groups = {'now': [], 'soon': [], 'past': [], 'ref': []}
+    groups = {'now': [], 'rot': [], 'soon': [], 'past': [], 'ref': []}
     for b in data.bosses:
         groups[phase_of(b, now)].append(b)
 
@@ -1084,6 +1097,7 @@ def build_index_page(data, now, build_date):
 목록에서 보스를 고르면 그 보스의 카운터와 졸업 기술까지 바로 나온단다.</p><div class="guide-meta"><span>🏹 {total}종</span><span>최종 확인 {build_date}</span></div></header>
 <div class="gkey"><p class="gkey-title">읽는 순서</p><ul>
 <li><strong>진행 중</strong> — 지금 체육관에서 만날 수 있는 보스란다.</li>
+<li><strong>로테이션</strong> — 기간은 같지만 매일 06:00에 보스가 바뀌는 묶음이란다. 여덟 종이 한꺼번에 열리지는 않으니 그날 보스를 확인하렴.</li>
 <li><strong>곧 시작</strong> — 다음 로테이션 보스란다. 미리 카운터를 육성해 두면 좋단다.</li>
 <li><strong>지난·참고</strong> — 이미 끝났거나 일정이 확정되지 않은 보스도 카운터는 그대로 쓸 수 있단다.</li>
 </ul></div>
@@ -1091,6 +1105,7 @@ def build_index_page(data, now, build_date):
   </article>
 
 {group_block('now', '지금 레이드', '지금 체육관에서 만나는 보스란다. 끝나는 시각이 빠른 순서로 놓았단다.')}
+{group_block('rot', '챔피언스 5성 로테이션', '기간은 같고 매일 06:00에 보스가 바뀌는 묶음이란다. 그날 열린 보스는 게임 안 레이드 탭에서 확인하고, 카운터는 여기서 미리 골라 두렴.')}
 {group_block('soon', '곧 시작', '시작이 빠른 순서란다. 카운터를 미리 준비해 두렴.')}
 {group_block('past', '지난 레이드', '이미 끝난 보스도 다음 재등장 때 카운터를 그대로 쓸 수 있단다.')}
 {group_block('ref', '참고 (일정 미확정)', '로테이션 정보가 확정되지 않은 보스란다.')}

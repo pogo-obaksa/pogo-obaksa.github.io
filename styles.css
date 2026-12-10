@@ -2086,6 +2086,9 @@ body{word-break:keep-all;overflow-wrap:break-word;}
 }
 .boss-group-label.is-soon{color:var(--muted);}
 .boss-group-label.is-soon span{color:#475569;background:#EEF2F7;border-color:#E2E8F0;}
+.boss-group-label em{
+  font-style:normal;font-size:11px;font-weight:700;color:#64748B;letter-spacing:-.01em;
+}
 .boss-group-label + .boss-chip{margin-top:0;}
 
 /* ═══════════ 게임풍 아이콘 (이모지 대체) ═══════════ */

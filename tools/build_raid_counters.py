@@ -87,7 +87,7 @@ def effectiveness(atk, defs):
         elif d in c['weak']:
             mult *= 0.625
         elif d in c['none']:
-            mult *= 0.391
+            mult *= 0.390625
     return mult
 
 

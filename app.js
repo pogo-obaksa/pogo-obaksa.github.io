@@ -811,10 +811,11 @@
     var art = $('#fd-art-raid');
     if (!art) return;
 
-    var now = [], soon = [];
+    var now = [], soon = [], rot = [];
     BOSSES.forEach(function (b) {
       var p = bossPhase(b);
       if (p === 'now') now.push(b);
+      else if (p === 'rot') rot.push(b);
       else if (p === 'soon') soon.push(b);
     });
     now.sort(function (a, b) { return (parse(a.end) || 0) - (parse(b.end) || 0); });
@@ -830,8 +831,8 @@
     var raidDesc = $('#fd-desc-raid');
     if (raidDesc) {
       raidDesc.textContent = now.length
-        ? '지금 ' + now.length + '개 · 예정 ' + soon.length + '개'
-        : '예정 ' + soon.length + '개 · 지금은 없음';
+        ? '지금 ' + now.length + '개 · 예정 ' + soon.length + '개' + (rot.length ? ' · 로테이션 ' + rot.length + '종' : '')
+        : '예정 ' + soon.length + '개 · 지금은 없음' + (rot.length ? ' · 로테이션 ' + rot.length + '종' : '');
     }
 
     var dexArt = $('#fd-art-dex');
@@ -1822,17 +1823,19 @@
       PGO.typeKo(id) + '</span>';
   }
 
-  /* 보스 등장 기간(start·end, KST)으로 '지금 / 곧 시작 / 지난'을 계산한다.
+  /* 보스 등장 기간(start·end, KST)으로 '지금 / 로테이션 / 곧 시작 / 지난'을 계산한다.
      날짜가 없는 참고 항목은 status 그대로 — 'ref'.
      이렇게 해 두면 레이드가 끝난 뒤에 데이터를 바로 고치지 않아도 카운터 선택 목록에서
-     지난 보스가 '지난 레이드' 묶음으로 내려간다. */
+     지난 보스가 '지난 레이드' 묶음으로 내려간다.
+     rot: true 는 기간은 같지만 하루 한 종만 열리는 로테이션 보스라서 'now' 대신 'rot'으로 둔다
+     (여덟 종이 동시에 진행 중으로 보이면 오늘 열린 보스를 알 수 없다). */
   function bossPhase(b) {
     if (!b) return 'ref';
     var now = Date.now();
     var s = parse(b.start), e = parse(b.end);
     if (e !== null && now >= e) return 'past';
     if (s !== null && now < s) return 'soon';
-    if (s !== null && e !== null) return 'now';
+    if (s !== null && e !== null) return b.rot ? 'rot' : 'now';
     return b.status || 'ref';
   }
 
@@ -1851,18 +1854,20 @@
   function renderBossGrid() {
     var wrap = $('#boss-grid');
     if (!wrap) return;
-    var groups = { now: [], soon: [], past: [], ref: [] };
+    var groups = { now: [], rot: [], soon: [], past: [], ref: [] };
     BOSSES.forEach(function (b) {
       var p = bossPhase(b);
       (groups[p] || groups.ref).push(b);
     });
     groups.now.sort(function (a, b) { return (parse(a.end) || 0) - (parse(b.end) || 0); });
+    groups.rot.sort(function (a, b) { return a.kr.localeCompare(b.kr, 'ko'); });
     groups.soon.sort(function (a, b) { return (parse(a.start) || 0) - (parse(b.start) || 0); });
     groups.past.sort(function (a, b) { return (parse(b.end) || 0) - (parse(a.end) || 0); });
 
-    var active = groups.now.concat(groups.soon);
+    var active = groups.now.concat(groups.rot).concat(groups.soon);
     wrap.innerHTML = active.length
       ? (groups.now.length ? '<p class="boss-group-label is-now">지금 레이드 <span>' + groups.now.length + '</span></p>' + groups.now.map(bossChipHTML).join('') : '') +
+        (groups.rot.length ? '<p class="boss-group-label is-soon">챔피언스 5성 로테이션 <span>' + groups.rot.length + '</span><em>매일 06:00 교대 — 그날 열린 보스만 진행 중이란다</em></p>' + groups.rot.map(bossChipHTML).join('') : '') +
         (groups.soon.length ? '<p class="boss-group-label is-soon">곧 시작 <span>' + groups.soon.length + '</span></p>' + groups.soon.map(bossChipHTML).join('') : '')
       : '<p class="fineprint" style="grid-column:1/-1">지금 열린 레이드 보스가 없단다.<br>아래 지난 레이드에서 카운터를 확인하렴.</p>';
 
@@ -3105,6 +3110,7 @@
 
     // 첫 화면: 지금 진행 중인 보스 우선, 없으면 곧 시작하는 보스
     var active = BOSSES.filter(function (b) { return bossPhase(b) === 'now'; });
+    if (!active.length) active = BOSSES.filter(function (b) { return bossPhase(b) === 'rot'; });
     if (!active.length) active = BOSSES.filter(function (b) { return bossPhase(b) === 'soon'; });
     var first = active[0] || BOSSES[0];
     if (first) selectBoss(first.id, { silent: true });
@@ -3135,16 +3141,17 @@
       return '<div class="result-row ' + cls + '">' +
         '<span class="type-chip" style="background:' + r.color + ';color:' + PGO.typeText(r.type) + '">' + r.ko + '</span>' +
         '<span class="rname">' + r.en + '</span>' +
-        '<span class="rlabel">' + PGO.multLabel(r.mult) + '</span>' +
+        '<span class="rlabel">' + PGO.multLabel(r.mult, r.none) + '</span>' +
         '<span class="rmult">×' + r.mult.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '</span>' +
       '</div>';
     }).join('');
 
     var weak = table.filter(function (r) { return r.mult > 1.001; });
-    var resist = table.filter(function (r) { return r.mult < 0.99; });
+    var resist = table.filter(function (r) { return r.mult < 0.99 && !r.none; });
+    var immune = table.filter(function (r) { return !!r.none; });
     var summary = '방어 타입 <strong>' + PGO.typeKoList(defs).join(' · ') + '</strong> — 약점 ' + weak.length + '개' +
       (weak.length ? ' (최고 ' + weak[0].ko + ' ×' + weak[0].mult.toFixed(2) + ')' : '') +
-      ', 반감 ' + resist.length + '개.';
+      ', 반감 ' + resist.length + '개' + (immune.length ? ', 무효 ' + immune.length + '개' : '') + '.';
 
     $('#type-result').innerHTML = '<p class="result-summary">' + summary + '</p>' + rows;
   }
@@ -3186,6 +3193,30 @@
     purified: { dust: 0.9, candy: 0.9 },
     lucky: { dust: 0.5, candy: 1 }
   };
+
+  /* 강화 한 번(반 레벨)을 기준으로 종류별 배율을 곱한 뒤 올림한다.
+     게임은 반 레벨마다 사탕·사탕XL을 올림해서 합계를 내기 때문에,
+     20→40 전체 합계에 한 번만 곱하면 그림자·정화에서 모자란 값이 나온다.
+     별의모래는 단계 값이 100 단위라 1.2·0.9·0.5를 곱해도 정확히 떨어져서 그대로 합산한다. */
+  function stepCost(c, m) {
+    return {
+      dust: Math.round(c.dust * m.dust),
+      candy: Math.ceil(c.candy * m.candy),
+      xl: Math.ceil(c.xl * m.candy)
+    };
+  }
+
+  /* from → to 구간 전체를 단계별로 올림해 합산한다 */
+  function scaledCost(res, m) {
+    var out = { dust: 0, candy: 0, xl: 0 };
+    (res.rows || []).forEach(function (r) {
+      var s = stepCost(r, m);
+      out.dust += s.dust * r.steps;
+      out.candy += s.candy * r.steps;
+      out.xl += s.xl * r.steps;
+    });
+    return out;
+  }
 
   function costAt(level) {
     if (level >= 40) {
@@ -3271,10 +3302,11 @@
     var res = powerUpCost(Math.min(from, to), Math.max(from, to));
     var m = KIND_MULT[kind] || KIND_MULT.normal;
     var raw = res.raw;
+    var scaled = scaledCost(res, m);
 
-    var dust = Math.round(raw.dust * m.dust);
-    var candy = Math.round(raw.candy * m.candy);
-    var xl = Math.round(raw.xl * m.candy);
+    var dust = scaled.dust;
+    var candy = scaled.candy;
+    var xl = scaled.xl;
 
     $('#cost-dust').textContent = num(dust);
     $('#cost-candy').textContent = num(candy);
@@ -3289,16 +3321,17 @@
       line = '목표 레벨이 현재보다 낮으면 계산할 수 없단다.';
     } else {
       line = '<b>' + levelLabel(from) + ' → ' + levelLabel(to) + '</b> · ' + kindLabel + ' · 강화 ' + res.steps + '회' +
-        (raw.xl > 0 ? ' · 40레벨 이후 구간에 사탕XL이 섞여 있지' : '');
+        (raw.xl > 0 ? ' · 40레벨 이후 구간에는 사탕XL이 들어간단다' : '');
     }
     $('#powerup-summary').innerHTML = line;
 
     var rows = res.rows.map(function (r) {
       /* 같은 비용이 반복된 구간은 steps 만큼 곱해서 구간 합계를 보여준다 */
+      var s = stepCost(r, m);
       return '<tr><td>' + levelLabel(r.from) + ' → ' + levelLabel(r.to) + '</td>' +
-        '<td>' + num(Math.round(r.dust * r.steps * m.dust)) + '</td>' +
-        '<td>' + num(Math.round(r.candy * r.steps * m.candy)) + '</td>' +
-        '<td>' + num(Math.round(r.xl * r.steps * m.candy)) + '</td></tr>';
+        '<td>' + num(s.dust * r.steps) + '</td>' +
+        '<td>' + num(s.candy * r.steps) + '</td>' +
+        '<td>' + num(s.xl * r.steps) + '</td></tr>';
     }).join('');
     $('#powerup-breakdown').innerHTML =
       '<table><thead><tr><th>구간</th><th>모래</th><th>사탕</th><th>XL</th></tr></thead><tbody>' + rows + '</tbody></table>';
@@ -3711,27 +3744,19 @@
     if (!(to > from)) return { dust: 0, candy: 0, xl: 0, steps: 0 };
     var m = revMult();
     var res = powerUpCost(from, to);
-    return {
-      dust: Math.round(res.raw.dust * m.dust),
-      candy: Math.round(res.raw.candy * m.candy),
-      xl: Math.round(res.raw.xl * m.candy),
-      steps: res.steps
-    };
+    var s = scaledCost(res, m);
+    return { dust: s.dust, candy: s.candy, xl: s.xl, steps: res.steps };
   }
 
   /* 가진 자원으로 도달할 수 있는 최고 레벨 */
   function revReach(from, have) {
     var m = revMult();
-    var raw = { dust: 0, candy: 0, xl: 0 };
     var lv = from, used = { dust: 0, candy: 0, xl: 0 }, steps = 0;
     while (lv < 49.9999) {
-      var c = costAt(lv);
-      raw.dust += c.dust; raw.candy += c.candy; raw.xl += c.xl;
-      var d = Math.round(raw.dust * m.dust);
-      var cd = Math.round(raw.candy * m.candy);
-      var x = Math.round(raw.xl * m.candy);
-      if (d > have.dust || cd > have.candy || x > have.xl) break;
-      used = { dust: d, candy: cd, xl: x };
+      var s = stepCost(costAt(lv), m);
+      var next = { dust: used.dust + s.dust, candy: used.candy + s.candy, xl: used.xl + s.xl };
+      if (next.dust > have.dust || next.candy > have.candy || next.xl > have.xl) break;
+      used = next;
       lv = Math.round((lv + 0.5) * 2) / 2;
       steps++;
     }
@@ -4832,9 +4857,11 @@
     }).join('') : '<p class="dex-none">약점이 없단다.</p>';
 
     var resistHTML = resist.length ? resist.map(function (w) {
+      /* 면역은 라벨로, 그 밖의 반감은 배율로 보여 준다 */
+      var val = w.none && w.mult >= 0.39 ? '무효' : '×' + multText(w.mult);
       return '<span class="weak-chip">' +
         '<span class="type-chip" style="background:' + w.color + ';color:' + PGO.typeText(w.type) + '">' + w.ko + '</span>' +
-        '<b>×' + multText(w.mult) + '</b></span>';
+        '<b>' + val + '</b></span>';
     }).join('') : '<p class="dex-none">반감 타입이 없단다.</p>';
 
     $('#dex-sheet-body').innerHTML =
@@ -6043,12 +6070,12 @@
       protect: '이로치·럭키·전설·환상·울트라비스트·그림자·코스튬·즐겨찾기·태그(#)·특별한 기술 개체는 <b>자동으로 빠진단다</b>. 어제 잡은 건 검색에 나오지 않으니 안전하단다.'
     },
     {
-      id: 'wimpod', sprite: 767, base: 'today', species: '꼬시레',
-      short: '꼬시레 0~2성', whenShort: '12/3 18~19시',
-      title: '꼬시레 스포트라이트 0~2성',
-      when: '12/3(목) 18~19시 사탕 2배 스포트라이트 직후',
-      picks: '오늘 잡은 <b>꼬시레</b> 중 <b>0~2성</b>만 남긴단다.',
-      protect: '이로치·럭키·그림자·코스튬·즐겨찾기·태그(#)·특별한 기술 개체는 <b>자동으로 빠진단다</b>. 18~19시에 잡은 물량을 그 자리에서 정리하렴.'
+      id: 'cd', icon: 'box', base: 'today',
+      short: '커뮤니티데이 0~2성', whenShort: '12/12~13',
+      title: '커뮤니티 데이 0~2성 정리',
+      when: '12/12(토)·12/13(일) 14~17시 커뮤니티 데이 직후',
+      picks: '오늘 잡은 것 중 <b>0~2성</b>만 남긴단다. 이벤트 포켓몬이 여러 종이라 종은 골라 넣지 않은단다.',
+      protect: '이로치·럭키·전설·환상·울트라비스트·그림자·코스튬·즐겨찾기·태그(#)·특별한 기술 개체는 <b>자동으로 빠진단다</b>. 진화용으로 남길 종은 즐겨찾기나 태그로 먼저 묶어 두렴.'
     },
     {
       id: 'pvp', icon: 'chart', base: 'pvp',
@@ -6807,7 +6834,7 @@
     BOSSES.forEach(function (b) {
       if (b.max) return;                       /* 맥스배틀은 일반 레이드와 계산이 다르다 */
       var ph = bossPhase(b);
-      if (ph !== 'now' && ph !== 'soon') return;
+      if (ph !== 'now' && ph !== 'rot' && ph !== 'soon') return;
       var best = 0, mon = '', at = '';
       deckState.mons.forEach(function (m) {
         (m.t || []).forEach(function (t) {
@@ -6911,7 +6938,7 @@
             .map(function (w) { return typeChipHTML(w.type); }).join('');
           return '<div class="dk-boss">' +
             '<span class="dk-boss-main">' + monSpriteHTML(r.boss.dex, 'dk-boss-sprite', 32) +
-              '<span class="dk-boss-name">' + r.boss.kr + '<small>' + (r.phase === 'now' ? '지금' : '곧 시작') + ' · ' + r.boss.tier + '</small></span>' +
+              '<span class="dk-boss-name">' + r.boss.kr + '<small>' + (r.phase === 'now' ? '지금' : r.phase === 'rot' ? '로테이션' : '곧 시작') + ' · ' + r.boss.tier + '</small></span>' +
             '</span>' +
             '<span class="dk-boss-need">' + need + '</span>' +
             '<span class="dk-boss-eff is-gap">최고 ×' + multText(r.best) + '</span>' +
@@ -7680,8 +7707,8 @@
     powerUpCost: function (f, t, k) {
       var r = powerUpCost(f, t);
       var m = KIND_MULT[k || 'normal'];
-      return { dust: Math.round(r.raw.dust * m.dust), candy: Math.round(r.raw.candy * m.candy),
-               xl: Math.round(r.raw.xl * m.candy), steps: r.steps, rows: r.rows };
+      var s = scaledCost(r, m);
+      return { dust: s.dust, candy: s.candy, xl: s.xl, steps: r.steps, rows: r.rows };
     },
     costAt: costAt,
     computeCounters: computeCounters,
