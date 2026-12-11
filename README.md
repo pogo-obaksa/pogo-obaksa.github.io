@@ -17,7 +17,7 @@ web/pokemongo-hub/
 ├── sitemap.xml           # 검색·애드센스 봇용 사이트맵 (홈 1 + 공략 허브 1 + 공략 12 + 친구추가 1 + 정책 3 + 단독 도구 3 + 교환 1 + 이벤트 11 + 레이드 34 = 68 URL, 자동 생성)
 ├── guide/                # 공략 12편 개별 정적 페이지 (/guide/<slug>.html, 자동 생성)
 ├── raid/                 # 레이드 보스 33종 정적 페이지 (/raid/<보스id>.html) + 목록 (/raid/index.html, 자동 생성)
-├── events/               # 이벤트 일정 허브(/events/) · 월간 총정리(/events/2026-12.html) · 주요 이벤트 상세 페이지 (/events/<이벤트id>.html, 자동 생성)
+├── events/               # 이벤트 일정 허브(/events/ · 첫 화면 '오늘 꼭 챙길 이벤트' 카드 3장 + 자주 찾는 기능 칩, 표는 그 아래) · 월간 총정리(/events/2026-12.html) · 주요 이벤트 상세 페이지 (/events/<이벤트id>.html, 자동 생성)
 ├── styles.css            # 라이트 테마(스카이·민트·몬스터볼 레드) · 모바일 퍼스트 반응형
 ├── app.js                # 카운트다운·카운터·타입 상성·육성/IV 계산·도감 CP→IV 역산·PvP 티어·도감 검색·가이드 라우팅 + 한글 검색식 생성기·일정 맞춤 검색식 복사·보스 포획 CP·단톡방 요약 복사·레이드 카드 이미지 저장(PNG·캔버스)·타입별 TOP 5 이미지 저장(PNG)·웹 공유·파티 3마리 진단·레이드 인원 계산·이로치/이벤트 체크(localStorage)
 ├── data/  # events · raids · pokedex · cpm · catch-cp · raid-counters · pvp-tier · sprites · guides · evolutions · purify
@@ -47,6 +47,8 @@ web/pokemongo-hub/
 ├── tools/build_guide_pages.py # 공략 12편 → guide/*.html + sitemap.xml 생성 스크립트
 ├── tools/build_raid_pages.py # 레이드 보스 33종 → raid/*.html + 사이트맵 레이드 항목 생성 스크립트
 ├── tools/build_event_pages.py # data/events.js → events/*.html(허브·월간·이벤트별) + 사이트맵 이벤트 항목 생성 스크립트
+├── tools/check_events_hub.py  # /events/ 첫 화면 검사 — 로컬 서버로 PC 1280·모바일 390 스크린샷, 콘솔 에러·가로 넘침·내부 링크
+├── tools/check_hero_dates.py  # /events/ 히어로 카드가 날짜가 지나며 다음 일정으로 갈리는지 가짜 시계로 검사
 ├── tools/jsdata.py       # data/*.js 의 리터럴을 Node 없이 읽는 작은 파서 (빌드 도구 공용)
 ├── tests/verify.py       # headless chromium 자동 검증(로직 + 폰트·테마 + 도감 + 제휴 배너 + 스크린샷)
 ├── preview_mobile.png    # 390×844 미리보기

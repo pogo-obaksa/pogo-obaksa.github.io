@@ -10,6 +10,11 @@
     events/<이벤트id>.html        진행 중·곧 시작 주요 이벤트별 상세 페이지
   를 만들고 sitemap.xml 에 넣는다.
 
+  허브 첫 화면은 표보다 먼저 '오늘 꼭 챙길 이벤트' 카드 3장과 자주 찾는 기능 칩을 보여 준다(hero_block).
+  카드에는 data-start·data-end 를 심고 페이지 끝 인라인 스크립트가 접속 기기(KST) 기준으로
+  끝난 카드를 감추고 다음 후보를 올린다 — 며칠 굽지 않아도 종료된 일정이 맨 앞에 남지 않는다.
+  날짜 계산 규칙과 카드 선택 순서는 hero_cards() 를 고치면 된다.
+
 읽는 데이터
   data/events.js   EVENTS (일정·보너스·등장 포켓몬·출처)
   data/raids.js    BOSSES (보스 타입·등급·기간) — 약점·포획 CP 표에 쓴다
@@ -167,10 +172,11 @@ def keybox(title, items, cls=''):
     return f'<div class="gkey {cls}"><p class="gkey-title">{title}</p><ul>{lis}</ul></div>'
 
 
-def table(caption, head, rows, first_col_bold=True):
+def table(caption, head, rows, first_col_bold=True, fig_id=None):
     th = ''.join(f'<th scope="col">{h}</th>' for h in head)
     body = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
-    return ('<figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable">'
+    fig = f' id="{fig_id}"' if fig_id else ''
+    return (f'<figure class="gtable-fig"{fig}><div class="gtable-wrap"><table class="gtable">'
             + (f'<caption>{caption}</caption>' if caption else '')
             + f'<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div></figure>')
 
@@ -1241,6 +1247,180 @@ PAGE_ORDER = ['champions-celebration', 'champions-5star', 'daydream-destinations
               'dec-community-day', 'minior-geminids', 'starly-spotlight', 'raid-day-dec19', 'winter-holiday']
 
 
+# ───────────────────────────── 이벤트 허브 히어로 ─────────────────────────────
+# 왜: 허브 첫 화면이 표 3개로 시작해 모바일에서 누를 것이 없고 이탈이 쓌다.
+#     표보다 먼저 '오늘 꼭 챙길 이벤트' 카드 3장과 상세 페이지 단추를 보여 준다.
+#     날짜가 지나도 그대로인 카드가 남지 않도록 카드에 data-start/data-end 를 심고
+#     접속한 기기(KST) 기준으로 종료 카드를 감추고 다음 카드를 올린다.
+
+HERO_VISIBLE = 3          # 첫 화면에 보이는 카드 수
+HERO_POOL = 8             # 페이지에 실어 두고 JS가 차례로 올릴 예비 카드 수
+HERO_HORIZON = timedelta(days=14)
+
+HERO_STYLE = """<style>
+/* 이벤트 허브 첫 화면 — 표보다 먼저 보이는 '오늘 꼭 챙길 이벤트' 카드 */
+.ev-hero{margin:15px 0 18px;}
+.ev-hero-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 10px;margin:0 0 9px;}
+.ev-hero .ev-hero-title{font-size:16.5px;line-height:1.4;margin:0;padding:0;border:0;color:#0F172A;letter-spacing:-.02em;}
+.ev-hero-date{font-size:11.5px;font-weight:800;color:var(--muted);}
+.ev-hero-grid{display:grid;gap:9px;}
+@media(min-width:720px){.ev-hero-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.ev-hero-card{
+  display:flex;flex-direction:column;gap:6px;padding:12px 13px;
+  border-radius:16px;border:1px solid #BAE6FD;
+  background:linear-gradient(155deg,#EAF7FF 0%,#FFFFFF 58%,#EFFBF5 100%);
+  box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;
+  transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+.ev-hero-card:hover{border-color:#7DD3FC;box-shadow:0 8px 20px rgba(2,132,199,.13);transform:translateY(-1px);}
+.ev-hero-card[hidden]{display:none;}
+.ev-hero-pill{align-self:flex-start;font-size:10.5px;font-weight:900;letter-spacing:-.01em;
+  color:#0C4A6E;background:#E0F2FE;border-radius:999px;padding:3px 9px;}
+.ev-hero-pill.is-today{color:#9A3412;background:#FFEDD5;}
+.ev-hero-row{display:flex;align-items:center;gap:9px;min-width:0;}
+.ev-hero-emoji{flex:none;font-size:20px;line-height:1;}
+.ev-hero-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.ev-hero-name{font-size:15px;font-weight:900;line-height:1.35;letter-spacing:-.02em;color:#0F172A;word-break:keep-all;}
+.ev-hero-when{font-size:11.5px;font-weight:800;color:var(--sky-deep);}
+.ev-hero-line{font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all;}
+.ev-hero-cta{display:block;margin-top:2px;padding:9px 10px;border-radius:999px;
+  background:var(--sky-deep);color:#FFFFFF;text-align:center;
+  font-size:12.5px;font-weight:900;letter-spacing:-.01em;}
+.ev-quick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;}
+.ev-quick a{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;
+  background:#FFFFFF;border:1px solid var(--line-strong);text-decoration:none;
+  font-size:12px;font-weight:800;color:#0F172A;}
+.ev-quick a:hover{border-color:#7DD3FC;background:#F8FCFF;}
+.ev-hero-note{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);}
+.ev-hero-note a{font-weight:800;color:var(--accent-ink);}
+/* 상세 카드 상태 꼬리표 */
+.gr-state{margin-left:auto;flex:none;font-size:10px;font-weight:900;letter-spacing:-.01em;
+  border-radius:999px;padding:2px 7px;background:#E0F2FE;color:#0C4A6E;}
+.gr-state.is-past{background:#F1F5F9;color:#64748B;}
+.gr-state.is-soon{background:#FEF3C7;color:#92400E;}
+@media(max-width:420px){.ev-hero-name{font-size:14.5px;}}
+</style>"""
+
+HERO_SCRIPT = """<script>
+/* 허브 히어로 — 접속한 기기(KST) 기준으로 '오늘'을 다시 계산해 카드를 골라 준다. */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.ev-hero-card'));
+  if (!cards.length) return;
+  var KST = 9 * 60 * 60 * 1000, DAY = 24 * 60 * 60 * 1000, WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var now = Date.now(), today = Math.floor((now + KST) / DAY);
+  var k = new Date(now + KST);
+  var dateEl = document.querySelector('.ev-hero-date');
+  if (dateEl) dateEl.textContent = (k.getUTCMonth() + 1) + '/' + k.getUTCDate() + '(' + WD[k.getUTCDay()] + ') 오늘 기준 · KST';
+  function dayOf(iso) {
+    var t = Date.parse(iso);
+    return isNaN(t) ? null : Math.floor((t + KST) / DAY);
+  }
+  cards.forEach(function (c) {
+    var sIso = c.getAttribute('data-start') || '', eIso = c.getAttribute('data-end') || '';
+    var eT = Date.parse(eIso);
+    if (!isNaN(eT) && now >= eT) { c.hidden = true; c.setAttribute('data-dead', ''); return; }
+    var s = dayOf(sIso), pill = c.querySelector('.ev-hero-pill');
+    if (!pill) return;
+    var label = '진행 중', hot = false;
+    if (s !== null && s === today) { label = '오늘 시작'; hot = true; }
+    else if (s !== null && s > today) {
+      var d = s - today;
+      label = d === 1 ? '내일 D-1' : 'D-' + d;
+      hot = d <= 2;
+    }
+    pill.textContent = label;
+    pill.className = 'ev-hero-pill' + (hot ? ' is-today' : '');
+  });
+  var shown = 0;
+  cards.forEach(function (c) {
+    if (c.hasAttribute('data-dead')) return;
+    c.hidden = shown >= 3;
+    if (!c.hidden) shown++;
+  });
+  var grid = document.querySelector('.ev-hero-grid');
+  if (grid && !shown) grid.hidden = true;
+})();
+</script>"""
+
+QUICK_LINKS = [('/#raids', '⚔️ 레이드 카운터'), ('/#pokedex', '📘 포켓몬 도감'),
+               ('/trade.html', '🔁 교환표'), ('/friends.html', '🤝 친구추가'), ('/#tier', '🏆 티어표')]
+
+
+def hero_pill(ev, now):
+    """('오늘 시작'·'내일 D-1'·'D-3'·'진행 중', 강조 여부)"""
+    s = dt(ev['start'])
+    if s is not None and s.date() == now.date():
+        return '오늘 시작', True
+    if s is not None and now < s:
+        days = (s.date() - now.date()).days
+        return (f'내일 D-{days}' if days == 1 else f'D-{days}'), days <= 2
+    return '진행 중', False
+
+
+def hero_cards(events, now):
+    """오늘 꼭 챙길 이벤트 — 오늘 시작한 일정을 먼저, 그 뒤로는 '다음 순간(시작 또는 종료)이 가까운' 순."""
+    pool = []
+    for e in events:
+        if e['id'] not in PAGE_META:
+            continue
+        s, en = dt(e['start']), dt(e['end'])
+        if en is None or en <= now:
+            continue
+        if s is not None and s > now + HERO_HORIZON:
+            continue
+        if s is not None and s.date() == now.date():
+            tier, left = 0, en - now          # 오늘 시작 — 맨 앞
+        elif s is not None and now < s:
+            tier, left = 1, s - now           # 곧 시작 — 시작까지
+        else:
+            tier, left = 1, en - now          # 진행 중 — 종료까지
+        pool.append(((tier, left.total_seconds(), -(e.get('priority') or 0)), e))
+    pool.sort(key=lambda t: t[0])
+    return [e for _, e in pool[:HERO_POOL]]
+
+
+def hero_when(ev):
+    """히어로용 짧은 기간 — 하루짜리는 '12/19(토)'만 적는다."""
+    s, e = dt(ev['start']), dt(ev['end'])
+    if s is None:
+        return f'~ {md(e)}'
+    if s.date() == e.date():
+        return mdw(s)
+    return f'{mdw(s)} ~ {md(e)}'
+
+
+def hero_block(events, now, live_count):
+    cards = hero_cards(events, now)
+    if not cards:
+        return ''
+    items = []
+    for i, e in enumerate(cards):
+        pid = e['id']
+        label, hot = hero_pill(e, now)
+        _, emoji, _, meta_desc = PAGE_META[pid]
+        tags = e.get('tags') or []
+        line = ' · '.join(tags[:2]) if tags else meta_desc.split('·')[-1].strip()
+        hidden = '' if i < HERO_VISIBLE else ' hidden'
+        items.append(
+            f'<a class="ev-hero-card" href="{pid}.html"{hidden}'
+            f' data-start="{e["start"] or ""}" data-end="{e["end"] or ""}">'
+            f'<span class="ev-hero-pill{" is-today" if hot else ""}">{label}</span>'
+            f'<span class="ev-hero-row"><span class="ev-hero-emoji" aria-hidden="true">{emoji}</span>'
+            f'<span class="ev-hero-body"><span class="ev-hero-name">{esc(e["title"])}</span>'
+            f'<span class="ev-hero-when">{hero_when(e)}</span></span></span>'
+            f'<span class="ev-hero-line">{esc(line)}</span>'
+            f'<span class="ev-hero-cta">상세 일정 보기 <span aria-hidden="true">→</span></span></a>')
+    quick = ''.join(f'<a href="{h}">{t}</a>' for h, t in QUICK_LINKS)
+    return (f'<section class="ev-hero" id="ev-hero" aria-labelledby="ev-hero-title">'
+            f'<div class="ev-hero-head"><h2 class="ev-hero-title" id="ev-hero-title">오늘 꼭 챙길 이벤트</h2>'
+            f'<span class="ev-hero-date">{mdw(now)} 기준 · KST</span></div>'
+            f'<div class="ev-hero-grid">{"".join(items)}</div>'
+            f'<div class="ev-quick" aria-label="자주 찾는 기능">{quick}</div>'
+            f'<p class="ev-hero-note">날짜가 바뀌면 이 카드는 그날 기준으로 다시 골라 보여 준단다. '
+            f'지금 진행 중인 {live_count}개 일정은 <a href="#ev-live-table">아래 표</a>에서 종료 시각까지 볼 수 있구나.</p>'
+            f'</section>')
+
+
 # ────────────────────────────── 이벤트 허브 ──────────────────────────────
 
 def build_hub(data, events, by_id):
@@ -1267,12 +1447,15 @@ def build_hub(data, events, by_id):
         [f'🗓 {BUILD_DATE} 기준', f'진행 중 {len(live)}개', '한국 시간(KST)'],
     )
 
+    # 첫 화면: 표보다 먼저 누를 수 있는 '오늘 꼭 챙길 이벤트' 카드
+    body += hero_block(events, now, len(live))
+
     rows = []
     for e in live:
         rows.append([f'{esc(e["badge"] or "일정")}', esc(e['title']), period(e, short=True),
                      f'{md(dt(e["end"]))} {hm(dt(e["end"]))}까지'])
     if rows:
-        body += table('지금 진행 중인 일정', ['구분', '일정', '기간', '종료'], rows)
+        body += table('지금 진행 중인 일정', ['구분', '일정', '기간', '종료'], rows, fig_id='ev-live-table')
 
     rows = []
     for e in week:
@@ -1293,7 +1476,8 @@ def build_hub(data, events, by_id):
     cards = ''.join(
         f'<a class="gr-card" href="{pid}.html"><span class="gr-top"><span class="gr-no">{PAGE_META[pid][0]}</span>'
         f'<span class="gr-emoji" aria-hidden="true">{PAGE_META[pid][1]}</span>'
-        f'<span class="gr-title">{esc(PAGE_META[pid][2])}</span></span>'
+        f'<span class="gr-title">{esc(PAGE_META[pid][2])}</span>'
+        f'<span class="gr-state is-{state_of(by_id[pid])}">{STATE_KO[state_of(by_id[pid])]}</span></span>'
         f'<span class="gr-desc">{esc(PAGE_META[pid][3])}</span>'
         f'<span class="gr-go">자세히 보기 <span aria-hidden="true">→</span></span></a>'
         for pid in PAGE_ORDER)
@@ -1314,10 +1498,12 @@ def build_hub(data, events, by_id):
              '<span class="guide-tool-go">바로 가기 <span aria-hidden="true">→</span></span></a>'
              '</div></section>')
     body += fineprint(' 이 페이지의 진행 중·곧 시작 목록은 생성 시점 기준이니, 오늘의 정확한 남은 시간은 홈 일정 탭에서 확인하렴.')
+    body += HERO_SCRIPT
 
     crumb = ('<a href="/">홈</a><span aria-hidden="true">›</span><span>이벤트 일정</span>')
     head_html = head(title, desc, '포켓몬고 이벤트, 포켓몬고 일정, 포켓몬고 12월 이벤트, 포켓몬고 진행 중 이벤트, 포켓몬고 커뮤니티 데이, 포켓몬고 스포트라이트',
                      url, [('홈', SITE + '/'), ('이벤트 일정', url)])
+    head_html += HERO_STYLE
     return shell(head_html, crumb, body, current='eventhub', back_href='/#events', back_label='← 일정 탭으로')
 
 
