@@ -1057,6 +1057,14 @@
       '</div>' +
       '<h2 class="ev-sheet-title" id="ev-sheet-title">' + ev.title + '</h2>' +
       '<p class="ev-sheet-when">' + uiIco('clock', 'ev-sheet-when-ico') + ' ' + when + ' <span class="ev-sheet-kst">KST</span></p>' +
+      /* 단톡방 요약 복사 · 카드 저장 — js/event-share.js 가 문구와 PNG 를 만든다.
+         긴 목록을 스크롤하지 않아도 누를 수 있게 시트 머리 바로 아래에 둔다. */
+      '<div class="ev-sheet-share">' +
+        '<button class="ev-sheet-btn is-copy" type="button" data-event-share="copy" data-event-id="' + ev.id +
+          '">' + uiIco('copy') + ' 단톡방 요약 복사</button>' +
+        '<button class="ev-sheet-btn is-card" type="button" data-event-share="card" data-event-id="' + ev.id +
+          '">' + uiIco('image') + ' 카드 저장 (PNG)</button>' +
+      '</div>' +
       '<div class="ev-sheet-hero">' +
         eventIconHTML(ev) +
         '<p class="ev-sheet-desc">' + ev.desc + '</p>' +
@@ -1153,6 +1161,13 @@
         var cev = EVENTS.filter(function (x) { return x.id === cid; })[0];
         var cres = cev ? resolveEventPreset(cev) : null;
         if (cres) esCopy(cres.code, { btn: cpBtn, presetId: cres.id, source: 'event_sheet', eventId: cid });
+        return;
+      }
+      /* 이벤트 상세 시트의 '단톡방 요약 복사' · '카드 저장 (PNG)' */
+      var shBtn = e.target.closest('[data-event-share]');
+      if (shBtn) {
+        var shEv = EVENTS.filter(function (x) { return x.id === shBtn.getAttribute('data-event-id'); })[0];
+        if (shEv) shareEvent(shEv, shBtn.getAttribute('data-event-share'), shBtn);
         return;
       }
       var relBtn = e.target.closest('[data-sheet-event]');
@@ -2032,6 +2047,48 @@
       }, 1800);
     }, '복사가 막혔구나. 브라우저 클립보드 권한을 확인해 보렴');
     track('raid_share_copy', { boss_id: boss.id, boss_name: boss.kr });
+  }
+
+  /* ─────────────── 이벤트 단톡방 요약 · 카드 저장 ───────────────
+     일정 상세 시트의 두 단추. 문구 조립과 <canvas> PNG 는 js/event-share.js 한 곳에서 하고,
+     여기서는 이벤트 데이터를 그 모듈이 아는 모양으로 넘기고 알림·통계만 맡는다.
+     링크는 정적 이벤트 페이지가 있으면 그 주소, 없으면 일정 탭(#events). */
+  function eventShareUrl(ev) {
+    var page = ev && ev.page ? String(ev.page) : '';
+    if (!page) return 'https://pogo-obaksa.github.io/#events';
+    if (/^https?:/i.test(page)) return page;
+    return 'https://pogo-obaksa.github.io/' + page.replace(/^\/+/, '');
+  }
+
+  function eventSharePayload(ev) {
+    return {
+      id: ev.id,
+      title: ev.title,
+      badge: ev.badge || '',
+      category: ev.category || 'event',
+      start: ev.start || '',
+      end: ev.end || '',
+      desc: ev.desc || '',
+      tip: ev.tip || '',
+      url: eventShareUrl(ev),
+      pokemonId: ev.pokemonId || 0,
+      thumb: ev.thumb || ''
+    };
+  }
+
+  function shareEvent(ev, kind, btn) {
+    if (!ev) return;
+    var S = window.OBAKEventShare;
+    if (!S) {
+      toast('요약 도구를 아직 못 불러왔구나. 잠시 뒤 새로고침해 보렴');
+      return;
+    }
+    var payload = eventSharePayload(ev);
+    if (kind === 'card') {
+      S.saveCard(payload, btn, { toast: toast, track: track });
+    } else {
+      S.copySummary(payload, btn, { toast: toast, track: track });
+    }
   }
 
   /* ─────────────── 레이드·티어 이미지 저장 (단톡방 공유용 PNG) ───────────────

@@ -47,7 +47,8 @@ SITE = R.SITE
 SITE_NAME = R.SITE_NAME
 GA_ID = R.GA_ID
 ADSENSE_ID = R.ADSENSE_ID
-STYLES_V = '20261209b'
+STYLES_V = '20261212a'
+EVENT_SHARE_V = '20261212a'
 KST = R.KST
 esc = R.esc
 fmt_num = R.fmt_num
@@ -322,6 +323,7 @@ def shell(head_html, crumb_html, article_html, current=None, back_href='/#events
 {event_policy_links(current)}
 
 {R.site_footer()}
+<script src="/js/event-share.js?v={EVENT_SHARE_V}"></script>
 </body>
 </html>
 '''
@@ -366,6 +368,39 @@ def fineprint(extra=''):
     return (f'<p class="fineprint guide-fineprint">기준일 {BUILD_DATE} · 일정·보너스는 게임 공지와 '
             f'LeekDuck 일정 원문을 대조해 정리했단다. 이벤트 기간과 보상은 업데이트로 달라질 수 있으니 '
             f'게임 안 공지가 우선이란다.{extra}</p>')
+
+
+def share_block(ev):
+    """이벤트 상세 페이지의 '단톡방 요약 복사' · '카드 저장' 단추.
+
+    문구와 PNG 는 허브와 같은 /js/event-share.js 가 만든다. 페이지에는 그 모듈이 읽을
+    payload(JSON)만 심고, 단추의 data 속성으로 연결한다.
+    """
+    thumb = ev.get('thumb') or ''
+    payload = {
+        'id': ev['id'],
+        'title': ev['title'],
+        'badge': ev.get('badge') or '',
+        'category': ev.get('category') or 'event',
+        'start': ev.get('start') or '',
+        'end': ev.get('end') or '',
+        'desc': ev.get('desc') or '',
+        'tip': ev.get('tip') or '',
+        'url': f'{SITE}/events/{ev["id"]}.html',
+        'pokemonId': ev.get('pokemonId') or 0,
+        'thumb': ('/' + thumb.lstrip('/')) if thumb else '',
+    }
+    data = json.dumps(payload, ensure_ascii=False).replace('</', '<\\/')
+    return (
+        '<div class="ev-share" data-ev-share>'
+        '<p class="ev-share-lead">이 일정, 단톡방에 옮겨 보렴 —</p>'
+        '<div class="ev-share-btns">'
+        '<button class="ev-sheet-btn is-copy" type="button" data-ev-share-copy>단톡방 요약 복사</button>'
+        '<button class="ev-sheet-btn is-card" type="button" data-ev-share-card>카드 저장 (PNG)</button>'
+        '</div>'
+        f'<script type="application/json" class="ev-share-data">{data}</script>'
+        '</div>'
+    )
 
 
 def source_line(evs):
@@ -1865,6 +1900,8 @@ def main(argv=None):
             raise SystemExit(f'이벤트 데이터에 {pid} 가 없습니다')
         url = f'{SITE}/events/{pid}.html'
         body = builder(data, by_id)
+        # 머리글 바로 아래에 '단톡방 요약 복사 · 카드 저장' 단추를 붙인다(문구·그림은 /js/event-share.js)
+        body = body.replace('</header>', '</header>\n' + share_block(ev), 1)
         crumb = (f'<a href="/">홈</a><span aria-hidden="true">›</span><a href="/events/">이벤트 일정</a>'
                  f'<span aria-hidden="true">›</span><span>{esc(ev["title"])}</span>')
         head_html = head(title, desc, keywords, url,
