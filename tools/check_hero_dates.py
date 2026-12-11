@@ -5,7 +5,7 @@ import pathlib
 import socketserver
 import threading
 
-ROOT = pathlib.Path('/workspace/pogo-obaksa.github.io')
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8896
 
 
