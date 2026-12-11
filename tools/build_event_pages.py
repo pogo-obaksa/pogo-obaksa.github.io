@@ -1246,6 +1246,24 @@ PAGE_META = {
 PAGE_ORDER = ['champions-celebration', 'champions-5star', 'daydream-destinations', 'go-pass-dec',
               'dec-community-day', 'minior-geminids', 'starly-spotlight', 'raid-day-dec19', 'winter-holiday']
 
+# 히어로 카드 아이콘 — 이모지 대신 쓰는 48×48 둥근 썸네일.
+#   ('mon', 도감번호)   주인공 포켓몬 공식 일러스트 → assets/events/hero/<이벤트id>.png
+#                      (tools/fetch_event_hero_mons.py 가 받아 저장소에 넣는다)
+#   ('banner', 경로)    주인공 포켓몬이 없는 시즌·GO패스 → 이미 있는 공식 배너를 꽉 채워 자른다
+# 이벤트를 새로 넣을 때 여기 한 줄만 더하면 되고, 없으면 PAGE_META 의 이모지가 그대로 쓰인다.
+HERO_THUMBS = {
+    'champions-celebration': ('mon', 352),      # 켈리몬 — 콜라보 간판(포켓스톱 등장)
+    'champions-5star': ('mon', 380),            # 라티아스 — 8종 로테이션 첫 보스(data pokemonId와 같게)
+    'daydream-destinations': ('banner', 'assets/events/daydream-destinations.jpg'),
+    'go-pass-dec': ('banner', 'assets/events/go-pass-dec.jpg'),
+    'dec-community-day': ('mon', 37),           # 식스테일 — 커뮤니티 데이 배너 주인공
+    'minior-geminids': ('mon', 774),            # 메테노
+    'starly-spotlight': ('mon', 396),           # 찌르꼬
+    'raid-day-dec19': ('mon', 150),             # 뮤츠(아머드 뮤츠는 PokeAPI 폼 그림이 없어 기본 뮤츠)
+    'winter-holiday': ('mon', 837),             # 탄동 — 이번 겨울 첫 이로치
+}
+HERO_MON_DIR = 'assets/events/hero'      # 저장소 기준 경로(페이지에서는 ../ 를 붙인다)
+
 
 # ───────────────────────────── 이벤트 허브 히어로 ─────────────────────────────
 # 왜: 허브 첫 화면이 표 3개로 시작해 모바일에서 누를 것이 없고 이탈이 쓌다.
@@ -1279,6 +1297,16 @@ HERO_STYLE = """<style>
 .ev-hero-pill.is-today{color:#9A3412;background:#FFEDD5;}
 .ev-hero-row{display:flex;align-items:center;gap:9px;min-width:0;}
 .ev-hero-emoji{flex:none;font-size:20px;line-height:1;}
+/* 히어로 카드 아이콘 — 주인공 포켓몬 그림/공식 배너를 48px 둥근 썸네일로(도감 탭 카드와 같은 결) */
+.ev-hero-thumb{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  padding:3px;overflow:hidden;background:linear-gradient(180deg,#FFFFFF,#F2F8FE);border:1px solid #D8E6F4;
+  box-shadow:inset 0 1px 0 #FFFFFF,0 1px 3px rgba(2,132,199,.08);}
+.ev-hero-thumb img{width:100%;height:100%;object-fit:contain;display:block;
+  filter:drop-shadow(0 1px 2px rgba(15,23,42,.14));}
+.ev-hero-thumb.has-banner{padding:0;background:#F1F7FD;}
+.ev-hero-thumb.has-banner img{object-fit:cover;object-position:center;filter:none;}
+.ev-hero-fb{display:none;font-size:22px;line-height:1;}
+.ev-hero-thumb.is-emoji .ev-hero-fb{display:block;}
 .ev-hero-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
 .ev-hero-name{font-size:15px;font-weight:900;line-height:1.35;letter-spacing:-.02em;color:#0F172A;word-break:keep-all;}
 .ev-hero-when{font-size:11.5px;font-weight:800;color:var(--sky-deep);}
@@ -1389,6 +1417,27 @@ def hero_when(ev):
     return f'{mdw(s)} ~ {md(e)}'
 
 
+def hero_thumb(pid, emoji, index):
+    """히어로 카드 아이콘 — 주인공 포켓몬 그림(없으면 공식 배너)을 48×48 둥근 썸네일로.
+
+    그림을 못 불러오면 이모지로 돌아간다(onerror). 첫 3장은 eager, 나머지 예비 카드는 lazy.
+    """
+    spec = HERO_THUMBS.get(pid)
+    if not spec:
+        return f'<span class="ev-hero-emoji" aria-hidden="true">{emoji}</span>'
+    kind, val = spec
+    if kind == 'mon':
+        src, cls = f'../{HERO_MON_DIR}/{pid}.png', ' has-mon'
+    else:
+        src, cls = f'../{val}', ' has-banner'
+    eager = ' loading="eager" fetchpriority="high"' if index < 3 else ' loading="lazy"'
+    return (f'<span class="ev-hero-thumb{cls}" aria-hidden="true">'
+            f'<img src="{src}" alt="" width="48" height="48"{eager} decoding="async"'
+            f' referrerpolicy="no-referrer"'
+            f' onerror="this.hidden=true;this.parentNode.classList.add(&#39;is-emoji&#39;)">'
+            f'<span class="ev-hero-fb">{emoji}</span></span>')
+
+
 def hero_block(events, now, live_count):
     cards = hero_cards(events, now)
     if not cards:
@@ -1405,7 +1454,7 @@ def hero_block(events, now, live_count):
             f'<a class="ev-hero-card" href="{pid}.html"{hidden}'
             f' data-start="{e["start"] or ""}" data-end="{e["end"] or ""}">'
             f'<span class="ev-hero-pill{" is-today" if hot else ""}">{label}</span>'
-            f'<span class="ev-hero-row"><span class="ev-hero-emoji" aria-hidden="true">{emoji}</span>'
+            f'<span class="ev-hero-row">{hero_thumb(pid, emoji, i)}'
             f'<span class="ev-hero-body"><span class="ev-hero-name">{esc(e["title"])}</span>'
             f'<span class="ev-hero-when">{hero_when(e)}</span></span></span>'
             f'<span class="ev-hero-line">{esc(line)}</span>'
