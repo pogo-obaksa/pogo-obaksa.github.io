@@ -15,31 +15,31 @@
   var BOSSES = [
     {
       id: 'deoxys-normal', kr: '테오키스 (노말 폼)', en: 'Deoxys (Normal)', types: ['psychic'],
-      tier: '5성 레이드', status: 'now', dex: 386, avail: '11/25 06:00 ~ 12/01 22:00',
+      tier: '5성 레이드', status: 'past', dex: 386, avail: '11/25 06:00 ~ 12/01 22:00',
       start: '2026-11-25T06:00:00+09:00', end: '2026-12-01T22:00:00+09:00',
       note: '에스퍼 단일이란다. 공격·방어 밸런스형이라 4폼 중 가장 무난하구나.'
     },
     {
       id: 'deoxys-attack', kr: '테오키스 (어택 폼)', en: 'Deoxys (Attack)', types: ['psychic'],
-      tier: '5성 레이드', status: 'now', dex: 386, avail: '11/25 06:00 ~ 12/01 22:00',
+      tier: '5성 레이드', status: 'past', dex: 386, avail: '11/25 06:00 ~ 12/01 22:00',
       start: '2026-11-25T06:00:00+09:00', end: '2026-12-01T22:00:00+09:00',
       note: '공격력이 매우 높지만 체력이 종이란다.\n2인 클리어도 노려볼 만하단다.'
     },
     {
       id: 'deoxys-defense', kr: '테오키스 (디펜스 폼)', en: 'Deoxys (Defense)', types: ['psychic'],
-      tier: '5성 레이드', status: 'now', dex: 386, avail: '11/25 06:00 ~ 12/01 22:00',
+      tier: '5성 레이드', status: 'past', dex: 386, avail: '11/25 06:00 ~ 12/01 22:00',
       start: '2026-11-25T06:00:00+09:00', end: '2026-12-01T22:00:00+09:00',
       note: '방어가 극단적으로 높아 시간이 오래 걸린단다.\n4인 이상을 권한단다.'
     },
     {
       id: 'deoxys-speed', kr: '테오키스 (스피드 폼)', en: 'Deoxys (Speed)', types: ['psychic'],
-      tier: '5성 레이드', status: 'now', dex: 386, avail: '11/25 06:00 ~ 12/01 22:00',
+      tier: '5성 레이드', status: 'past', dex: 386, avail: '11/25 06:00 ~ 12/01 22:00',
       start: '2026-11-25T06:00:00+09:00', end: '2026-12-01T22:00:00+09:00',
       note: '스피드 폼은 공격·방어 모두 중간값이란다. 무난한 5성 보스란다.'
     },
     {
       id: 'mega-metagross', kr: '메가메타그로스', en: 'Mega Metagross', types: ['steel', 'psychic'],
-      tier: '메가 레이드', status: 'now', dex: 376, avail: '11/25 06:00 ~ 12/01 22:00',
+      tier: '메가 레이드', status: 'past', dex: 376, avail: '11/25 06:00 ~ 12/01 22:00',
       start: '2026-11-25T06:00:00+09:00', end: '2026-12-01T22:00:00+09:00',
       note: '강철·에스퍼란다. 불꽃·땅·고스트·악이 1.6배로 들어간단다.'
     },
@@ -57,33 +57,39 @@
     },
     {
       id: 'shadow-tornadus', kr: '그림자 토네로스 (화신 폼)', en: 'Shadow Tornadus', types: ['flying'],
-      tier: '그림자 5성', status: 'now', dex: 641, avail: '11/16 06:00 ~ 12/01 22:00 (주말)',
+      tier: '그림자 5성', status: 'past', dex: 641, avail: '11/16 06:00 ~ 12/01 22:00 (주말)',
       start: '2026-11-16T06:00:00+09:00', end: '2026-12-01T22:00:00+09:00',
       note: '비행 단일이란다.\n전기·얼음·바위가 1.6배로 들어가고, 그림자라 받는 피해도 크단다.'
     },
     {
       id: 'regidrago', kr: '레지드래고', en: 'Regidrago', types: ['dragon'],
-      tier: '5성 레이드', status: 'soon', rot: true, dex: 895, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
+      tier: '5성 레이드', status: 'now', rot: true, dex: 895, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
       start: '2026-12-09T06:00:00+09:00', end: '2026-12-15T22:00:00+09:00',
       note: '드래곤 단일이고 체력이 두툼하단다. 얼음·드래곤·페어리로 찔러 보렴.'
     },
     {
       id: 'mega-slowbro', kr: '메가야도란', en: 'Mega Slowbro', types: ['water', 'psychic'],
-      tier: '메가 레이드', status: 'soon', dex: 80, avail: '12/02 06:00 ~ 12/08 22:00',
+      tier: '메가 레이드', status: 'past', dex: 80, avail: '12/02 06:00 ~ 12/08 22:00',
       start: '2026-12-02T06:00:00+09:00', end: '2026-12-08T22:00:00+09:00',
       note: '물·에스퍼란다. 전기·풀·벌레·고스트·악이 약점이란다.'
     },
     {
       id: 'shadow-dialga', kr: '그림자 디아루가', en: 'Shadow Dialga', types: ['steel', 'dragon'],
-      tier: '그림자 5성', status: 'soon', dex: 483, avail: '12/02 06:00 ~ 2027/01/05 22:00',
+      tier: '그림자 5성', status: 'now', dex: 483, avail: '12/02 06:00 ~ 2027/01/05 22:00 (주말)',
       start: '2026-12-02T06:00:00+09:00', end: '2027-01-05T22:00:00+09:00',
       note: '강철·드래곤이란다.\n격투와 땅이 1.6배로 들어가고, 이중 약점은 없단다.'
     },
     {
       id: 'gmax-inteleon', kr: '거다이맥스 인텔리레온', en: 'Gigantamax Inteleon', types: ['water'],
-      tier: '거다이맥스 (맥스배틀)', status: 'soon', dex: 818, avail: '12/05 14:00 ~ 17:00 (맥스배틀 데이)', max: true, maxHp: 100000,
+      tier: '거다이맥스 (맥스배틀)', status: 'past', dex: 818, avail: '12/05 14:00 ~ 17:00 (맥스배틀 데이)', max: true, maxHp: 100000,
       start: '2026-12-05T14:00:00+09:00', end: '2026-12-05T17:00:00+09:00',
       note: '물 단일이란다.\n풀·전기 맥스무브가 1.6배로 꽂히고, 물 공격은 풀 타입이 반감하니 다이맥스 풀 딜러를 모아 가렴.'
+    },
+    {
+      id: 'armored-mewtwo', kr: '아머드 뮤츠', en: 'Armored Mewtwo', types: ['psychic'],
+      tier: '5성 레이드', status: 'soon', dex: 150, avail: '12/19 14:00 ~ 17:00 (복제 스페셜 레이드 데이)',
+      start: '2026-12-19T14:00:00+09:00', end: '2026-12-19T17:00:00+09:00',
+      note: '에스퍼 단일이란다.\n벌레·고스트·악이 1.6배로 꽂히고, 잡으면 전용기 사이코브레이크를 배우고 있구나.\n이번 레이드 데이에는 이로치가 나오지 않으니 그 점만 알고 가렴.'
     },
     {
       id: 'palkia', kr: '펄기아', en: 'Palkia', types: ['water', 'dragon'],
@@ -96,52 +102,52 @@
       note: '드래곤·비행 조합이면 얼음이 2.56배로 가장 강한 카운터가 된단다.'
     },
 
-    /* ── 12월 중순 이후 로테이션 (2026-11-30 leekduck.com/events/ 기준) ── */
+    /* ── 12월 중순 이후 로테이션 (2026-12-12 leekduck.com/events/ 기준) ── */
     {
       id: 'mega-gengar', kr: '메가팬텀', en: 'Mega Gengar', types: ['ghost', 'poison'],
-      tier: '메가 레이드', status: 'soon', dex: 10038, avail: '12/09 06:00 ~ 12/15 22:00',
+      tier: '메가 레이드', status: 'now', dex: 10038, avail: '12/09 06:00 ~ 12/15 22:00',
       start: '2026-12-09T06:00:00+09:00', end: '2026-12-15T22:00:00+09:00',
       note: '고스트·독이란다.\n에스퍼·고스트·악·땅이 1.6배로 들어가고, 이중 약점은 없단다.'
     },
     {
       id: 'latias', kr: '라티아스', en: 'Latias', types: ['dragon', 'psychic'],
-      tier: '5성 레이드', status: 'soon', rot: true, dex: 380, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
+      tier: '5성 레이드', status: 'now', rot: true, dex: 380, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
       start: '2026-12-09T06:00:00+09:00', end: '2026-12-15T22:00:00+09:00',
       note: '드래곤·에스퍼 복합이란다.\n얼음·드래곤·고스트·벌레·악·페어리가 약점이구나.'
     },
     {
       id: 'latios', kr: '라티오스', en: 'Latios', types: ['dragon', 'psychic'],
-      tier: '5성 레이드', status: 'soon', rot: true, dex: 381, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
+      tier: '5성 레이드', status: 'now', rot: true, dex: 381, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
       start: '2026-12-09T06:00:00+09:00', end: '2026-12-15T22:00:00+09:00',
       note: '라티아스보다 공격이 높고 방어가 얇단다.\n얼음·드래곤으로 빠르게 끊어 내렴.'
     },
     {
       id: 'heatran', kr: '히드런', en: 'Heatran', types: ['fire', 'steel'],
-      tier: '5성 레이드', status: 'soon', rot: true, dex: 485, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
+      tier: '5성 레이드', status: 'now', rot: true, dex: 485, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
       start: '2026-12-09T06:00:00+09:00', end: '2026-12-15T22:00:00+09:00',
       note: '불꽃·강철이란다.\n땅이 2.56배로 가장 잘 꽂히고, 격투·물도 1.6배로 들어간단다.'
     },
     {
       id: 'cobalion', kr: '코바르온', en: 'Cobalion', types: ['steel', 'fighting'],
-      tier: '5성 레이드', status: 'soon', rot: true, dex: 638, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
+      tier: '5성 레이드', status: 'now', rot: true, dex: 638, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
       start: '2026-12-09T06:00:00+09:00', end: '2026-12-15T22:00:00+09:00',
       note: '강철·격투란다.\n불꽃·격투·땅이 1.6배로 들어가구나.'
     },
     {
       id: 'terrakion', kr: '테라키온', en: 'Terrakion', types: ['rock', 'fighting'],
-      tier: '5성 레이드', status: 'soon', rot: true, dex: 639, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
+      tier: '5성 레이드', status: 'now', rot: true, dex: 639, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
       start: '2026-12-09T06:00:00+09:00', end: '2026-12-15T22:00:00+09:00',
       note: '바위·격투란다.\n물·풀·격투·땅·에스퍼·강철·페어리가 약점이구나.'
     },
     {
       id: 'virizion', kr: '비리디온', en: 'Virizion', types: ['grass', 'fighting'],
-      tier: '5성 레이드', status: 'soon', rot: true, dex: 640, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
+      tier: '5성 레이드', status: 'now', rot: true, dex: 640, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
       start: '2026-12-09T06:00:00+09:00', end: '2026-12-15T22:00:00+09:00',
       note: '풀·격투란다.\n비행·독·불꽃·에스퍼·얼음·페어리가 약점이구나.'
     },
     {
       id: 'regieleki', kr: '레지에레키', en: 'Regieleki', types: ['electric'],
-      tier: '5성 레이드', status: 'soon', rot: true, dex: 894, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
+      tier: '5성 레이드', status: 'now', rot: true, dex: 894, avail: '12/09 06:00 ~ 12/15 22:00 (챔피언스 로테이션 · 매일 06:00 교대)',
       start: '2026-12-09T06:00:00+09:00', end: '2026-12-15T22:00:00+09:00',
       note: '전기 단일이란다.\n땅이 1.6배인데 공격은 거의 다 막히니 땅 딜러로만 가렴.'
     },
@@ -195,21 +201,21 @@
     },
     {
       id: 'dmax-eevee', kr: '다이맥스 이브이', en: 'Dynamax Eevee', types: ['normal'],
-      tier: '다이맥스 (맥스배틀)', status: 'soon', dex: 133, avail: '12/14 06:00 ~ 21:00 (맥스 먼데이)', max: true,
-      start: '2026-12-14T06:00:00+09:00', end: '2026-12-14T21:00:00+09:00',
-      note: '노말 단일이란다.\n격투 맥스무브가 1.6배로 꽂히구나.'
+      tier: '다이맥스 (맥스배틀)', status: 'soon', dex: 133, avail: '12/14 06:00 ~ 12/20 21:00 (12/14 맥스 먼데이 주인공)', max: true,
+      start: '2026-12-14T06:00:00+09:00', end: '2026-12-20T21:00:00+09:00',
+      note: '노말 단일이란다.\n격투 맥스무브가 1.6배로 꽂히구나.\n12/14~20 사이 파워스팟에 계속 나올 수 있으니 바쁘면 주중에 노려도 된단다.'
     },
     {
       id: 'dmax-sandshrew-alola', kr: '다이맥스 알로라 모래두지', en: 'Dynamax Alolan Sandshrew', types: ['ice', 'steel'],
-      tier: '다이맥스 (맥스배틀)', status: 'soon', dex: 10101, avail: '12/21 06:00 ~ 21:00 (맥스 먼데이)', max: true,
-      start: '2026-12-21T06:00:00+09:00', end: '2026-12-21T21:00:00+09:00',
-      note: '얼음·강철이란다.\n불꽃·격투 맥스무브가 2.56배로 들어가고, 땅은 1.6배구나.'
+      tier: '다이맥스 (맥스배틀)', status: 'soon', dex: 10101, avail: '12/21 06:00 ~ 12/27 21:00 (12/21 맥스 먼데이 주인공)', max: true,
+      start: '2026-12-21T06:00:00+09:00', end: '2026-12-27T21:00:00+09:00',
+      note: '얼음·강철이란다.\n불꽃·격투 맥스무브가 2.56배로 들어가고, 땅은 1.6배구나.\n12/21~27 사이 파워스팟에 계속 나올 수 있단다.'
     },
     {
       id: 'dmax-magikarp', kr: '다이맥스 잉어킹', en: 'Dynamax Magikarp', types: ['water'],
-      tier: '다이맥스 (맥스배틀)', status: 'soon', dex: 129, avail: '12/28 06:00 ~ 21:00 (맥스 먼데이)', max: true,
-      start: '2026-12-28T06:00:00+09:00', end: '2026-12-28T21:00:00+09:00',
-      note: '물 단일이란다.\n풀·전기 맥스무브가 1.6배로 꽂히구나.'
+      tier: '다이맥스 (맥스배틀)', status: 'soon', dex: 129, avail: '12/28 06:00 ~ 2027/01/03 21:00 (12/28 맥스 먼데이 주인공)', max: true,
+      start: '2026-12-28T06:00:00+09:00', end: '2027-01-03T21:00:00+09:00',
+      note: '물 단일이란다.\n풀·전기 맥스무브가 1.6배로 꽂히구나.\n12/28~1/3 사이 파워스팟에 계속 나올 수 있단다.'
     }
   ];
 
