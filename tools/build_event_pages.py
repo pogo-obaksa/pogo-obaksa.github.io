@@ -47,7 +47,7 @@ SITE = R.SITE
 SITE_NAME = R.SITE_NAME
 GA_ID = R.GA_ID
 ADSENSE_ID = R.ADSENSE_ID
-STYLES_V = '20261212a'
+STYLES_V = '20261212b'
 EVENT_SHARE_V = '20261212a'
 KST = R.KST
 esc = R.esc
@@ -337,6 +337,19 @@ def article_head(eyebrow, h1, kicker, summary, meta_items):
             f'<p class="guide-kicker">{kicker}</p>'
             f'<p class="guide-summary">{summary_html}</p>'
             f'<div class="guide-meta">{metas}</div></header>')
+
+
+def quick_nav(items, label='이 페이지에서 자주 찾는 바로가기'):
+    """상세 글 상단 바로가기 칩 — 요약 박스(.gkey) 바로 아래에 3~5개.
+
+    items: [(href, ico, text)] — ico 는 화면 읽기 프로그램이 건너뛰는 장식이고,
+    같은 글 안의 위치로 보낼 때는 href 를 '#ev-...' 처럼 쓴다.
+    모양은 styles.css 의 .guide-quick 이 맡는다(허브 .ev-quick 과 같은 칩 계열).
+    """
+    chips = ''.join(
+        f'<a href="{href}"><span class="gq-ico" aria-hidden="true">{ico}</span>{esc(text)}</a>'
+        for href, ico, text in items)
+    return f'<nav class="guide-quick" aria-label="{esc(label)}">{chips}</nav>'
 
 
 def tools_block(title, cards):
@@ -826,6 +839,14 @@ def page_community_day(data, events):
         '토요일과 일요일 등장 목록이 다르니, 이틀 모두 계획을 세워 두렴.',
         ['🎉 이틀 · 14:00~17:00', STATE_KO[state_of(ev)], f'최종 확인 {BUILD_DATE}'],
     )
+    # 바로가기 칩은 제목·배지 바로 아래(요약 박스 위)에 둔다 — 모바일 첫 화면에서도 보이게.
+    # 허브는 shell 이 </header> 뒤에 공유 단추를 넣으므로, 칩은 그 전에 header 안에서 닫는다.
+    body = body.replace('</header>', quick_nav([
+        ('/#powerup', '⚡', '1시간 파밍 계산기'),
+        ('../guide/box-search-filters.html', '🔍', '박스 정리 검색식'),
+        ('/#pokedex', '📘', '포켓몬 도감'),
+        ('/events/', '🗓', '이벤트 전체 일정'),
+    ]) + '</header>', 1)
     body += ('<div class="gkey"><p class="gkey-title">12월 커뮤니티 데이 한눈에 보기</p><ul>'
              f'<li><strong>기간</strong> — {period(ev)} (KST)</li>'
              '<li><strong>토요일</strong> — 식스테일·알로라 식스테일·흥나숭·염버니·맛보돈·어리짱, 드물게 팽도리</li>'
