@@ -16,7 +16,7 @@
   data/types.js         TYPES · CHART · WEATHER (18타입 상성표)
   data/cpm.js           HUB_CPM (레벨별 CPM)
   data/sprites.js       HUB_SPRITE_MAP (카운터 이름 → 도감번호)
-  guide/*.html          공략 12편의 제목·요약(관련 공략 카드용)
+  guide/*.html          공략 17편의 제목·요약(관련 공략 카드용)
 
 쓰는 파일
   raid/<보스id>.html (33개) · raid/index.html · sitemap.xml
@@ -207,7 +207,7 @@ class Data:
     def _load_guides(self):
         """guide/*.html 에서 공략 메타(번호·이모지·제목·요약)를 읽는다.
 
-        각 페이지 맨 아래 '공략 12편 전체 목록'(related-guides)에서 이 글의 항목을 찾으면
+        각 페이지 맨 아래 '공략 17편 전체 목록'(related-guides)에서 이 글의 항목을 찾으면
         번호·이모지·제목이 그대로 나온다. 요약은 meta description 을 쓴다.
         """
         out = {}
@@ -664,7 +664,7 @@ def site_footer():
 def policy_links(current=None):
     items = [('/#events', '📅 일정', 'events'), ('/#raids', '⚔️ 카운터', 'raids'),
              ('/#pokedex', '📘 도감', 'pokedex'), ('/#tier', '🏆 티어', 'tier'),
-             ('/#powerup', '⚡ 육성', 'powerup'), ('/#guide', '📖 공략 12편', 'guide')]
+             ('/#powerup', '⚡ 육성', 'powerup'), ('/#guide', '📖 공략 17편', 'guide')]
     out = []
     for href, label, key in items:
         cur = ' aria-current="page"' if key == current else ''

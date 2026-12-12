@@ -294,7 +294,7 @@ def event_policy_links(current=None):
     items = [('/#events', '📅 일정', 'events'), ('/events/', '🗓 이벤트 총정리', 'eventhub'),
              ('/#raids', '⚔️ 카운터', 'raids'), ('/#pokedex', '📘 도감', 'pokedex'),
              ('/#tier', '🏆 티어', 'tier'), ('/#powerup', '⚡ 육성', 'powerup'),
-             ('/#guide', '📖 공략 12편', 'guide')]
+             ('/#guide', '📖 공략 17편', 'guide')]
     out = []
     for href, label, key in items:
         cur = ' aria-current="page"' if key == current else ''

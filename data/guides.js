@@ -1479,5 +1479,265 @@
       ]
     },
 
+
+    /* ───────────────────────── 13편 ───────────────────────── */
+    {
+      slug: 'box-search-filters',
+      no: 13,
+      emoji: '📦',
+      title: '포켓몬 박스 정리 & 검색어 필터 완벽 가이드',
+      kicker: '커뮤니티 데이 다음 날, 10분 만에 끝내는 정리 검색식',
+      summary: '박스가 꽉 차면 성능 좋은 개체도 목록에 묻힌단다.\n기호 네 개와 단어 열 개만 익히면 정리가 10분이란다.',
+      tags: ['박스 정리', '검색어', '태그'],
+      related: ['returning-trainer-week1', 'shiny-trade-iv', 'raid-catch-party'],
+      readMin: 10,
+      updated: '2026-12-12',
+      tools: [
+        { tab: 'pokedex', label: '도감에서 종 확인', desc: '남길 종의 성능부터 보자', q: '마기라스' },
+        { tab: 'powerup', label: '육성비 계산', desc: '남긴 개체에 모래가 얼마', from: '20', to: '40' },
+        { tab: 'raids', label: '지금 보스 카운터 확인', desc: '무엇을 남길지 기준이 생긴다', boss: 'mega-metagross' }
+      ],
+      sections: [
+        {
+          id: 'summary',
+          h: '정리 전에 알아둘 세 가지',
+          html: '<div class="gkey"><p class="gkey-title">박스 정리 세 줄 요약</p><ul><li><strong>기호는 네 개</strong>란다. <strong>&amp;</strong>는 그리고, <strong>,</strong>는 또는, <strong>!</strong>는 빼고, 숫자 뒤 <strong>-</strong>는 범위란다.</li><li><strong>별 등급이 곧 개체값</strong>이란다. <strong>4*</strong>가 100%, <strong>3*</strong>가 82% 이상이란다.</li><li><strong>지우기 전에 즐겨찾기와 태그로 보호</strong>하렴. 한 번 보낸 개체는 돌아오지 않는다.</li></ul></div><p>박스가 꽉 차면 성능 좋은 개체도 목록에 묻힌단다. 하나씩 눌러 보면 한 시간이 지나가고, 지쳐서 대충 보내다가 100% 개체를 놓치기 쉽단다. 검색창은 그 일을 10분으로 줄여 주는 도구란다.</p><p>문법은 어렵지 않단다. 기호 네 개와 자주 쓰는 단어 열 개만 알면 그다음은 조합이란다. 커뮤니티 데이 다음 날, 레이드 뒤, 교환 전에 바로 쓸 수 있는 검색식을 순서대로 정리했단다.</p><div class="gtip"><strong>한국어판 기준으로 적었단다</strong><p>영문 안내에 나오는 age0, shiny 같은 말은 한국어판 검색창에서 그대로 안 먹는단다. 그래서 여기에는 한국어판에서 실제로 쓰는 말만 적었단다. 표에 없는 말은 검색창 아래 추천 칩에서 확인하렴.</p></div>'
+        },
+        {
+          id: 'symbols',
+          h: '기호는 네 개면 끝이란다',
+          html: '<p>검색창 문법은 기호 네 개로 끝난단다. <strong>&amp;</strong>는 그리고, <strong>,</strong>는 또는, <strong>!</strong>는 바로 뒤 한 단어를 빼고, 숫자 뒤의 <strong>-</strong>는 범위란다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>기호 네 개</caption><thead><tr><th scope="col">기호</th><th scope="col">뜻</th><th scope="col">예시</th><th scope="col">읽는 법</th></tr></thead><tbody><tr><td>&amp;</td><td>둘 다 만족</td><td>4*&amp;즐겨찾기</td><td>100%이면서 즐겨찾기</td></tr><tr><td>,</td><td>둘 중 하나</td><td>3*,4*</td><td>3별 또는 4별</td></tr><tr><td>!</td><td>바로 뒤 한 단어 제외</td><td>!색이 다른</td><td>이로치 빼고</td></tr><tr><td>-</td><td>숫자 앞이면 이하, 뒤면 이상</td><td>cp-1500 / cp1500-</td><td>1,500 이하 / 1,500 이상</td></tr><tr><td>#</td><td>태그 이름으로 찾기</td><td>#레이드</td><td>레이드 태그가 붙은 개체</td></tr></tbody></table></div></figure><div class="gwarn"><strong>느낌표는 한 단어에만 붙는다</strong><p><strong>!색이 다른,전설의 포켓몬</strong>이라고 쓰면 "이로치가 아니거나, 전설"로 읽혀서 빼려던 전설이 도로 들어온단다. 두 가지를 빼려면 <strong>!색이 다른&amp;!전설의 포켓몬</strong>처럼 하나씩 끊어 쓰렴.</p></div><p>그리고 <strong>쉼표가 &amp;보다 먼저 묶인단다</strong>. <strong>0*,1*,2*&amp;!색이 다른</strong>은 "(0별 또는 1별 또는 2별)이면서 이로치 아님"으로 읽힌단다. 괄호는 쓸 수 없으니, 복잡해지면 검색을 두 번 나눠서 하는 편이 안전하단다.</p>'
+        },
+        {
+          id: 'basics',
+          h: '기본 검색어 — 이 표 하나면 충분하단다',
+          html: '<p>가장 많이 쓰는 검색어만 모았단다. 이 표만 눈에 익혀도 정리의 절반은 끝이란다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>기본 검색어</caption><thead><tr><th scope="col">목적</th><th scope="col">검색어</th><th scope="col">메모</th></tr></thead><tbody><tr><td>100% 개체</td><td>4*</td><td>평가 4별. 공격·방어·HP 전부 15</td></tr><tr><td>쓸 만한 개체</td><td>3*,4*</td><td>82% 이상만</td></tr><tr><td>정리 후보</td><td>0*,1*</td><td>개체값 낮은 쪽</td></tr><tr><td>오늘 잡은 것</td><td>일수0</td><td>최근 24시간</td></tr><tr><td>이번 주</td><td>일수0-7</td><td>0일부터 7일까지</td></tr><tr><td>한 달 지난 것</td><td>일수30-</td><td>교환 재료 찾을 때</td></tr><tr><td>슈퍼리그 후보</td><td>cp-1500</td><td>1,500 이하</td></tr><tr><td>하이퍼리그 후보</td><td>cp1500-2500</td><td>1,500에서 2,500 사이</td></tr><tr><td>먼 곳에서 잡은 것</td><td>거리100-</td><td>100km 이상. 교환 사탕 보너스</td></tr><tr><td>이로치</td><td>색이 다른</td><td>색만 다른 개체</td></tr><tr><td>럭키</td><td>반짝반짝</td><td>교환으로 운 좋게 나온 개체</td></tr><tr><td>전설</td><td>전설의 포켓몬</td><td>환상은 환상으로 따로</td></tr><tr><td>태그</td><td>#레이드</td><td>태그 이름 그대로</td></tr><tr><td>진화 계열 전체</td><td>+마기라스</td><td>마기라스 계열 전부</td></tr><tr><td>도감 번호</td><td>1-151</td><td>관동 151종</td></tr></tbody></table></div></figure><div class="gwarn"><strong>반짝반짝은 이로치가 아니다</strong><p>한국어판에서 <strong>반짝반짝</strong>은 럭키 포켓몬이란다. 이로치는 <strong>색이 다른</strong>이란다. 이 두 말을 바꿔 쓰면 정리 목록에 이로치가 섞여 들어간단다.</p></div><p>여기에 하나만 더 붙이면 좋은 게 <strong>즐겨찾기</strong>란다. 즐겨찾기한 개체는 <strong>!즐겨찾기</strong>로 목록에서 뺄 수 있단다. 정리 전에 남길 것만 즐겨찾기해 두면 나머지를 한 번에 볼 수 있단다.</p><p>평가 칸 숫자도 그대로 검색어가 된단다. <strong>0공격</strong>, <strong>3방어</strong>, <strong>4HP</strong>처럼 쓰면 칸 단위로 골라낼 수 있단다. 범위로 쓰려면 <strong>0공격,1공격</strong>처럼 나열하렴.</p>'
+        },
+        {
+          id: 'presets',
+          h: '상황별 프리셋 — 복사해서 쓰렴',
+          html: '<p>이제 조합이란다. 상황마다 검색식을 그대로 복사해서 쓰렴.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>상황별 프리셋</caption><thead><tr><th scope="col">상황</th><th scope="col">검색식</th><th scope="col">설명</th></tr></thead><tbody><tr><td>커뮤니티 데이 다음 날</td><td>일수0&amp;0*,1*&amp;!색이 다른&amp;!즐겨찾기</td><td>오늘 잡은 낮은 등급만</td></tr><tr><td>좋은 개체만 확인</td><td>일수0&amp;3*,4*</td><td>오늘 잡은 쓸 만한 개체</td></tr><tr><td>PvP 후보 찾기</td><td>cp-1500&amp;0공격,1공격&amp;3방어,4방어&amp;3HP,4HP</td><td>공격 낮고 내구 높은 개체</td></tr><tr><td>교환 재료</td><td>!교환&amp;!전설의 포켓몬&amp;!환상&amp;일수30-</td><td>교환 안 한, 한 달 지난 개체</td></tr><tr><td>먼 거리 교환 재료</td><td>거리100-&amp;!전설의 포켓몬&amp;!즐겨찾기</td><td>사탕 보너스용</td></tr><tr><td>이로치 확인</td><td>색이 다른</td><td>전체 이로치</td></tr><tr><td>안전하게 보낼 목록</td><td>!색이 다른&amp;!반짝반짝&amp;!전설의 포켓몬&amp;!환상&amp;!즐겨찾기&amp;!4*&amp;!#</td><td>보호 대상은 다 빼고</td></tr><tr><td>태그 안 붙은 개체</td><td>!#</td><td>아직 정리 안 된 개체</td></tr></tbody></table></div></figure><p>교환 재료 검색식에서 <strong>!교환</strong>은 "교환으로 받지 않은 개체"란다. 교환을 거치면 개체값이 다시 뽑히니, 재료는 내가 직접 잡은 것 중에서 고르는 게 마음이 편하단다. 그리고 <strong>거리100-</strong>는 현재 내 위치에서 100km 넘게 떨어진 곳에서 잡은 개체란다. 먼 곳 개체끼리 교환하면 사탕 보너스가 붙는단다.</p><div class="gwarn"><strong>안전 검색식도 만능은 아니다</strong><p>보낼 목록 검색식은 편하지만 <strong>이벤트 의상·특별 배경·다이맥스·XXL</strong>처럼 값이 있는 개체를 다 걸러 주지는 못한단다. 전송 버튼을 누르기 전에 목록을 한 번 훑어보렴.</p></div><div class="gtip"><strong>정리는 이벤트 날에 몰아서</strong><p>전송하면 사탕이 나오는데, 전송 사탕이 2배가 되는 날이 있단다. 급하지 않으면 그날 몰아서 보내렴. 사탕XL까지 같이 늘어서 육성에 크게 도움이 된단다.</p></div>'
+        },
+        {
+          id: 'tags',
+          h: '태그와 즐겨찾기로 다시는 안 잃게',
+          html: '<p>검색식은 매번 치면 귀찮단다. 그래서 게임에는 <strong>최근 검색</strong>을 저장하는 기능이 있단다. 검색창을 열면 최근에 쓴 검색어가 뜨는데, 그중 하나를 <strong>길게 누르면 즐겨찾기로 고정</strong>된단다. 자주 쓰는 세 개만 고정해 두면 다음부터는 한 번 누르면 끝이란다.</p><p>태그는 검색보다 오래 간단다. 태그를 만들고 <strong>#태그이름</strong>으로 찾으면 되니, 검색식이 기억나지 않아도 된단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>태그 네 개면 충분하다</caption><thead><tr><th scope="col">태그</th><th scope="col">붙일 것</th><th scope="col">쓰는 곳</th></tr></thead><tbody><tr><td>#레이드</td><td>지금 보스 카운터로 쓸 개체</td><td>레이드 직전 파티</td></tr><tr><td>#PvP</td><td>cp-1500 후보</td><td>배틀리그 파티</td></tr><tr><td>#교환</td><td>교환 약속이 있는 개체</td><td>교환 전날 확인</td></tr><tr><td>#정리</td><td>보낼 후보</td><td>이벤트 2배 날 한 번에</td></tr></tbody></table></div></figure><p>태그를 붙일 때는 검색식으로 후보를 모은 뒤 <strong>전체 선택 → 태그</strong>로 한 번에 붙이렴. 하나씩 누르면 시간이 두 배로 든단다.</p><p>정리 순서는 이렇게 하렴. ① 남길 개체를 즐겨찾기한다. ② 태그로 용도를 나눈다. ③ 보낼 목록 검색식으로 후보를 본다. ④ 목록을 눈으로 한 번 확인한다. ⑤ 전송한다.</p><div class="gtip"><strong>태그 이름에 기호는 피하렴</strong><p>태그 이름에 쉼표나 느낌표를 넣으면 검색이 꼬인단다. 짧은 한글 단어로 짓는 게 안전하단다.</p></div>'
+        },
+        {
+          id: 'mistakes',
+          h: '자주 하는 실수와 마무리 체크',
+          html: '<p>정리할 때 가장 많이 하는 실수가 네 가지란다.</p><ol><li><strong>즐겨찾기 없이 전체 선택</strong> — 100% 개체가 같이 날아간단다.</li><li><strong>반짝반짝을 이로치로 착각</strong> — 럭키를 빼려다 이로치를 남기거나 그 반대가 된단다.</li><li><strong>쉼표와 &amp;를 섞어 쓴 것</strong> — 생각한 것과 다른 목록이 나온단다.</li><li><strong>교환 안 한 개체를 먼저 보낸 것</strong> — 럭키 교환 재료는 교환 전에만 값이 있단다.</li></ol><ul class="gcheck"><li>남길 개체는 즐겨찾기로 잠갔다.</li><li>4* 개체와 이로치를 따로 확인했다.</li><li>태그 네 개를 만들고 용도별로 붙였다.</li><li>보낼 목록은 검색식으로 뽑은 뒤 눈으로 한 번 더 봤다.</li><li>즐겨찾는 검색어 세 개를 고정해 두었다.</li><li>전송은 사탕 2배 이벤트 날로 미뤄 두었다.</li></ul><p>정리는 한 달에 한 번, 이벤트 2배 날에 몰아서 하는 게 가장 효율적이란다. 그때를 위해 평소에는 태그만 붙여 두렴. 그 습관 하나로 박스가 다시 꽉 차는 일이 없어진단다.</p>'
+        }
+      ]
+    },
+
+    /* ───────────────────────── 14편 ───────────────────────── */
+    {
+      slug: 'buddy-best-buddy',
+      no: 14,
+      emoji: '❤️',
+      title: '파트너(버디) 시스템 & 최고의 파트너 빠른 달성법',
+      kicker: '하루 10하트를 30일로, 매우 기쁨으로 그 절반으로',
+      summary: '버디는 정이 가는 시스템이지만, 실은 딜과 사탕을 같이 챙기는 도구란다.\n하루 10분이면 하트를 다 채울 수 있단다.',
+      tags: ['버디', '하트', '최고의 파트너'],
+      related: ['stardust-candy-farming', 'type-tier-top10', 'gbl-pvp-beginner'],
+      readMin: 11,
+      updated: '2026-12-12',
+      tools: [
+        { tab: 'pokedex', label: '도감에서 종 확인', desc: '버디로 키울 종의 성능부터', q: '마기라스' },
+        { tab: 'powerup', label: '육성비 계산', desc: 'CP 부스트와 강화 비용 비교', from: '40', to: '50' },
+        { tab: 'raids', label: '지금 보스 카운터', desc: '어느 딜러를 버디로 둘까', boss: 'mega-metagross' }
+      ],
+      sections: [
+        {
+          id: 'summary',
+          h: '버디 세 줄 요약',
+          html: '<div class="gkey"><p class="gkey-title">시작 전에 알아둘 세 가지</p><ul><li><strong>최고의 파트너까지 300하트</strong>란다. 하루 10하트면 30일, 매우 기쁨까지 쓰면 그 절반 남짓이란다.</li><li><strong>최고의 파트너의 CP 부스트는 한 레벨분</strong>이란다. 다만 그 개체를 버디로 두고 있을 때만 붙는단다.</li><li><strong>매우 기쁨이면 사탕 거리가 절반</strong>이 된단다. 포핀 없이도 만들 수 있단다.</li></ul></div><p>버디는 정이 가는 시스템이지만, 셈으로 보면 <strong>레이드 딜과 사탕 파밍을 같이 챙기는 도구</strong>란다. 최고의 파트너 한 마리는 레이드에서 한 레벨분 더 세지고, 같은 걸음으로 사탕을 두 배로 받을 수 있단다.</p><p>문제는 하트가 하루에 정해진 만큼만 쌓인다는 것과, 활동마다 쿨다운이 있다는 것이란다. 이 두 가지만 알면 하루 10분으로 끝난단다.</p><div class="gtip"><strong>하트는 개체별이란다</strong><p>버디를 바꾸면 새 개체는 0하트부터 시작한단다. 레이드용 한 마리를 정해서 30일 붙여 두는 쪽이, 매일 바꾸는 것보다 훨씬 빠르단다.</p></div>'
+        },
+        {
+          id: 'levels',
+          h: '버디 레벨 네 단계',
+          html: '<p>버디 레벨은 하트를 모아 올린단다. 단계마다 새 능력이 하나씩 붙는단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>버디 레벨과 능력</caption><thead><tr><th scope="col">단계</th><th scope="col">필요 하트</th><th scope="col">열리는 것</th></tr></thead><tbody><tr><td>좋은 파트너</td><td>1</td><td>지도에 같이 다님, 기분 표시</td></tr><tr><td>위대한 파트너</td><td>70</td><td>공 잡기 도움, 선물(열매·회복약)</td></tr><tr><td>엄청난 파트너</td><td>150</td><td>기념품, 추천 장소 안내</td></tr><tr><td>최고의 파트너</td><td>300</td><td>CP 부스트, 리본</td></tr></tbody></table></div></figure><p>한국어판 이름은 좋은·위대한·엄청난·최고의 파트너란다. 하트는 같은 개체에만 쌓이고, 하루에 모을 수 있는 양이 정해져 있단다. 그래서 <strong>300하트를 채우는 데 걸리는 날짜</strong>가 곧 버디의 값어치란다.</p><p>위대한 파트너부터는 <strong>공 잡기 도움</strong>이 붙어서, 포켓몬이 공을 쳐낼 때 버디가 다시 밀어 준단다. 엄청난 파트너의 <strong>추천 장소</strong>는 근처 포켓스톱을 알려 주는데, 그 스톱을 돌리면 아이템이 더 나온단다.</p>'
+        },
+        {
+          id: 'hearts',
+          h: '하트를 주는 활동 — 빠른 것부터',
+          html: '<p>하트는 활동마다 정해진 만큼 쌓인단다. 같은 활동을 반복해도 하루치를 넘기지 못하니, 활동을 골고루 하는 게 빠르단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>하트를 주는 활동</caption><thead><tr><th scope="col">활동</th><th scope="col">하는 법</th><th scope="col">요령</th></tr></thead><tbody><tr><td>함께 걷기</td><td>버디를 지도에 내보내고 걷기</td><td>2km마다 쌓인단다</td></tr><tr><td>간식 주기</td><td>열매나 포핀 주기</td><td>포핀은 한 번에 최대치</td></tr><tr><td>함께 배틀</td><td>레이드·체육관·로켓단 배틀</td><td>버디가 파티에 없어도 된단다</td></tr><tr><td>스냅샷</td><td>버디 사진 찍기</td><td>가장 빠른 하트란다</td></tr><tr><td>새 장소</td><td>가 본 적 없는 곳 방문</td><td>지도에 표시된 장소</td></tr><tr><td>보너스</td><td>선물·기념품·추천 장소</td><td>위대한 파트너부터</td></tr></tbody></table></div></figure><p>가장 빠른 건 <strong>스냅샷·간식·배틀</strong>이란다. 셋 다 1분이면 끝나서 하루 하트의 절반을 금방 채운단다. 나머지는 걷기로 채우면 된단다. 레이드 한 판만 해도 배틀 하트가 붙으니, 레이드 날에는 자연스럽게 채워진단다.</p><div class="gwarn"><strong>걷기 하트는 한 번에 안 찬다</strong><p>2km를 한 번에 걸어도 하루치가 다 차지 않는다. 나눠서 걸어야 하트가 여러 개 쌓인단다. 그래서 버디 걷기는 "한 번에 오래"보다 "자주"가 유리하단다.</p></div><div class="gtip"><strong>하루 루틴은 다섯 분이면 된다</strong><p>아침에 스냅샷·간식, 낮에 배틀 한 판, 저녁에 산책. 이 순서면 하루 하트가 거의 다 찬단다.</p></div>'
+        },
+        {
+          id: 'excited',
+          h: '포핀 없이 매우 기쁨 만드는 30분 루틴',
+          html: '<p><strong>매우 기쁨</strong>은 버디의 기분 최고 단계란다. 이 상태가 되면 활동 하트가 두 배로 늘고, 사탕을 받는 데 필요한 거리가 절반이 된단다. 포핀을 주면 바로 되지만, 포핀 없이도 만들 수 있단다.</p><p>기분은 <strong>기분 포인트 32</strong>가 되면 매우 기쁨이 된단다. 문제는 활동마다 <strong>30분 쿨다운</strong>이 있어서 한 번에 몰아서는 안 된다는 것이란다. 그리고 기분은 30분마다 조금씩 식는단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>포핀 없이 매우 기쁨 만들기</caption><thead><tr><th scope="col">시간</th><th scope="col">할 일</th><th scope="col">비고</th></tr></thead><tbody><tr><td>0분</td><td>스냅샷·간식·배틀 한 번씩</td><td>기본 포인트가 쌓인단다</td></tr><tr><td>30분</td><td>쿨다운이 풀린 활동 다시</td><td>한 번에 몰아서는 안 된단다</td></tr><tr><td>60분</td><td>한 번 더</td><td>포인트 누적</td></tr><tr><td>90분</td><td>한 번 더</td><td>포인트 누적</td></tr><tr><td>120분</td><td>마지막 한 번</td><td>32 도달, 매우 기쁨</td></tr></tbody></table></div></figure><p>활동마다 주는 포인트가 조금씩 달라서 정확한 횟수는 개체마다 다르지만, <strong>30분마다 한 번씩 두 시간 남짓</strong> 하면 매우 기쁨이 된단다. 알람을 30분에 맞춰 두고 그때마다 스냅샷 한 장과 간식 한 번이면 충분하단다.</p><p>매우 기쁨은 하루가 지나면 풀린단다. 그래서 <strong>사탕을 많이 모을 날</strong>에만 만들면 된단다. 매일 만들 필요는 없단다.</p><div class="gtip"><strong>포핀은 아껴 쓰렴</strong><p>포핀은 상점에서 100코인이란다. 사탕 2배 이벤트처럼 매우 기쁨이 오래 필요한 날에 쓰는 게 값어치가 있단다.</p></div>'
+        },
+        {
+          id: 'bestbuddy',
+          h: '최고의 파트너 CP 부스트, 이렇게 쓴다',
+          html: '<p>최고의 파트너가 되면 <strong>CP 부스트</strong>가 붙는다. 정확히는 <strong>한 레벨분</strong>, 강화 두 번에 해당하는 CP가 오른단다. 50레벨 개체라면 51레벨 상당이 되어 마스터리그에서 차이가 난단다.</p><div class="gwarn"><strong>버디에서 내리면 부스트도 사라진다</strong><p>CP 부스트는 <strong>그 개체를 버디로 두고 있을 때만</strong> 붙는단다. 레이드 직전에 버디를 바꾸면 부스트가 빠지니 순서를 조심하렴. 리본은 설정에서 끌 수 있단다.</p></div><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>최고의 파트너 활용</caption><thead><tr><th scope="col">상황</th><th scope="col">할 일</th><th scope="col">이유</th></tr></thead><tbody><tr><td>레이드</td><td>주력 딜러를 버디로 두고 입장</td><td>한 레벨분 딜 상승</td></tr><tr><td>마스터리그</td><td>50레벨 개체를 버디로</td><td>51레벨 상당</td></tr><tr><td>사탕 파밍</td><td>매우 기쁨 유지</td><td>걷기 거리 절반</td></tr><tr><td>컬렉션</td><td>리본 켜 두기</td><td>티가 난단다</td></tr></tbody></table></div></figure><p>부스트는 <strong>한 마리만</strong> 받는단다. 그래서 "가장 자주 쓰는 딜러"를 최고의 파트너로 만드는 게 정석이란다. 레이드용으로 1티어 딜러 하나, PvP용으로 마스터리그 개체 하나를 목표로 잡으면 된단다.</p>'
+        },
+        {
+          id: 'candy',
+          h: '사탕 파밍 — 거리와 매우 기쁨',
+          html: '<p>버디 사탕은 종마다 필요한 거리가 다르단다. 1km짜리도 있고 20km짜리도 있단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>걷기 사탕 거리</caption><thead><tr><th scope="col">거리</th><th scope="col">해당 종</th><th scope="col">전략</th></tr></thead><tbody><tr><td>1km</td><td>소형·초반 종</td><td>금방 모인단다</td></tr><tr><td>3km</td><td>중간 종</td><td>하루면 몇 개</td></tr><tr><td>5km</td><td>대부분의 주력 종</td><td>매우 기쁨이면 2.5km</td></tr><tr><td>12km</td><td>전설·환상 일부</td><td>이벤트 때 몰기</td></tr><tr><td>20km</td><td>전설급</td><td>포핀과 매우 기쁨이 필수</td></tr></tbody></table></div></figure><p>사탕을 빨리 모으려면 <strong>매우 기쁨</strong>을 유지하는 게 핵심이란다. 거리가 절반이 되니 같은 걸음으로 두 배를 받는단다. 여기에 걷기 사탕이 늘어나는 이벤트를 겹치면 하루에 수십 개도 가능하단다.</p><p>사탕XL은 트레이너 레벨이 높아야 걷기 보상에 섞여 나온단다. 40레벨 전이라면 일반 사탕만 기대하렴. XL이 필요한 종은 40레벨을 찍은 뒤에 버디로 세우는 게 효율적이란다.</p><div class="gtip"><strong>걸음이 안 쌓일 때</strong><p>시속 10km를 넘는 속도로 움직이면 걷기로 쳐 주지 않는다. 자전거와 차량은 안 된단다. 앱을 꺼도 언제나 모험 모드가 켜져 있으면 걸음이 쌓인단다.</p></div>'
+        },
+        {
+          id: 'checklist',
+          h: '버디 체크리스트',
+          html: '<ul class="gcheck"><li>버디는 한 마리만 정해서 30일 붙여 두었다.</li><li>매일 스냅샷·간식·배틀 세 가지를 먼저 했다.</li><li>30분 알람으로 매우 기쁨을 한 번 만들어 봤다.</li><li>레이드 전에 딜러가 버디인지 확인했다.</li><li>최고의 파트너 목표를 딜러 한 마리로 정했다.</li><li>사탕XL은 40레벨 이후에 기대한다.</li></ul><p>버디는 하루에 10분이면 충분하단다. 그 10분이 한 달 모이면 레이드 딜이 한 단계 올라가고, 사탕도 두 배로 쌓인단다. 오늘부터 한 마리만 정해서 붙여 보렴.</p>'
+        }
+      ]
+    },
+
+    /* ───────────────────────── 15편 ───────────────────────── */
+    {
+      slug: 'routes-zygarde-cells',
+      no: 15,
+      emoji: '🧭',
+      title: '루트(Routes) 탐색 & 지가르데 셀 파밍 완벽 가이드',
+      kicker: '하루 3셀, 84일이면 완성 폼이란다',
+      summary: '루트는 다른 트레이너가 만든 길을 따라 걷는 시스템이란다.\n지가르데 셀을 모으는 길이 사실상 여기뿐이란다.',
+      tags: ['루트', '지가르데', '탐색'],
+      related: ['buddy-best-buddy', 'friends-vivillon-xp', 'eggs-adventure-sync'],
+      readMin: 10,
+      updated: '2026-12-12',
+      tools: [
+        { tab: 'pokedex', label: '지가르데 도감 확인', desc: '폼별 종족값 비교', q: '지가르데' },
+        { tab: 'raids', label: '레이드 카운터 보기', desc: '완성 폼을 어디에 쓸까', boss: 'mega-metagross' },
+        { tab: 'events', label: '이벤트 일정 보기', desc: '루트 이벤트 날 확인' }
+      ],
+      sections: [
+        {
+          id: 'summary',
+          h: '루트 세 줄 요약',
+          html: '<div class="gkey"><p class="gkey-title">루트와 셀, 세 줄 요약</p><ul><li><strong>루트는 다른 트레이너가 만든 길</strong>이란다. 따라 걸으면 완료 보상과 지가르데 셀이 붙는단다.</li><li><strong>셀은 하루 3개까지</strong>란다. 같은 루트를 다시 걸어도 그날은 더 안 나온단다.</li><li><strong>마테오는 하루 첫 루트</strong>에서만 만난단다. 엽서를 받으면 비비용 수집에도 도움이 된단다.</li></ul></div><p>루트는 "걷는 김에 보상까지 챙기는" 시스템이란다. 완료하면 XP와 아이템이 들어오고, 루트 위에서는 버디 사탕이 더 빨리 모인단다. 그런데 진짜 값은 따로 있단다. <strong>지가르데 셀</strong>이란다.</p><p>지가르데를 완성 폼까지 올리려면 셀이 250개 필요한데, 이걸 모으는 길이 사실상 루트뿐이란다. 하루 3개씩이면 84일이란다. 오늘부터 한 개씩 모으는 사람이 세 달 뒤에 완성 폼을 들고 있단다.</p>'
+        },
+        {
+          id: 'what',
+          h: '루트가 뭔가 — 걸으면 생기는 것',
+          html: '<p>루트는 지도에 표시된 <strong>정해진 길</strong>이란다. 시작 지점과 끝 지점이 있고, 중간에 길을 벗어나면 잠시 멈췄다가 다시 이어 걸으면 된단다. 다른 트레이너가 만든 루트와 공식 루트가 같이 뜬단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>루트를 걸으면 생기는 것</caption><thead><tr><th scope="col">보상</th><th scope="col">내용</th><th scope="col">체감</th></tr></thead><tbody><tr><td>완료 보상</td><td>XP와 아이템</td><td>한 번에 꽤 쌓인단다</td></tr><tr><td>버디 사탕</td><td>루트 위에서 거리 감소</td><td>사탕이 빨리 모인단다</td></tr><tr><td>지가르데 셀</td><td>완료 보상에 포함</td><td>하루 3개까지</td></tr><tr><td>마테오</td><td>첫 루트 끝에서 교환</td><td>엽서와 아이템</td></tr><tr><td>루트 기록</td><td>같은 루트를 반복하면 쌓임</td><td>기록용이란다</td></tr></tbody></table></div></figure><p>루트를 만드는 것도 가능하지만, 만드는 기능은 레벨이 꽤 높아야 열린단다. 처음에는 <strong>남이 만든 루트를 따라 걷는 것</strong>부터 시작하렴. 집 근처에 짧은 루트가 몇 개 있는지 먼저 확인하는 게 첫걸음이란다.</p><div class="gtip"><strong>짧은 루트가 남는단다</strong><p>셀은 루트당 하루 한 번만 기회가 있단다. 그래서 1km짜리 긴 루트 하나보다 300~500m짜리 짧은 루트 여러 개가 훨씬 유리하단다.</p></div>'
+        },
+        {
+          id: 'start',
+          h: '시작과 완료 — 순서를 지키렴',
+          html: '<p>걷는 방법은 간단하단다. 다만 순서를 틀리면 완료가 안 되는 경우가 많단다.</p><ol><li>지도에서 <strong>루트 아이콘</strong>을 눌러 근처 루트 목록을 연다.</li><li>걸을 루트를 골라 <strong>루트 시작</strong>을 누른다. 시작 지점에서 너무 멀면 시작이 안 된단다.</li><li>지도에 그려진 길을 따라 걷는다. 길을 벗어나면 <strong>일시정지</strong>하고 돌아와 다시 이으면 된단다.</li><li>끝 지점에 닿으면 <strong>루트 완료</strong>를 누른다.</li><li>완료 보상을 받고, 첫 루트라면 마테오와 교환한다.</li></ol><div class="gwarn"><strong>끝점에 도착해도 완료가 안 될 때</strong><p>추적한 거리가 짧으면 끝점에 서 있어도 완료가 안 된단다. 이럴 때는 <strong>조금 더 걸어 거리를 채운 뒤</strong> 다시 완료를 누르렴. 루트 중에 앱을 껐다 켜면 경로가 끊기니, 걷는 동안에는 앱을 살려 두는 게 좋단다.</p></div><p>루트를 걷는 동안 지도를 계속 볼 필요는 없단다. 화면을 끄고 걸어도 거리는 쌓인단다. 다만 완료 버튼을 눌러야 하니 끝 지점 근처에서 다시 화면을 켜렴.</p>'
+        },
+        {
+          id: 'cells',
+          h: '지가르데 셀 규칙 — 지금 기준',
+          html: '<p>셀 규칙은 몇 번 바뀌었단다. 지금 기준으로 정리하면 이렇단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>지가르데 셀 규칙</caption><thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead><tbody><tr><td>하루 한도</td><td>3개</td></tr><tr><td>루트당</td><td>그날 첫 도보에만 기회</td></tr><tr><td>기회가 있는 루트</td><td>하루 최대 5개</td></tr><tr><td>확률</td><td>매번 나오지는 않는다</td></tr><tr><td>수집 방식</td><td>완료 보상으로 자동 지급</td></tr><tr><td>큐브 보관</td><td>300개까지</td></tr></tbody></table></div></figure><p>예전에는 루트 끝에서 <strong>초록빛을 직접 눌러</strong> 셀을 주웠는데, 2026년 10월 패치 뒤로는 <strong>완료 보상에 자동으로 들어온단다</strong>. 그래서 이제는 끝점에서 빛을 찾을 필요 없이, 보상 목록에 셀이 있는지만 확인하면 된단다.</p><p>중요한 건 <strong>같은 루트를 반복해도 소용없다</strong>는 것이란다. 루트 하나는 그날 첫 도보에서만 셀 기회가 생긴단다. 그래서 하루에 서로 다른 짧은 루트를 3~5개 이어 걷는 게 정석이란다.</p><div class="gwarn"><strong>셀이 안 나오는 날도 있다</strong><p>기회가 있어도 확률이라 매번 나오지는 않는다. 세 개를 채우지 못한 날은 다음 날 더 걸으면 된단다. 큐브가 300개를 넘으면 넘는 셀은 사라지니, 250개가 모이면 폼 변환부터 하렴.</p></div>'
+        },
+        {
+          id: 'zygarde',
+          h: '지가르데 폼 변환 — 셀을 어디에 쓸까',
+          html: '<figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>폼 변환에 필요한 셀</caption><thead><tr><th scope="col">폼</th><th scope="col">필요 셀</th><th scope="col">비고</th></tr></thead><tbody><tr><td>지가르데 10%</td><td>기본</td><td>특별 리서치로 받는 시작 폼</td></tr><tr><td>지가르데 50%</td><td>50</td><td>10%에서 변환</td></tr><tr><td>지가르데 완성</td><td>200 (누적 250)</td><td>50%에서 변환</td></tr></tbody></table></div></figure><p>하루 3개씩이면 250개까지 <strong>84일</strong>이란다. 석 달이 조금 안 걸린단다. 루트 이벤트로 셀 한도나 기회가 늘어나는 날이 있으니, 그런 날은 꼭 나가렴.</p><p>폼을 바꾸면 종족값과 기술이 달라진단다. 레이드에서는 50% 폼의 공격력이 높고, PvP에서는 완성 폼의 내구가 좋아 자주 쓰인단다. 셀 250개를 한 번에 모을 필요는 없으니, <strong>50개로 50%를 먼저 만들고</strong> 나머지를 모으는 순서가 마음이 편하단다.</p>'
+        },
+        {
+          id: 'daily',
+          h: '하루 루틴과 마테오',
+          html: '<p>하루 루틴으로 정리하면 이렇단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>루트 하루 루틴</caption><thead><tr><th scope="col">때</th><th scope="col">할 일</th></tr></thead><tbody><tr><td>나가기 전</td><td>근처 루트 3~5개 미리 확인</td></tr><tr><td>첫 루트</td><td>끝에서 마테오 교환까지 챙기기</td></tr><tr><td>두 번째</td><td>다른 루트로 셀 기회</td></tr><tr><td>세 번째</td><td>짧은 루트로 마무리</td></tr><tr><td>집에 와서</td><td>큐브에 셀 몇 개인지 확인</td></tr></tbody></table></div></figure><p><strong>마테오</strong>는 하루 첫 루트의 끝에서 만난단다. 가진 선물 중 하나를 골라 교환하면 상대 트레이너의 선물과 엽서를 받는단다. 이 엽서가 비비용 수집에 쓰인단다. 그래서 루트와 비비용은 같이 챙기는 게 좋단다.</p><p>마테오는 셀 등장과는 상관이 없단다. 교환을 안 해도 셀은 나온단다. 다만 하루 한 번뿐이니, 첫 루트에서는 꼭 들르렴.</p><ul class="gcheck"><li>집 근처 짧은 루트 세 개를 찾아 두었다.</li><li>루트 시작 전에 시작 지점 가까이 갔다.</li><li>완료가 안 되면 조금 더 걸어 거리를 채웠다.</li><li>첫 루트에서 마테오와 교환했다.</li><li>큐브 셀이 50개를 넘으면 50% 폼부터 변환한다.</li></ul>'
+        }
+      ]
+    },
+
+    /* ───────────────────────── 16편 ───────────────────────── */
+    {
+      slug: 'friends-vivillon-xp',
+      no: 16,
+      emoji: '🎁',
+      title: '우정 레벨 경험치 극대화 & 비비용(Vivillon) 수집법',
+      kicker: '베스트 프렌드 10만 XP를 행복의알 하나로 몰아 받기',
+      summary: '우정 레벨업은 한 번에 큰 경험치가 들어온단다.\n행복의알 30분에 여러 명을 몰아 받으면 경험치가 두 배란다.',
+      tags: ['친구', '우정', '비비용'],
+      related: ['go-pass-guide', 'routes-zygarde-cells', 'shiny-trade-iv'],
+      readMin: 11,
+      updated: '2026-12-12',
+      tools: [
+        { tab: 'events', label: '이벤트 일정 보기', desc: '선물 2배·우정 보너스 날 확인' },
+        { tab: 'pokedex', label: '비비용 도감 확인', desc: '패턴별 모습 보기', q: '비비용' },
+        { tab: 'powerup', label: '육성비 계산', desc: '레벨업 뒤 강화 비용', from: '20', to: '40' }
+      ],
+      sections: [
+        {
+          id: 'summary',
+          h: '친구 세 줄 요약',
+          html: '<div class="gkey"><p class="gkey-title">우정과 비비용, 세 줄 요약</p><ul><li><strong>우정 레벨업 경험치는 3,000 · 10,000 · 50,000 · 100,000</strong>이란다. 베스트 프렌드가 가장 크단다.</li><li><strong>선물은 하루 30개까지 열 수</strong> 있단다. 그래서 레벨업 타이밍을 내가 고를 수 있단다.</li><li><strong>행복의알 30분에 여러 명을 몰아 받으면</strong> 경험치가 두 배란다. 10만이 20만이 된단다.</li></ul></div><p>친구 시스템은 선물 돌리기로만 보이지만, 경험치를 가장 크게 주는 통로 중 하나란다. 베스트 프렌드 한 명이 <strong>10만 XP</strong>니까, 행복의알을 켜고 네 명을 몰아 받으면 80만 XP란다. 레벨업 몇 번이 한 번에 들어온단다.</p><p>그리고 선물에 딸린 엽서가 <strong>비비용 18종</strong>의 재료가 된단다. 선물을 주고받는 김에 둘 다 챙기는 게 이득이란다.</p>'
+        },
+        {
+          id: 'levels',
+          h: '우정 레벨과 경험치',
+          html: '<figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>우정 레벨</caption><thead><tr><th scope="col">단계</th><th scope="col">필요 일수</th><th scope="col">레벨업 XP</th></tr></thead><tbody><tr><td>굿 프렌드</td><td>1일</td><td>3,000</td></tr><tr><td>그레이트 프렌드</td><td>7일</td><td>10,000</td></tr><tr><td>울트라 프렌드</td><td>30일</td><td>50,000</td></tr><tr><td>베스트 프렌드</td><td>90일</td><td>100,000</td></tr></tbody></table></div></figure><p>필요 일수는 <strong>서로 상호작용한 날</strong>의 합이란다. 선물을 열거나, 함께 레이드하거나, 교환하거나, 배틀하면 그날 상호작용이 하나로 친단다. 하루에 여러 번 해도 그날은 한 번으로 친단다.</p><p>그래서 베스트 프렌드까지는 <strong>최소 90일</strong>이란다. 선물 하나만 매일 주고받아도 90일이면 10만 XP가 들어온단다. 꾸준함이 이기는 시스템이란다.</p><div class="gtip"><strong>우정 레벨업 XP는 양쪽 다 받는다</strong><p>레벨업은 마지막 상호작용을 한 순간에 양쪽 모두에게 들어간단다. 행복의알은 각자 켜야 각자 두 배란다. 그래서 약속을 잡을 때 서로 알을 켜자고 말해 두면 좋단다.</p></div>'
+        },
+        {
+          id: 'gifts',
+          h: '선물 규칙 — 한도가 곧 전략',
+          html: '<p>선물에는 한도가 있단다. 이 한도를 알면 레벨업 타이밍을 내가 정할 수 있단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>선물 한도</caption><thead><tr><th scope="col">항목</th><th scope="col">한도</th><th scope="col">메모</th></tr></thead><tbody><tr><td>선물 열기</td><td>하루 30개</td><td>GO패스 랭크 25를 찍으면 40개</td></tr><tr><td>선물 보내기</td><td>친구 한 명당 하루 1개</td><td>상대가 열어야 다시 보낼 수 있음</td></tr><tr><td>선물 보관</td><td>20개</td><td>레벨이 높아지면 늘어난단다</td></tr><tr><td>선물 알</td><td>7km 알</td><td>선물을 열면 확률로 들어옴</td></tr></tbody></table></div></figure><p>여기서 중요한 건 <strong>열기 한도</strong>란다. 하루 30개까지 열 수 있으니, 어떤 선물을 먼저 열지 내가 고를 수 있단다. 그래서 <strong>오늘 레벨업이 걸린 친구</strong>를 먼저 열면 된단다.</p><p>보내기는 한 친구당 하루 한 개란다. 상대가 열어야 다시 보낼 수 있어서, 서로 매일 열어 주는 사이가 되어야 90일이 안 밀린단다. 오래 접속이 없는 친구는 아무리 기다려도 진도가 안 나간단다.</p><div class="gwarn"><strong>아이템 가방이 꽉 차면 못 연다</strong><p>선물을 열면 아이템이 들어오는데, 가방이 꽉 차 있으면 열리지 않단다. 알 칸이 꽉 차도 7km 알은 못 받는다. 선물을 열기 전에 가방과 알 칸을 한 번 비워 두렴.</p></div>'
+        },
+        {
+          id: 'luckyegg',
+          h: '행복의알로 10만을 20만으로',
+          html: '<p>행복의알은 30분 동안 경험치를 두 배로 만든단다. 우정 레벨업은 <strong>마지막 상호작용 순간</strong>에 들어오니, 그 순간을 30분 안에 몰아넣으면 된단다.</p><ol><li>친구 목록에서 <strong>오늘 레벨업이 걸린 친구</strong>를 먼저 추린다. 프로필의 우정 하트가 몇 개 남았는지 보면 된단다.</li><li>여럿을 같은 날로 맞춘다. 며칠 전부터 선물을 아껴 두면 된단다.</li><li>행복의알을 켠다.</li><li>레벨업이 걸린 친구의 선물부터 차례로 연다.</li><li>레벨업 알림이 뜨는지 확인한다. 남은 친구도 30분 안에 처리한다.</li></ol><p>베스트 프렌드 네 명을 한 번에 받으면 <strong>80만 XP</strong>란다. 여기에 이벤트로 우정 경험치가 늘어나는 날을 겹치면 그 이상도 된단다.</p><div class="gwarn"><strong>레벨업은 되돌릴 수 없다</strong><p>레벨업이 걸린 날에 알을 안 켜면 그 10만은 그대로 10만이란다. 미리 친구 프로필에서 남은 상호작용을 확인하고, 알 켜는 걸 잊지 말렴. 상대가 먼저 열어 버리면 내가 타이밍을 못 잡으니, 하루 이를 남기고 서로 말을 맞춰 두는 게 좋단다.</p></div>'
+        },
+        {
+          id: 'luckyfriend',
+          h: '럭키 프렌드와 교환',
+          html: '<p>우정 상호작용을 하다 보면 <strong>럭키 프렌드</strong>가 될 수 있단다. 이 상태가 되면 다음 교환 한 번이 확정 럭키가 된단다. 그래서 럭키 프렌드가 뜨면 아무 포켓몬이나 주지 말고, <strong>정말 갖고 싶은 개체</strong>로 약속을 잡으렴.</p><p>교환은 우정 레벨을 올리는 상호작용이기도 하고, 받는 개체의 개체값이 다시 뽑히는 기회이기도 하단다. 자세한 기준은 4편 「반짝반짝 교환 &amp; 개체값(IV) 보는 법」에 정리해 두었단다.</p><div class="gtip"><strong>먼 곳 친구와 교환하면 사탕이 더</strong><p>교환하는 두 개체의 포획지가 멀수록 사탕이 더 나온단다. 거리 100km가 넘으면 사탕XL 확률도 올라간단다. 여행 간 친구가 있으면 그때 받은 개체를 아껴 두렴.</p></div>'
+        },
+        {
+          id: 'vivillon',
+          h: '비비용 18종 — 엽서 핀 고정법',
+          html: '<p>비비용은 <strong>엽서를 핀으로 고정</strong>해서 모은단다. 선물을 열기 전에 엽서를 고정하면, 그 엽서의 지역에 해당하는 비비용 패턴 진도가 쌓인단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>엽서 핀과 스캐터버그</caption><thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead><tbody><tr><td>첫 스캐터버그</td><td>그 지역 엽서 3장</td></tr><tr><td>두 번째</td><td>같은 지역 9장</td></tr><tr><td>그다음부터</td><td>같은 지역 15장마다</td></tr><tr><td>패턴 수</td><td>18종</td></tr><tr><td>내 엽서</td><td>하루 2장까지만 진도가 쌓인단다</td></tr><tr><td>엽서첩</td><td>350장까지 보관</td></tr></tbody></table></div></figure><p>핵심은 <strong>세계 각지의 친구</strong>를 만드는 것이란다. 지역마다 패턴이 정해져 있어서, 국내 친구만으로는 몇 종밖에 못 모은단다. 친구 이름을 패턴 이름으로 바꿔 두면 어느 지역 엽서가 필요한지 한눈에 보인단다.</p><p>엽서는 <strong>선물을 열기 전에</strong> 고정해야 한단다. 열고 나면 그 엽서는 사라진단다. 그리고 이미 고정한 엽서는 다시 진도가 쌓이지 않으니, 새 엽서인지 확인하고 고정하렴.</p><div class="gwarn"><strong>스캐터버그를 놓쳐도 된다</strong><p>스캐터버그 조우가 떴는데 도망가거나 잡지 못하면, 그 지역 메달 화면에서 다시 조우를 열 수 있단다. 다만 조우를 저장해 둔 동안에는 그 지역 엽서 진도가 멈춘단다. 먼저 잡아 두는 게 좋단다.</p></div><p>스캐터버그는 진화에 사탕이 꽤 든단다. 1차 진화에 25개, 2차 진화에 100개란다. 18종을 다 만들려면 사탕이 2,000개 넘게 필요하니, 파인열매를 아껴 두렴.</p><ul class="gcheck"><li>매일 선물 30개를 우선순위대로 열었다.</li><li>레벨업이 걸린 친구를 같은 날로 모았다.</li><li>행복의알을 켜고 레벨업을 몰아 받았다.</li><li>엽서는 선물을 열기 전에 고정했다.</li><li>친구 이름에 비비용 패턴을 적어 두었다.</li></ul>'
+        }
+      ]
+    },
+
+    /* ───────────────────────── 17편 ───────────────────────── */
+    {
+      slug: 'eggs-adventure-sync',
+      no: 17,
+      emoji: '🥚',
+      title: '알 부화 & 언제나 모험 모드 주간 보상 관리법',
+      kicker: '일요일 밤 빈 칸 두 개가 월요일 9시를 바꾼단다',
+      summary: '알은 칸이 생명이란다. 9칸에 보너스 3칸, 그리고 월요일 오전 9시 주간 보상.\n일요일 밤에 칸을 비워 두면 월요일이 달라진단다.',
+      tags: ['알', '언제나 모험 모드', '주간 보상'],
+      related: ['stardust-candy-farming', 'routes-zygarde-cells', 'go-pass-guide'],
+      readMin: 11,
+      updated: '2026-12-12',
+      tools: [
+        { tab: 'pokedex', label: '부화 종 도감 확인', desc: '이 알에서 뭐가 나오나', q: '메타그로스' },
+        { tab: 'powerup', label: '육성비 계산', desc: '부화한 개체 강화 비용', from: '20' },
+        { tab: 'events', label: '이벤트 일정 보기', desc: '알 이벤트·부화 보너스 날' }
+      ],
+      sections: [
+        {
+          id: 'summary',
+          h: '알 세 줄 요약',
+          html: '<div class="gkey"><p class="gkey-title">알과 주간 보상, 세 줄 요약</p><ul><li><strong>알 칸은 9개, 보너스 보관함 3칸</strong>이란다. 보너스 칸은 특별한 알이 들어가는 자리란다.</li><li><strong>주간 보상은 월요일 오전 9시</strong>란다. 25km·50km를 채우면 알이 나올 수 있단다.</li><li><strong>알은 확률이라 보장이 아니다</strong>. 그래서 일요일 밤에 칸을 비워 두는 게 중요하단다.</li></ul></div><p>알은 "걷기만 하면 되는" 시스템이라 가볍게 보기 쉽단다. 그런데 칸이 꽉 차 있으면 새 알이 아예 안 들어온단다. 스톱을 아무리 돌아도, 선물을 아무리 열어도 소용이 없단다.</p><p>그래서 알 관리는 <strong>칸 관리</strong>란다. 어떤 알을 어디에 넣고, 언제 칸을 비워 두는지가 부화 효율을 거의 다 정한단다.</p>'
+        },
+        {
+          id: 'eggs',
+          h: '알의 종류 — 어디서 오나',
+          html: '<figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>알 종류와 출처</caption><thead><tr><th scope="col">거리</th><th scope="col">출처</th><th scope="col">메모</th></tr></thead><tbody><tr><td>2km</td><td>포켓스톱·체육관</td><td>가장 흔하고 빨리 깨진단다</td></tr><tr><td>5km</td><td>포켓스톱·체육관</td><td>무난한 종이 많다</td></tr><tr><td>10km</td><td>포켓스톱·체육관</td><td>희귀 종이 섞여 있단다</td></tr><tr><td>7km</td><td>친구 선물</td><td>선물을 열 때 확률로</td></tr><tr><td>12km</td><td>로켓단 리더</td><td>리더를 이기면 들어온단다</td></tr><tr><td>5km·10km</td><td>주간 보상</td><td>언제나 모험 모드 보상이란다</td></tr></tbody></table></div></figure><p>알마다 나오는 종이 정해져 있단다. 같은 5km라도 <strong>스톱에서 나온 5km</strong>와 <strong>주간 보상 5km</strong>는 나오는 종이 다르단다. 알을 눌러 부화 목록을 확인하고, 몇 개를 깰지 정하렴.</p><div class="gwarn"><strong>알은 버릴 수 없다</strong><p>알은 전송도 삭제도 안 된단다. 칸을 비우는 방법은 <strong>부화시키는 것</strong>뿐이란다. 그래서 필요 없는 알이 칸을 오래 차지하면, 그동안 새 알을 못 받는단다.</p></div>'
+        },
+        {
+          id: 'sync',
+          h: '언제나 모험 모드 — 켜 두면 반은 온다',
+          html: '<p><strong>언제나 모험 모드</strong>는 앱을 꺼도 걸음을 재 주는 기능이란다. 설정에서 켜고, 위치와 신체 활동 권한을 허용해야 한단다. 안드로이드는 구글 피트 같은 건강 앱과 연결된단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>언제나 모험 모드 체크</caption><thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead><tbody><tr><td>켜는 곳</td><td>설정의 언제나 모험 모드</td></tr><tr><td>권한</td><td>위치 항상 허용, 신체 활동</td></tr><tr><td>앱을 꺼도</td><td>걸음이 쌓인단다</td></tr><tr><td>속도 제한</td><td>시속 10km를 넘으면 안 쌓인단다</td></tr><tr><td>배터리 절약</td><td>일부 기기에서 걸음이 끊긴단다</td></tr></tbody></table></div></figure><p>가장 흔한 실수가 <strong>권한을 "앱 사용 중"으로 둔 것</strong>이란다. 그러면 앱을 끈 동안 걸음이 안 쌓인단다. 그리고 배터리 절약 모드가 켜져 있으면 걸음 집계가 멈추는 기기가 있단다.</p><p>속도 제한도 기억하렴. 시속 10km가 넘으면 걷기로 쳐 주지 않는다. 자전거와 차량은 안 된단다. 대신 실내에서 걸어도 걸음으로 쌓이니, 비 오는 날에는 집에서 걸어도 된단다.</p>'
+        },
+        {
+          id: 'monday',
+          h: '월요일 오전 9시 주간 보상',
+          html: '<p>주간 보상은 <strong>월요일 오전 9시(현지 시각)</strong>에 들어온단다. 지난 7일 동안 걸은 거리로 보상이 정해진단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>주간 보상</caption><thead><tr><th scope="col">거리</th><th scope="col">보상</th></tr></thead><tbody><tr><td>5km</td><td>몬스터볼 20개</td></tr><tr><td>25km</td><td>그레이트볼 10개, 별의모래 3,000, 그리고 사탕 3개·은파인열매 3개·5km 알 중 하나</td></tr><tr><td>50km</td><td>볼 세트, 별의모래 10,000, 그리고 사탕 5개·은파인열매 5개·10km 알 중 하나</td></tr><tr><td>100km</td><td>별의모래 20,000 추가</td></tr></tbody></table></div></figure><p>여기서 꼭 알아야 하는 건 <strong>알이 보장이 아니라는 것</strong>이란다. 25km와 50km 보상에는 알이 아닌 다른 묶음이 나올 수도 있단다. 그래서 "알을 받았다"가 아니라 "알이 나올 수 있었다"로 기억하렴.</p><p>그리고 <strong>50km 묶음이 먼저 굴러간단다</strong>. 10km 알이 먼저 자리를 잡고, 그다음 5km 알이 남은 자리를 노린단다. 두 알을 다 노린다면 <strong>일요일 밤에 칸을 두 개 이상 비워</strong> 두렴.</p><div class="gwarn"><strong>칸이 없으면 알은 그냥 사라진다</strong><p>보상은 들어오지만 알은 칸이 없으면 못 받는다. 그 주에 25km를 넘겼는데 알이 안 보이면, 대부분 칸이 꽉 차 있었던 것이란다. 일요일 밤 알 칸을 확인하는 습관이 답이란다.</p></div>'
+        },
+        {
+          id: 'incubator',
+          h: '부화장치 배분과 보너스 타이밍',
+          html: '<p>부화장치는 세 종류란다. 무한 부화장치는 몇 번을 써도 되고, 일반 부화장치는 3회, 슈퍼 부화장치는 3회에 거리를 3분의 1로 줄여 준단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>부화장치 배분</caption><thead><tr><th scope="col">장치</th><th scope="col">쓰는 알</th><th scope="col">이유</th></tr></thead><tbody><tr><td>무한</td><td>2km</td><td>횟수 제한이 없으니 짧은 알에</td></tr><tr><td>일반</td><td>5km·7km</td><td>무난하게 돌리기</td></tr><tr><td>슈퍼</td><td>10km·12km</td><td>거리를 3분의 1로</td></tr></tbody></table></div></figure><p>부화 보상은 <strong>별의모래와 XP</strong>가 함께 들어온단다. 별의모래가 급하면 <strong>별의조각</strong>을, 레벨이 급하면 <strong>행복의알</strong>을 부화 직전에 쓰렴. 부화 애니메이션이 시작되기 전에 켜 두면 된단다.</p><p>알을 여러 개 동시에 깨는 것도 방법이란다. 부화장치가 여러 개라면 같은 거리 알을 같이 넣어 두고, 한 번에 깨면 보너스 아이템을 한꺼번에 챙길 수 있단다.</p><div class="gtip"><strong>12km 알은 리더전 전에 칸 확인</strong><p>로켓단 리더를 이기면 12km 알이 들어온단다. 이기고 나서 칸이 없으면 알을 못 받는다. 리더전을 하기 전에 칸을 하나 비워 두렴. 칸이 꽉 차 있으면 보너스 보관함으로 들어간단다.</p></div>'
+        },
+        {
+          id: 'sunday',
+          h: '일요일 밤 체크리스트',
+          html: '<p>주간 보상을 제대로 받으려면 <strong>일요일 밤</strong>이 승부처란다.</p><ul class="gcheck"><li>알 칸을 두 개 이상 비웠다.</li><li>부화 중인 알에 긴 알을 새로 넣지 않았다.</li><li>이번 주 걸은 거리가 25km를 넘었는지 확인했다.</li><li>50km를 넘겼다면 10km 알 자리도 비워 두었다.</li><li>언제나 모험 모드가 켜져 있는지 확인했다.</li></ul><p>이 다섯 가지만 지켜도 월요일 아침에 받는 것이 달라진단다. 특히 <strong>알 칸 두 개</strong>는 기억하렴. 10km와 5km를 같이 노리는 사람에게는 그 두 칸이 전부란다.</p><p>주간 보상은 월요일 9시에 한 번 들어오고 지나가면 끝이란다. 늦게 접속해도 받을 수 있지만, 그 주의 알은 그 주에만 나온단다. 일요일 밤에 5분만 써서 칸을 정리하렴.</p>'
+        }
+      ]
+    },
   ];
 })();

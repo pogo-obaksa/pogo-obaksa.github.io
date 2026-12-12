@@ -281,7 +281,7 @@
      주소창은 지금처럼 해시를 쓰고, ?tab= 주소로 들어와도 같은 탭이 열린다. */
   var TAB_LABEL = {
     events: '일정', raids: '레이드 카운터', pokedex: '한글 도감',
-    tier: '배틀리그 티어', powerup: '육성 계산기', guide: '공략 12편'
+    tier: '배틀리그 티어', powerup: '육성 계산기', guide: '공략 17편'
   };
   /* 첫 로드 때는 GA4 의 config 가 이미 page_view 를 한 번 보냈으니,
      주소창에 이미 들어 있는 경로를 '이미 보낸 것'으로 시작해 이중 집계를 막는다. */
@@ -305,7 +305,7 @@
   function pageTitleOf(tab, slug) {
     if (tab === 'guide') {
       var g = slug ? guideBySlug(slug) : null;
-      return (g ? 'GUIDE ' + guidePad(g.no) + ' · ' + g.title : '공략 12편') + ' | 오박사의 포켓몬 백과사전';
+      return (g ? 'GUIDE ' + guidePad(g.no) + ' · ' + g.title : '공략 17편') + ' | 오박사의 포켓몬 백과사전';
     }
     return (TAB_LABEL[tab] || tab) + ' | 오박사의 포켓몬 백과사전';
   }
