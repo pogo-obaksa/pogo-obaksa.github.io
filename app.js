@@ -1902,7 +1902,7 @@
 
   /* ─────────────── 레이드 보스 포획 CP ───────────────
      포획 CP = floor((공격+IV) × √(방어+IV) × √(체력+IV) × CPM² / 10)
-     · 레이드 포획은 Lv.20, 날씨 부스트를 받으면 Lv.25
+     · 레이드 포획은 Lv.20, 날씨 부스트를 받으면 Lv.25 (맥스배틀은 날씨와 무관하게 Lv.20 고정)
      · 개체값 바닥은 10/10/10, 그림자 레이드만 6/6/6
      · 메가 레이드에서 잡히는 건 메가진화 전 기본 폼이라, 메가 종족값으로 계산하면 안 된다
      · 도감이 기본 폼만 담고 있어서 폼별 종족값은 data/catch-cp.js 로 보정한다 */
@@ -1968,14 +1968,21 @@
         '<span class="catch-range">최저 ' + num(block.min) + ' (' + floorText + ')</span>' +
       '</div>';
     };
-    wrap.innerHTML = catchCardHTML('포획 CP · Lv.20', info.lv20, false) +
-      catchCardHTML('날씨 부스트 · Lv.25', info.lv25, true);
+    if (info.isMax) {
+      /* 맥스배틀은 포획 레벨이 Lv.20 고정 — 날씨 부스트 칸을 두지 않는다 */
+      wrap.classList.add('is-single');
+      wrap.innerHTML = catchCardHTML('포획 CP · Lv.20 고정', info.lv20, false);
+    } else {
+      wrap.classList.remove('is-single');
+      wrap.innerHTML = catchCardHTML('포획 CP · Lv.20', info.lv20, false) +
+        catchCardHTML('날씨 부스트 · Lv.25', info.lv25, true);
+    }
     wrap.hidden = false;
 
     var notes = [];
     if (info.isMega) notes.push('메가 레이드에서 잡히는 건 기본 폼이란다 — ' + info.caught + ' 종족값으로 계산했단다.');
     if (info.isShadow) notes.push('그림자 레이드는 최저 개체값이 6/6/6이라 최저 CP가 일반보다 낮단다.');
-    if (info.isMax) notes.push('맥스배틀 포획은 Lv.20이 기본이란다. 날씨 부스트(Lv.25)가 붙는다는 자료와 안 붙는다는 자료가 갈려서 포획 화면 CP를 기준으로 보렴.');
+    if (info.isMax) notes.push('맥스배틀에서 잡히는 포켓몬은 날씨와 상관없이 Lv.20 고정이란다 — 날씨 부스트는 기술 위력에만 붙고 포획 레벨에는 붙지 않는다란다.');
     if (noteEl) {
       noteEl.innerHTML = notes.join(' ');
       noteEl.hidden = !notes.length;
@@ -2008,7 +2015,7 @@
     var cpLine;
     if (info) {
       cpLine = '• 포획 100% CP: ' + num(info.lv20.max);
-      if (info.isMax) cpLine += ' (Lv.20 기준 · 날씨부스트 시 ' + num(info.lv25.max) + ')';
+      if (info.isMax) cpLine += ' (Lv.20 고정 · 날씨 부스트 미적용)';
       else cpLine += ' (날씨부스트 ' + num(info.lv25.max) + ')';
       if (info.isShadow) cpLine += ' · 그림자 최저 ' + info.minIV + '/' + info.minIV + '/' + info.minIV;
     } else {
@@ -2604,11 +2611,13 @@
     /* ── 포획 100% CP ── */
     y = cardSectionLabel(ctx, '포획 100% CP', left, y);
     if (info) {
-      var boxW = Math.floor((cw - 18) / 2), boxH = 166;
-      var boxes = [
-        { label: 'Lv.20 (기본)', max: info.lv20.max, min: info.lv20.min, boost: false },
-        { label: 'Lv.25 (날씨 부스트)', max: info.lv25.max, min: info.lv25.min, boost: true }
-      ];
+      var boxH = 166;
+      /* 맥스배틀은 포획 레벨이 Lv.20 고정 — 날씨 부스트 칸을 만들지 않는다 */
+      var boxes = info.isMax
+        ? [{ label: 'Lv.20 (고정)', max: info.lv20.max, min: info.lv20.min, boost: false }]
+        : [{ label: 'Lv.20 (기본)', max: info.lv20.max, min: info.lv20.min, boost: false },
+           { label: 'Lv.25 (날씨 부스트)', max: info.lv25.max, min: info.lv25.min, boost: true }];
+      var boxW = Math.floor((cw - 18 * (boxes.length - 1)) / boxes.length);
       boxes.forEach(function (b, i) {
         var bx = left + i * (boxW + 18);
         ctx.fillStyle = b.boost ? CARD_C.mintSoft : CARD_C.skySoft;
@@ -2641,7 +2650,7 @@
     var notes = [];
     if (info && info.isMega) notes.push('메가 레이드에서 잡히는 건 기본 폼 — ' + info.caught + ' 종족값으로 계산했단다.');
     if (info && info.isShadow) notes.push('그림자 레이드는 최저 개체값이 6/6/6 — 최저 CP가 일반보다 낮단다.');
-    if (info && info.isMax) notes.push('맥스배틀 포획은 Lv.20이 기본 — 날씨 부스트는 자료가 갈린단다.');
+    if (info && info.isMax) notes.push('맥스배틀 포획은 Lv.20 고정 — 날씨 부스트가 포획 레벨에는 붙지 않는다란다.');
     if (notes.length) {
       ctx.font = cardFont(23, 700);
       ctx.fillStyle = CARD_C.muted;
