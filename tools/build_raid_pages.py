@@ -16,7 +16,7 @@
   data/types.js         TYPES · CHART · WEATHER (18타입 상성표)
   data/cpm.js           HUB_CPM (레벨별 CPM)
   data/sprites.js       HUB_SPRITE_MAP (카운터 이름 → 도감번호)
-  guide/*.html          공략 17편의 제목·요약(관련 공략 카드용)
+  guide/*.html          공략 21편의 제목·요약(관련 공략 카드용)
 
 쓰는 파일
   raid/<보스id>.html (33개) · raid/index.html · sitemap.xml
@@ -218,7 +218,7 @@ class Data:
     def _load_guides(self):
         """guide/*.html 에서 공략 메타(번호·이모지·제목·요약)를 읽는다.
 
-        각 페이지 맨 아래 '공략 17편 전체 목록'(related-guides)에서 이 글의 항목을 찾으면
+        각 페이지 맨 아래 '공략 21편 전체 목록'(related-guides)에서 이 글의 항목을 찾으면
         번호·이모지·제목이 그대로 나온다. 요약은 meta description 을 쓴다.
         """
         out = {}
@@ -677,7 +677,7 @@ def site_footer():
 def policy_links(current=None):
     items = [('/#events', '📅 일정', 'events'), ('/#raids', '⚔️ 카운터', 'raids'),
              ('/#pokedex', '📘 도감', 'pokedex'), ('/#tier', '🏆 티어', 'tier'),
-             ('/#powerup', '⚡ 육성', 'powerup'), ('/#guide', '📖 공략 17편', 'guide')]
+             ('/#powerup', '⚡ 육성', 'powerup'), ('/#guide', '📖 공략 21편', 'guide')]
     out = []
     for href, label, key in items:
         cur = ' aria-current="page"' if key == current else ''
@@ -820,7 +820,7 @@ def related_guide_slugs(boss):
 
 # ────────────────────────────── 보스 페이지 ──────────────────────────────
 
-def build_boss_page(data, boss, now, build_date, neighbors):
+def build_boss_page(data, boss, now, build_date, neighbors, same_period=True):
     kr = boss['kr']
     weak = data.weaknesses(boss['types'])
     resist = data.resistances(boss['types'])
@@ -1028,6 +1028,9 @@ def build_boss_page(data, boss, now, build_date, neighbors):
     crumb = [('홈', SITE + '/'), (raid_total_text(), SITE + '/raid/'), (kr, f'{SITE}/raid/{boss["id"]}.html')]
     head = build_head(title, desc, keywords, f'{SITE}/raid/{boss["id"]}.html', crumb, build_date)
     neighbors_html = ''.join(boss_chip(data, n, now) for n in neighbors)
+    neighbor_title = '같은 시기 레이드 보스' if same_period else '다른 레이드 보스'
+    neighbor_lead = ('같은 기간에 열리는 보스란다. 파티를 한 번에 짜 둘 때 같이 보렴.' if same_period
+                     else '기간이 겹치는 보스가 없어 함께 보면 좋은 보스를 골랐단다.')
 
     return f'''<!DOCTYPE html>
 <html lang="ko">
@@ -1113,8 +1116,8 @@ def build_boss_page(data, boss, now, build_date, neighbors):
 {policy_links(current='raids')}
 
   <section class="related-guides" aria-labelledby="raid-neighbors">
-    <h2 id="raid-neighbors">같은 시기 레이드 보스</h2>
-    <p class="fineprint">같은 기간에 열리는 보스란다. 파티를 한 번에 짜 둘 때 같이 보렴.</p>
+    <h2 id="raid-neighbors">{neighbor_title}</h2>
+    <p class="fineprint">{neighbor_lead}</p>
     <div class="boss-grid">{neighbors_html}</div>
     <a class="guide-hub-back" href="/raid/">{raid_total_text()} 전체 보기 →</a>
   </section>
@@ -1253,9 +1256,30 @@ def build_sitemap(data, build_date, existing_path):
 # ────────────────────────────── 실행 ──────────────────────────────
 
 def neighbors_of(data, boss):
-    key = (boss.get('start'), boss.get('end'))
-    same = [b for b in data.bosses if (b.get('start'), b.get('end')) == key and b['id'] != boss['id']]
-    return same[:8] if same else [b for b in data.bosses if b['id'] != boss['id']][:6]
+    """'같은 시기'에 열리는 보스 — 기간이 실제로 겹치는 보스만 고른다.
+
+    예전에는 시작·종료가 똑같은 보스만 골랐고, 없으면 목록 앞쪽 6종을 그대로 붙여서
+    아머드 뮤츠(12/19 하루) 페이지에 이미 끝난 테오키스·메가메타그로스가 '같은 시기'로 붙었다.
+    """
+    def spans(b):
+        return b.get('start'), b.get('end')
+
+    s, e = spans(boss)
+    overlapping = []
+    if s and e:
+        for b in data.bosses:
+            if b['id'] == boss['id']:
+                continue
+            bs, be = spans(b)
+            if bs and be and bs < e and be > s:
+                overlapping.append(b)
+    if overlapping:
+        return overlapping[:8], True
+    # 기간이 없거나 겹치는 보스가 없으면 목록에서 가까운 보스로 채우되, '같은 시기'라고 쓰지 않는다
+    idx = next((i for i, b in enumerate(data.bosses) if b['id'] == boss['id']), 0)
+    rest = [b for b in data.bosses if b['id'] != boss['id']]
+    rest.sort(key=lambda b: abs(data.bosses.index(b) - idx))
+    return rest[:6], False
 
 
 # ────────────────────────────── 검사 ──────────────────────────────
@@ -1423,8 +1447,10 @@ def main(argv=None):
     data = Data()
     global BOSS_TOTAL
     BOSS_TOTAL = len(data.bosses)
-    pages = {b['id']: build_boss_page(data, b, now, build_date, neighbors_of(data, b))
-             for b in data.bosses}
+    pages = {}
+    for b in data.bosses:
+        nb, same_period = neighbors_of(data, b)
+        pages[b['id']] = build_boss_page(data, b, now, build_date, nb, same_period)
     pages['index'] = build_index_page(data, now, build_date)
     sitemap = build_sitemap(data, build_date, os.path.join(ROOT, 'sitemap.xml'))
 
