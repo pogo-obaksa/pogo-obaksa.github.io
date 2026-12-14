@@ -2304,7 +2304,7 @@
     var r = rcCompute(boss, { people: 3, level: 40, weather: 0, friend: 'none' });
     if (!r || r.max) {
       var t = String(boss.tier || '');
-      if (/슈퍼 메가/.test(t)) return '권장 4명~';
+      if (/슈퍼 메가/.test(t)) return '권장 7명~ (메가 필수)';
       if (/메가/.test(t)) return '권장 3명~';
       if (/그림자/.test(t)) return '권장 3명~';
       if (/5성/.test(t)) return '권장 2명~';
@@ -2316,6 +2316,10 @@
       if (row.ok && min === null) min = row.n;
       if (row.t <= r.info.limit * 0.7 && safe === null) safe = row.n;
     });
+    /* 슈퍼 메가처럼 게임이 정해 둔 최소 인원 아래로는 권하지 않는다 */
+    var floor = (r.info && r.info.minPeople) || 1;
+    if (min !== null) min = Math.max(min, floor);
+    if (safe !== null) safe = Math.max(safe, floor);
     if (min === null) return '추천 6명으로도 빠듯';
     return '추천 ' + min + '명~' + (safe && safe !== min ? ' · ' + safe + '명이면 여유' : '');
   }
@@ -7295,11 +7299,15 @@
 
   function rcBossInfo(boss) {
     var tier = boss.tier || '';
-    var hp = 15000, defCpm = 0.79, shield = false;
-    if (/슈퍼 메가/.test(tier)) { hp = 22500; shield = true; }
+    var hp = 15000, defCpm = 0.79, shield = false, minPeople = 1;
+    if (/슈퍼 메가/.test(tier)) {
+      /* 슈퍼 메가 레이드는 방패를 깨려면 참가자마다 메가진화 1마리가 필요하고,
+         최소 7명은 모여야 한다 — 화력 계산만으로 '3명부터 가능'이라 적으면 안 된다. */
+      hp = 22500; shield = true; minPeople = 7;
+    }
     else if (/메가/.test(tier) || /^메가/.test(boss.kr || '')) hp = 9000;
     if (/그림자/.test(tier)) defCpm = 0.82;
-    return { hp: hp, defCpm: defCpm, shield: shield, limit: RC_TIME_LIMIT };
+    return { hp: hp, defCpm: defCpm, shield: shield, minPeople: minPeople, limit: RC_TIME_LIMIT };
   }
 
   /* st 를 주면 그 조건으로만 계산한다(카드에 적는 '기본 조건' 추천 인원용) */
@@ -7382,12 +7390,18 @@
     }
 
     var sel = res.table[rcState.people - 1] || res.table[0];
-    var v = rcVerdict(sel.t, res.info.limit);
+    var minP0 = res.info.minPeople || 1;
+    var v = (minP0 > 1 && rcState.people < minP0) ? { cls: 'is-no', label: '인원 부족' } : rcVerdict(sel.t, res.info.limit);
     var firstOk = null, safeOk = null;
     res.table.forEach(function (row) {
       if (row.ok && firstOk === null) firstOk = row.n;
       if (row.t <= res.info.limit * 0.7 && safeOk === null) safeOk = row.n;
     });
+
+    /* 슈퍼 메가처럼 게임이 정해 둔 최소 인원이 있으면 그 아래 숫자는 '가능'으로 쓰지 않는다 */
+    var minP = res.info.minPeople || 1;
+    if (firstOk !== null && firstOk < minP) firstOk = minP;
+    if (safeOk !== null && safeOk < minP) safeOk = minP;
 
     var line;
     if (!firstOk) {
@@ -7396,6 +7410,9 @@
       line = '<b>' + firstOk + '명</b>부터 가능하고, <b>' + safeOk + '명</b>이면 여유 있게 깬단다.';
     } else {
       line = '<b>' + firstOk + '명</b>부터 가능하지만 시간이 꽤 빠듯하단다. 한 명 더 모으면 안정적이란다.';
+    }
+    if (minP > 1) {
+      line = '<b>' + minP + '명 이상</b>이어야 들어갈 수 있단다(참가자마다 메가진화 1마리 필요). ' + line;
     }
 
     verdictEl.innerHTML =
@@ -7409,7 +7426,7 @@
       '</div>';
 
     tableEl.innerHTML = '<div class="rc-rows">' + res.table.map(function (row) {
-      var vv = rcVerdict(row.t, res.info.limit);
+      var vv = row.n < minP ? { cls: 'is-no', label: '인원 부족' } : rcVerdict(row.t, res.info.limit);
       return '<div class="rc-row' + (row.n === rcState.people ? ' is-sel' : '') + '">' +
         '<span class="rc-n">' + row.n + '명</span>' +
         '<span class="rc-t">' + rcTimeText(row.t) + '</span>' +
@@ -7421,7 +7438,7 @@
       '평균 ' + res.meanDps.toFixed(1) + ' DPS(레벨 40·개체값 15)를 바탕으로 레벨·날씨·프렌드 보너스를 반영했단다' +
       (rcState.weather ? ' (날씨 부스트 해당 카운터 ' + res.boostedCount + '/' + res.count + '마리)' : '') +
       '. 교체·리로비·회피 손실 20%를 빼서 계산한 추정값이라, 실제 클리어는 파티와 플레이에 따라 달라진단다' +
-      (res.info.shield ? '. 슈퍼 메가 레이드는 방패를 깨는 메가진화가 있어야 해서 더 오래 걸릴 수 있단다.' : '.');
+      (res.info.shield ? '. 슈퍼 메가 레이드는 참가자마다 메가진화를 1마리 데려와 방패를 깨야 하고, 최소 7명이 모여야 한단다. 위 계산은 그 조건을 갖췄을 때의 화력 추정이란다.' : '.');
   }
 
   function rcMaxTimeText(t) {

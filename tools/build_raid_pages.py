@@ -1011,6 +1011,11 @@ def build_boss_page(data, boss, now, build_date, neighbors, same_period=True):
     note_html = ''
     if boss.get('note'):
         note_html = f'<div class="boss-note">{esc(boss["note"])}</div>'
+    if '슈퍼 메가' in boss['tier']:
+        note_html += ('<div class="gtip"><strong>슈퍼 메가 레이드 안내</strong>'
+                      '<p>방패를 쓰는 슈퍼 메가 레이드라, 참가자마다 메가진화 포켓몬을 1마리 데려와 방패를 깨야 한단다. '
+                      '최소 7명은 모여야 하고, 메가진화가 없으면 들어가기 어렵단다. '
+                      '위 TOP 6는 화력 기준이니, 인원은 넉넉히 모으렴.</p></div>')
     if boss.get('max'):
         tips = [data.max_tips[t] for t in boss['types'] if t in data.max_tips]
         tip = ' '.join(tips) if tips else ('맥스무브는 다이맥스 포켓몬의 타입을 따라간단다. '
