@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BASE = 'https://pogo-obaksa.github.io'
 UPDATED = '2026-12-15'
-CSS_VER = '20261215a'
+CSS_VER = '20261215b'
 
 TOOL_START = '<!-- guide-tool:start -->'
 TOOL_END = '<!-- guide-tool:end -->'
