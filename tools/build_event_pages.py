@@ -1909,6 +1909,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     data = R.Data()
+    # 허브의 '레이드 보스 N종' 문구는 build_raid_pages.raid_total_text() 가 BOSS_TOTAL 을 읽어 만든다.
+    # 그 값은 build_raid_pages.main() 에서만 채워지므로, 이 스크립트만 돌릴 때 0종으로 찍히지 않게 여기서 채운다.
+    R.BOSS_TOTAL = len(data.bosses)
     _GUIDES.update(data.guides)
     events_list = load_events()
     by_id = {e['id']: e for e in events_list}
