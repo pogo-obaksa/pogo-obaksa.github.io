@@ -708,6 +708,16 @@ def related_guides(data, slugs):
             f'<a class="guide-hub-back" href="/#raids">← 레이드 카운터로 돌아가기</a></section>')
 
 
+def quick_nav():
+    """글 상단 상시 도구 칩 — 2026-12-15 빌드에 맞춰 템플릿으로 편입."""
+    return ('<nav class="guide-quick" aria-label="상시 도구 바로가기">'
+            '<a href="/#raids"><span class="gq-ico" aria-hidden="true">⚔️</span>레이드 보스 전체</a>'
+            '<a href="/iv.html"><span class="gq-ico" aria-hidden="true">📊</span>개체값·100% CP</a>'
+            '<a href="/guide/type-tier-top10.html"><span class="gq-ico" aria-hidden="true">🏆</span>타입별 딜러 TOP 10</a>'
+            '<a href="/events/"><span class="gq-ico" aria-hidden="true">🗓️</span>이벤트 전체 일정</a>'
+            '</nav>')
+
+
 def tool_grid(cards):
     inner = ''.join(
         f'<a class="guide-tool" href="{href}"><span class="guide-tool-label">{label}</span>'
@@ -1026,6 +1036,7 @@ def build_boss_page(data, boss, now, build_date, neighbors, same_period=True):
 
     tools = tool_grid([
         ('/#raids', '레이드 카운터 열기', f'{esc(kr)} 약점과 카운터를 허브에서 다시 보기'),
+        ('/guide/buddy-best-buddy.html', '최고의 파트너 CP 부스트 활용법', '딜러를 버디로 두면 한 레벨분 더 세진단다'),
         ('/#pokedex', '도감에서 종족값 보기', '체력·방어로 난이도 판단'),
         ('/guide/raid-catch-party.html', '레이드 파티·포획 요령', '프리미어볼 더 받고 잡는 순서'),
     ])
@@ -1051,7 +1062,7 @@ def build_boss_page(data, boss, now, build_date, neighbors, same_period=True):
   </nav>
 
   <article class="panel prose guide-article">
-<header class="guide-head"><p class="guide-eyebrow">RAID BOSS · {esc(boss["tier"])}</p><h1 class="guide-title" tabindex="-1">{esc(kr)} 약점과 추천 카운터</h1><p class="guide-kicker">{esc(boss["en"])} · {esc(boss["avail"])}</p><p class="guide-summary">{esc(summary)}</p><div class="guide-meta"><span>🏹 {esc(boss["tier"])}</span><span>{esc(PHASE_TEXT[phase])}</span><span>최종 확인 {build_date}</span></div></header>
+<header class="guide-head"><p class="guide-eyebrow">RAID BOSS · {esc(boss["tier"])}</p><h1 class="guide-title" tabindex="-1">{esc(kr)} 약점과 추천 카운터</h1><p class="guide-kicker">{esc(boss["en"])} · {esc(boss["avail"])}</p><p class="guide-summary">{esc(summary)}</p><div class="guide-meta"><span>🏹 {esc(boss["tier"])}</span><span>{esc(PHASE_TEXT[phase])}</span><span>최종 확인 {build_date}</span></div>{quick_nav()}</header>
 
 <div class="boss-head">
   <div class="boss-thumb">{sprite(boss["dex"], kr + " 레이드 보스", "", 70)}</div>
@@ -1198,6 +1209,7 @@ def build_index_page(data, now, build_date):
 <li><strong>지난·참고</strong> — 이미 끝났거나 일정이 확정되지 않은 보스도 카운터는 그대로 쓸 수 있단다.</li>
 </ul></div>
 <p>보스별 페이지에는 <strong>약점 배율(×1.6·×2.56)</strong>, 약점을 부스트하는 날씨, Lv.20·Lv.25 포획 CP, 추천 카운터 TOP 6의 졸업 기술과 DPS가 들어 있단다. 표만 훑어도 파티를 짤 수 있게 정리했단다.</p>
+<div class="gtip"><strong>레이드 도는 날 같이 챙기기</strong><p>레이드를 찾아 걷는 날은 거리가 길어서, 같은 걸음으로 다른 보상도 같이 쌓인단다. 일요일 밤에 알 칸을 비워 두면 <a href="/guide/eggs-adventure-sync.html">언제나 모험 모드 주간 보상 알</a>을 받고, 집 근처 짧은 루트를 하나 끼워 걸으면 <a href="/guide/routes-zygarde-cells.html">지가르데 셀</a>까지 챙긴단다. 레이드 딜러를 버디로 두고 돌면 <a href="/guide/buddy-best-buddy.html">최고의 파트너 CP 부스트</a>도 따라온단다.</p></div>
   </article>
 
 {group_block('now', '지금 레이드', '지금 체육관에서 만나는 보스란다. 끝나는 시각이 빠른 순서로 놓았단다.')}
@@ -1253,7 +1265,8 @@ def build_sitemap(data, build_date, existing_path):
     header = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
               f'<!-- {SITE_NAME} (포켓몬고 허브) — {SITE}/\n'
               f'     정적 페이지 {len(kept)} + 레이드 {len(raid_blocks)} = 총 {total}개 URL.\n'
-              f'     정적 페이지 항목은 기존 sitemap.xml 값을 그대로 두고, 레이드 항목만 tools/build_raid_pages.py 가 다시 만든다. -->\n'
+              f'     정적 페이지 항목은 기존 sitemap.xml 값을 그대로 두고, 레이드 항목만 tools/build_raid_pages.py 가,\n'
+              f'     이벤트 항목만 tools/build_event_pages.py 가 다시 만든다. -->\n'
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     return header + ''.join(kept) + ''.join(raid_blocks) + '</urlset>\n'
 

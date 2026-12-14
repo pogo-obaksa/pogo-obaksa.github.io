@@ -3756,3 +3756,150 @@ a.hub-quick-card{text-decoration:none;color:inherit;}
   .guide-quick{gap:6px;}
   .guide-quick a{font-size:11.5px;padding:7px 10px;}
 }
+
+/* ═══════════════════════════════════════════════════════════
+   공략 인터랙티브 도구 (.gcalc) · FAQ 접기 (.gfaq) — 2026-12-15
+   공략 13~17편의 계산기·빌더가 함께 쓴다. 모바일 한 손 조작 기준.
+   ═══════════════════════════════════════════════════════════ */
+.gcalc{
+  background:linear-gradient(168deg,#FFFFFF 0%,#F7FBFF 100%);
+  border:1px solid var(--line-strong);border-radius:16px;
+  padding:13px 13px 11px;margin:0 0 16px;
+  box-shadow:var(--shadow-sm);
+}
+.gcalc-label{
+  font-size:11.5px;font-weight:900;color:var(--sky-deep);
+  letter-spacing:.01em;margin:0 0 8px!important;line-height:1.4;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.gcalc-label>span:last-child{font-weight:800;color:var(--muted-2);}
+.gcalc-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 11px;}
+@media(min-width:600px){.gcalc-grid{grid-template-columns:1fr 1fr;}}
+.gcalc-field{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:var(--text-dim);}
+.gcalc-field>span small{font-size:11px;font-weight:700;color:var(--muted-2);}
+.gcalc-field input,.gcalc-field select{
+  font:inherit;font-size:14px;font-weight:700;color:var(--text);
+  padding:9px 10px;border:1px solid var(--line-strong);border-radius:10px;
+  background:#FFFFFF;width:100%;min-height:42px;
+}
+.gcalc-field input:focus-visible,.gcalc-field select:focus-visible,
+.gcalc-check input:focus-visible,.gcalc-copy:focus-visible,
+.gcalc-chip:focus-visible{outline:2px solid var(--sky);outline-offset:2px;}
+.gcalc-checks{display:grid;grid-template-columns:1fr;gap:7px;margin:0 0 11px;}
+@media(min-width:560px){.gcalc-checks{grid-template-columns:1fr 1fr;}}
+.gcalc-check{
+  display:flex;align-items:flex-start;gap:8px;cursor:pointer;
+  font-size:12.5px;line-height:1.5;color:var(--text-dim);
+  background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:9px 10px;
+}
+.gcalc-check input{margin:1px 0 0;width:16px;height:16px;accent-color:var(--accent);flex:none;}
+.gcalc-check input:checked+span{color:var(--text);font-weight:700;}
+.gcalc-check code{
+  font-family:var(--font);font-size:11.5px;font-weight:800;color:var(--accent-ink);
+  background:var(--sky-soft);border-radius:6px;padding:1px 5px;white-space:nowrap;
+}
+.gcalc-check .gcalc-viv-region{display:block;font-size:10.5px;font-weight:600;color:var(--muted-2);margin-top:1px;}
+.gcalc-out{
+  background:#FFFFFF;border:1px solid var(--line);border-radius:12px;
+  padding:11px;margin:0 0 11px;
+}
+.gcalc-out .gcalc-label{margin-bottom:7px!important;}
+.gcalc-result{
+  display:block;font-size:14.5px;font-weight:900;line-height:1.5;color:var(--accent-ink);
+  background:var(--sky-soft);border-radius:10px;padding:10px 11px;
+  word-break:break-all;min-height:42px;
+}
+.gcalc-result.is-empty{color:var(--muted-2);background:var(--panel-3);}
+.gcalc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;}
+.gcalc-copy{
+  font:inherit;font-size:12.5px;font-weight:900;color:#FFFFFF;background:var(--accent);
+  border:0;border-radius:10px;padding:10px 15px;cursor:pointer;min-height:40px;
+  box-shadow:0 2px 0 rgba(37,99,235,.22);
+}
+.gcalc-copy:active{transform:translateY(1px);}
+.gcalc-copy.is-done{background:var(--mint);box-shadow:0 2px 0 rgba(16,185,129,.22);}
+.gcalc-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 9px;}
+.gcalc-chip{
+  font:inherit;font-size:12px;font-weight:800;color:var(--accent-ink);
+  background:#FFFFFF;border:1px solid #BFDBFE;border-radius:999px;
+  padding:8px 12px;cursor:pointer;line-height:1.3;word-break:keep-all;
+}
+.gcalc-chip:hover{border-color:#93C5FD;background:#F8FCFF;}
+.gcalc-chip:active{transform:translateY(1px);}
+.gcalc-note{
+  font-size:11.5px!important;line-height:1.62;color:var(--muted-2);
+  margin:8px 0 0!important;
+}
+.gcalc-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0;}
+@media(min-width:640px){.gcalc-stats{grid-template-columns:repeat(3,1fr);}}
+.gcalc-stat{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;}
+.gcalc-stat dt{font-size:10.5px;font-weight:800;color:var(--muted-2);margin:0 0 3px;line-height:1.3;}
+.gcalc-stat dd{margin:0;font-size:15px;font-weight:900;color:var(--text);line-height:1.35;word-break:keep-all;}
+.gcalc-stat dd small{display:block;font-size:11px;font-weight:700;color:var(--muted-2);margin-top:1px;}
+.gcalc-stat dd .gcalc-date{display:block;font-size:13.5px;}
+.gcalc-bar{
+  height:10px;border-radius:999px;background:var(--panel-3);
+  border:1px solid var(--line-soft);overflow:hidden;margin:5px 0 9px;
+}
+.gcalc-bar span{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--sky),var(--mint));
+  transition:width .25s ease;
+}
+.gcalc-bar-row{margin:0 0 10px;}
+.gcalc-bar-row p{font-size:12px!important;margin:0 0 0!important;color:var(--text-dim);font-weight:700;}
+.gcalc-bar-row p strong{color:var(--accent-ink);font-variant-numeric:tabular-nums;}
+.gcalc-viv-bar{margin:0 0 10px;}
+.gcalc-viv-grid{grid-template-columns:1fr 1fr!important;gap:6px!important;}
+.gcalc-viv-grid .gcalc-check{font-size:11.5px;padding:7px 8px;}
+.gcalc-viv-grid .gcalc-check strong{font-size:12px;color:var(--text);}
+
+/* FAQ — 접었다 펴는 목록 */
+.gfaq-item{
+  background:#FFFFFF;border:1px solid var(--line);border-radius:12px;
+  padding:0;margin:0 0 8px;overflow:hidden;
+}
+.gfaq-item summary{
+  cursor:pointer;list-style:none;padding:11px 13px 11px 34px;
+  font-size:13.5px;font-weight:800;line-height:1.55;color:var(--text);
+  position:relative;word-break:keep-all;
+}
+.gfaq-item summary::-webkit-details-marker{display:none;}
+.gfaq-item summary::before{
+  content:"Q";position:absolute;left:12px;top:11px;
+  width:16px;height:16px;border-radius:50%;background:var(--sky-soft);color:var(--sky-deep);
+  font-size:10.5px;font-weight:900;display:grid;place-items:center;line-height:1;
+}
+.gfaq-item summary::after{
+  content:"+";position:absolute;right:12px;top:9px;
+  font-size:16px;font-weight:900;color:var(--muted-2);line-height:1;
+}
+.gfaq-item[open] summary::after{content:"−";}
+.gfaq-item[open] summary{background:#F8FCFF;}
+.gfaq-a{padding:0 13px 12px 34px;}
+.gfaq-a p{font-size:13px!important;line-height:1.75;margin:0!important;color:var(--text-dim);word-break:keep-all;}
+.gfaq-a code{
+  font-family:var(--font);font-size:12px;font-weight:800;color:var(--accent-ink);
+  background:var(--sky-soft);border-radius:5px;padding:1px 5px;word-break:break-all;
+}
+
+/* 친구추가 페이지 — 공략 16편 안내 배너 */
+.fr-guide-banner{
+  display:flex;align-items:center;gap:10px;margin:12px 0 4px;
+  background:linear-gradient(160deg,#F0FDF9,#F7FFFC);
+  border:1px solid #A7F3D0;border-radius:14px;padding:11px 13px;
+  text-decoration:none;color:inherit;
+}
+.fr-guide-banner:hover{border-color:#6EE7B7;background:#F0FDF9;}
+.fr-guide-banner .fr-gb-emoji{font-size:20px;line-height:1;flex:none;}
+.fr-guide-banner .fr-gb-text{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.fr-guide-banner .fr-gb-text strong{font-size:13px;color:#065F46;line-height:1.4;word-break:keep-all;}
+.fr-guide-banner .fr-gb-text span{font-size:11.5px;color:#047857;line-height:1.5;word-break:keep-all;}
+.fr-guide-banner .fr-gb-go{
+  margin-left:auto;flex:none;font-size:12px;font-weight:900;color:var(--accent-ink);
+  white-space:nowrap;
+}
+@media(max-width:420px){
+  .fr-guide-banner{align-items:flex-start;flex-wrap:wrap;}
+  .fr-guide-banner .fr-gb-go{margin-left:30px;}
+}

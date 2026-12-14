@@ -915,7 +915,10 @@ def page_community_day(data, events):
 
     body += tools_block('커뮤니티 데이와 함께 쓰는 도구', [
         ('/#powerup', '1시간 파밍 계산기', '모래·사탕·XL이 얼마나 쌓일까'),
-        ('/#pokedex', '한글 검색식 만들기', '0*~2* 정리 검색식을 복사'),
+        ('../guide/box-search-filters.html', '커뮤니티 데이 후 10분 박스 정리 검색식',
+         '오늘 잡은 0~1성만 골라 내는 조합 빌더'),
+        ('../guide/eggs-adventure-sync.html', '알 슬롯·부화 거리 관리',
+         '부화 거리 1/2 이벤트 전에 칸 비우기'),
         ('../guide/stardust-candy-farming.html', '별의모래·사탕 파밍', '이벤트별로 몰아 모으는 루트'),
     ])
     body += fineprint()
