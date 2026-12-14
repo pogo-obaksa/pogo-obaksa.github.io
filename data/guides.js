@@ -1423,7 +1423,7 @@
               ['슈퍼 인큐베이터', '200', '1회용'],
               ['별의조각', '100', '30분'],
               ['럭키에그', '80', '30분'],
-              ['루어모듈', '100', '30분'],
+              ['루어 모듈', '100', '30분'],
               ['로켓 레이더', '200', '리더 1회']
             ]) +
             '<p>표에서 눈여겨볼 건 <strong>번들 단가</strong>란다. 프리미엄 3장은 개당 약 83, 리모트 3장은 개당 175로 낱개보다 싸. 살 거면 번들로 사는 게 맞단다. 다만 <strong>안 쓸 패스를 미리 사는 건 손해</strong>란다. 쓸 날이 정해졌을 때 사자꾸나.</p>' +
@@ -1538,51 +1538,51 @@
       emoji: '❤️',
       title: '파트너(버디) 시스템 & 최고의 파트너 빠른 달성법',
       kicker: '하루 10하트를 30일로, 매우 기쁨으로 그 절반으로',
-      summary: '버디는 정이 가는 시스템이지만, 실은 딜과 사탕을 같이 챙기는 도구란다.\n하루 10분이면 하트를 다 채울 수 있단다.',
-      tags: ['버디', '하트', '최고의 파트너'],
+      summary: '파트너는 정이 가는 시스템이지만, 실은 딜과 사탕을 같이 챙기는 도구란다.\n하루 10분이면 하트를 다 채울 수 있단다.',
+      tags: ['파트너', '하트', '최고의 파트너'],
       related: ['stardust-candy-farming', 'type-tier-top10', 'gbl-pvp-beginner'],
       readMin: 11,
       updated: '2026-12-12',
       tools: [
-        { tab: 'pokedex', label: '도감에서 종 확인', desc: '버디로 키울 종의 성능부터', q: '마기라스' },
+        { tab: 'pokedex', label: '도감에서 종 확인', desc: '파트너로 키울 종의 성능부터', q: '마기라스' },
         { tab: 'powerup', label: '육성비 계산', desc: 'CP 부스트와 강화 비용 비교', from: '40', to: '50' },
-        { tab: 'raids', label: '지금 보스 카운터', desc: '어느 딜러를 버디로 둘까', boss: 'mega-metagross' }
+        { tab: 'raids', label: '지금 보스 카운터', desc: '어느 딜러를 파트너로 둘까', boss: 'mega-metagross' }
       ],
       sections: [
         {
           id: 'summary',
-          h: '버디 세 줄 요약',
-          html: '<div class="gkey"><p class="gkey-title">시작 전에 알아둘 세 가지</p><ul><li><strong>최고의 파트너까지 300하트</strong>란다. 하루 10하트면 30일, 매우 기쁨까지 쓰면 그 절반 남짓이란다.</li><li><strong>최고의 파트너의 CP 부스트는 한 레벨분</strong>이란다. 다만 그 개체를 버디로 두고 있을 때만 붙는단다.</li><li><strong>매우 기쁨이면 사탕 거리가 절반</strong>이 된단다. 포핀 없이도 만들 수 있단다.</li></ul></div><p>버디는 정이 가는 시스템이지만, 셈으로 보면 <strong>레이드 딜과 사탕 파밍을 같이 챙기는 도구</strong>란다. 최고의 파트너 한 마리는 레이드에서 한 레벨분 더 세지고, 같은 걸음으로 사탕을 두 배로 받을 수 있단다.</p><p>문제는 하트가 하루에 정해진 만큼만 쌓인다는 것과, 활동마다 쿨다운이 있다는 것이란다. 이 두 가지만 알면 하루 10분으로 끝난단다.</p><div class="gtip"><strong>하트는 개체별이란다</strong><p>버디를 바꾸면 새 개체는 0하트부터 시작한단다. 레이드용 한 마리를 정해서 30일 붙여 두는 쪽이, 매일 바꾸는 것보다 훨씬 빠르단다.</p></div>'
+          h: '파트너 세 줄 요약',
+          html: '<div class="gkey"><p class="gkey-title">시작 전에 알아둘 세 가지</p><ul><li><strong>최고의 파트너까지 300하트</strong>란다. 하루 10하트면 30일, 매우 기쁨까지 쓰면 그 절반 남짓이란다.</li><li><strong>최고의 파트너의 CP 부스트는 한 레벨분</strong>이란다. 다만 그 개체를 파트너로 두고 있을 때만 붙는단다.</li><li><strong>매우 기쁨이면 사탕 거리가 절반</strong>이 된단다. 포핀 없이도 만들 수 있단다.</li></ul></div><p>파트너는 정이 가는 시스템이지만, 셈으로 보면 <strong>레이드 딜과 사탕 파밍을 같이 챙기는 도구</strong>란다. 최고의 파트너 한 마리는 레이드에서 한 레벨분 더 세지고, 같은 걸음으로 사탕을 두 배로 받을 수 있단다.</p><p>문제는 하트가 하루에 정해진 만큼만 쌓인다는 것과, 활동마다 쿨다운이 있다는 것이란다. 이 두 가지만 알면 하루 10분으로 끝난단다.</p><div class="gtip"><strong>하트는 개체별이란다</strong><p>파트너를 바꾸면 새 개체는 0하트부터 시작한단다. 레이드용 한 마리를 정해서 30일 붙여 두는 쪽이, 매일 바꾸는 것보다 훨씬 빠르단다.</p></div>'
         },
         {
           id: 'levels',
-          h: '버디 레벨 네 단계',
-          html: '<p>버디 레벨은 하트를 모아 올린단다. 단계마다 새 능력이 하나씩 붙는단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>버디 레벨과 능력</caption><thead><tr><th scope="col">단계</th><th scope="col">필요 하트</th><th scope="col">열리는 것</th></tr></thead><tbody><tr><td>좋은 파트너</td><td>1</td><td>지도에 같이 다님, 기분 표시</td></tr><tr><td>위대한 파트너</td><td>70</td><td>공 잡기 도움, 선물(열매·회복약)</td></tr><tr><td>엄청난 파트너</td><td>150</td><td>기념품, 추천 장소 안내</td></tr><tr><td>최고의 파트너</td><td>300</td><td>CP 부스트, 리본</td></tr></tbody></table></div></figure><p>한국어판 이름은 좋은·위대한·엄청난·최고의 파트너란다. 하트는 같은 개체에만 쌓이고, 하루에 모을 수 있는 양이 정해져 있단다. 그래서 <strong>300하트를 채우는 데 걸리는 날짜</strong>가 곧 버디의 값어치란다.</p><p>위대한 파트너부터는 <strong>공 잡기 도움</strong>이 붙어서, 포켓몬이 공을 쳐낼 때 버디가 다시 밀어 준단다. 엄청난 파트너의 <strong>추천 장소</strong>는 근처 포켓스톱을 알려 주는데, 그 스톱을 돌리면 아이템이 더 나온단다.</p>'
+          h: '파트너 레벨 네 단계',
+          html: '<p>파트너 레벨은 하트를 모아 올린단다. 단계마다 새 능력이 하나씩 붙는단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>파트너 레벨과 능력</caption><thead><tr><th scope="col">단계</th><th scope="col">필요 하트</th><th scope="col">열리는 것</th></tr></thead><tbody><tr><td>좋은 파트너</td><td>1</td><td>지도에 같이 다님, 기분 표시</td></tr><tr><td>위대한 파트너</td><td>70</td><td>공 잡기 도움, 선물(열매·회복약)</td></tr><tr><td>엄청난 파트너</td><td>150</td><td>기념품, 추천 장소 안내</td></tr><tr><td>최고의 파트너</td><td>300</td><td>CP 부스트, 리본</td></tr></tbody></table></div></figure><p>한국어판 이름은 좋은·위대한·엄청난·최고의 파트너란다. 하트는 같은 개체에만 쌓이고, 하루에 모을 수 있는 양이 정해져 있단다. 그래서 <strong>300하트를 채우는 데 걸리는 날짜</strong>가 곧 파트너의 값어치란다.</p><p>위대한 파트너부터는 <strong>공 잡기 도움</strong>이 붙어서, 포켓몬이 공을 쳐낼 때 파트너가 다시 밀어 준단다. 엄청난 파트너의 <strong>추천 장소</strong>는 근처 포켓스톱을 알려 주는데, 그 스톱을 돌리면 아이템이 더 나온단다.</p>'
         },
         {
           id: 'hearts',
           h: '하트를 주는 활동 — 빠른 것부터',
-          html: '<p>하트는 활동마다 정해진 만큼 쌓인단다. 같은 활동을 반복해도 하루치를 넘기지 못하니, 활동을 골고루 하는 게 빠르단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>하트를 주는 활동</caption><thead><tr><th scope="col">활동</th><th scope="col">하는 법</th><th scope="col">요령</th></tr></thead><tbody><tr><td>함께 걷기</td><td>버디를 지도에 내보내고 걷기</td><td>2km마다 쌓인단다</td></tr><tr><td>간식 주기</td><td>열매나 포핀 주기</td><td>포핀은 한 번에 최대치</td></tr><tr><td>함께 배틀</td><td>레이드·체육관·로켓단 배틀</td><td>버디가 파티에 없어도 된단다</td></tr><tr><td>스냅샷</td><td>버디 사진 찍기</td><td>가장 빠른 하트란다</td></tr><tr><td>새 장소</td><td>가 본 적 없는 곳 방문</td><td>지도에 표시된 장소</td></tr><tr><td>보너스</td><td>선물·기념품·추천 장소</td><td>위대한 파트너부터</td></tr></tbody></table></div></figure><p>가장 빠른 건 <strong>스냅샷·간식·배틀</strong>이란다. 셋 다 1분이면 끝나서 하루 하트의 절반을 금방 채운단다. 나머지는 걷기로 채우면 된단다. 레이드 한 판만 해도 배틀 하트가 붙으니, 레이드 날에는 자연스럽게 채워진단다.</p><div class="gwarn"><strong>걷기 하트는 한 번에 안 찬다</strong><p>2km를 한 번에 걸어도 하루치가 다 차지 않는다. 나눠서 걸어야 하트가 여러 개 쌓인단다. 그래서 버디 걷기는 "한 번에 오래"보다 "자주"가 유리하단다.</p></div><div class="gtip"><strong>하루 루틴은 다섯 분이면 된다</strong><p>아침에 스냅샷·간식, 낮에 배틀 한 판, 저녁에 산책. 이 순서면 하루 하트가 거의 다 찬단다.</p></div>'
+          html: '<p>하트는 활동마다 정해진 만큼 쌓인단다. 같은 활동을 반복해도 하루치를 넘기지 못하니, 활동을 골고루 하는 게 빠르단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>하트를 주는 활동</caption><thead><tr><th scope="col">활동</th><th scope="col">하는 법</th><th scope="col">요령</th></tr></thead><tbody><tr><td>함께 걷기</td><td>파트너를 지도에 내보내고 걷기</td><td>2km마다 쌓인단다</td></tr><tr><td>간식 주기</td><td>열매나 포핀 주기</td><td>포핀은 한 번에 최대치</td></tr><tr><td>함께 배틀</td><td>레이드·체육관·로켓단 배틀</td><td>파트너가 파티에 없어도 된단다</td></tr><tr><td>스냅샷</td><td>파트너 사진 찍기</td><td>가장 빠른 하트란다</td></tr><tr><td>새 장소</td><td>가 본 적 없는 곳 방문</td><td>지도에 표시된 장소</td></tr><tr><td>보너스</td><td>선물·기념품·추천 장소</td><td>위대한 파트너부터</td></tr></tbody></table></div></figure><p>가장 빠른 건 <strong>스냅샷·간식·배틀</strong>이란다. 셋 다 1분이면 끝나서 하루 하트의 절반을 금방 채운단다. 나머지는 걷기로 채우면 된단다. 레이드 한 판만 해도 배틀 하트가 붙으니, 레이드 날에는 자연스럽게 채워진단다.</p><div class="gwarn"><strong>걷기 하트는 한 번에 안 찬다</strong><p>2km를 한 번에 걸어도 하루치가 다 차지 않는다. 나눠서 걸어야 하트가 여러 개 쌓인단다. 그래서 파트너 걷기는 "한 번에 오래"보다 "자주"가 유리하단다.</p></div><div class="gtip"><strong>하루 루틴은 다섯 분이면 된다</strong><p>아침에 스냅샷·간식, 낮에 배틀 한 판, 저녁에 산책. 이 순서면 하루 하트가 거의 다 찬단다.</p></div>'
         },
         {
           id: 'excited',
           h: '포핀 없이 매우 기쁨 만드는 30분 루틴',
-          html: '<p><strong>매우 기쁨</strong>은 버디의 기분 최고 단계란다. 이 상태가 되면 활동 하트가 두 배로 늘고, 사탕을 받는 데 필요한 거리가 절반이 된단다. 포핀을 주면 바로 되지만, 포핀 없이도 만들 수 있단다.</p><p>기분은 <strong>기분 포인트 32</strong>가 되면 매우 기쁨이 된단다. 문제는 활동마다 <strong>30분 쿨다운</strong>이 있어서 한 번에 몰아서는 안 된다는 것이란다. 그리고 기분은 30분마다 조금씩 식는단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>포핀 없이 매우 기쁨 만들기</caption><thead><tr><th scope="col">시간</th><th scope="col">할 일</th><th scope="col">비고</th></tr></thead><tbody><tr><td>0분</td><td>스냅샷·간식·배틀 한 번씩</td><td>기본 포인트가 쌓인단다</td></tr><tr><td>30분</td><td>쿨다운이 풀린 활동 다시</td><td>한 번에 몰아서는 안 된단다</td></tr><tr><td>60분</td><td>한 번 더</td><td>포인트 누적</td></tr><tr><td>90분</td><td>한 번 더</td><td>포인트 누적</td></tr><tr><td>120분</td><td>마지막 한 번</td><td>32 도달, 매우 기쁨</td></tr></tbody></table></div></figure><p>활동마다 주는 포인트가 조금씩 달라서 정확한 횟수는 개체마다 다르지만, <strong>30분마다 한 번씩 두 시간 남짓</strong> 하면 매우 기쁨이 된단다. 알람을 30분에 맞춰 두고 그때마다 스냅샷 한 장과 간식 한 번이면 충분하단다.</p><p>매우 기쁨은 하루가 지나면 풀린단다. 그래서 <strong>사탕을 많이 모을 날</strong>에만 만들면 된단다. 매일 만들 필요는 없단다.</p><div class="gtip"><strong>포핀은 아껴 쓰렴</strong><p>포핀은 상점에서 100코인이란다. 사탕 2배 이벤트처럼 매우 기쁨이 오래 필요한 날에 쓰는 게 값어치가 있단다.</p></div>'
+          html: '<p><strong>매우 기쁨</strong>은 파트너의 기분 최고 단계란다. 이 상태가 되면 활동 하트가 두 배로 늘고, 사탕을 받는 데 필요한 거리가 절반이 된단다. 포핀을 주면 바로 되지만, 포핀 없이도 만들 수 있단다.</p><p>기분은 <strong>기분 포인트 32</strong>가 되면 매우 기쁨이 된단다. 문제는 활동마다 <strong>30분 쿨다운</strong>이 있어서 한 번에 몰아서는 안 된다는 것이란다. 그리고 기분은 30분마다 조금씩 식는단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>포핀 없이 매우 기쁨 만들기</caption><thead><tr><th scope="col">시간</th><th scope="col">할 일</th><th scope="col">비고</th></tr></thead><tbody><tr><td>0분</td><td>스냅샷·간식·배틀 한 번씩</td><td>기본 포인트가 쌓인단다</td></tr><tr><td>30분</td><td>쿨다운이 풀린 활동 다시</td><td>한 번에 몰아서는 안 된단다</td></tr><tr><td>60분</td><td>한 번 더</td><td>포인트 누적</td></tr><tr><td>90분</td><td>한 번 더</td><td>포인트 누적</td></tr><tr><td>120분</td><td>마지막 한 번</td><td>32 도달, 매우 기쁨</td></tr></tbody></table></div></figure><p>활동마다 주는 포인트가 조금씩 달라서 정확한 횟수는 개체마다 다르지만, <strong>30분마다 한 번씩 두 시간 남짓</strong> 하면 매우 기쁨이 된단다. 알람을 30분에 맞춰 두고 그때마다 스냅샷 한 장과 간식 한 번이면 충분하단다.</p><p>매우 기쁨은 하루가 지나면 풀린단다. 그래서 <strong>사탕을 많이 모을 날</strong>에만 만들면 된단다. 매일 만들 필요는 없단다.</p><div class="gtip"><strong>포핀은 아껴 쓰렴</strong><p>포핀은 상점에서 100코인이란다. 사탕 2배 이벤트처럼 매우 기쁨이 오래 필요한 날에 쓰는 게 값어치가 있단다.</p></div>'
         },
         {
           id: 'bestbuddy',
           h: '최고의 파트너 CP 부스트, 이렇게 쓴다',
-          html: '<p>최고의 파트너가 되면 <strong>CP 부스트</strong>가 붙는다. 정확히는 <strong>한 레벨분</strong>, 강화 두 번에 해당하는 CP가 오른단다. 50레벨 개체라면 51레벨 상당이 되어 마스터리그에서 차이가 난단다.</p><div class="gwarn"><strong>버디에서 내리면 부스트도 사라진다</strong><p>CP 부스트는 <strong>그 개체를 버디로 두고 있을 때만</strong> 붙는단다. 레이드 직전에 버디를 바꾸면 부스트가 빠지니 순서를 조심하렴. 리본은 설정에서 끌 수 있단다.</p></div><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>최고의 파트너 활용</caption><thead><tr><th scope="col">상황</th><th scope="col">할 일</th><th scope="col">이유</th></tr></thead><tbody><tr><td>레이드</td><td>주력 딜러를 버디로 두고 입장</td><td>한 레벨분 딜 상승</td></tr><tr><td>마스터리그</td><td>50레벨 개체를 버디로</td><td>51레벨 상당</td></tr><tr><td>사탕 파밍</td><td>매우 기쁨 유지</td><td>걷기 거리 절반</td></tr><tr><td>컬렉션</td><td>리본 켜 두기</td><td>티가 난단다</td></tr></tbody></table></div></figure><p>부스트는 <strong>한 마리만</strong> 받는단다. 그래서 "가장 자주 쓰는 딜러"를 최고의 파트너로 만드는 게 정석이란다. 레이드용으로 1티어 딜러 하나, PvP용으로 마스터리그 개체 하나를 목표로 잡으면 된단다.</p>'
+          html: '<p>최고의 파트너가 되면 <strong>CP 부스트</strong>가 붙는다. 정확히는 <strong>한 레벨분</strong>, 강화 두 번에 해당하는 CP가 오른단다. 50레벨 개체라면 51레벨 상당이 되어 마스터리그에서 차이가 난단다.</p><div class="gwarn"><strong>파트너에서 내리면 부스트도 사라진다</strong><p>CP 부스트는 <strong>그 개체를 파트너로 두고 있을 때만</strong> 붙는단다. 레이드 직전에 파트너를 바꾸면 부스트가 빠지니 순서를 조심하렴. 리본은 설정에서 끌 수 있단다.</p></div><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>최고의 파트너 활용</caption><thead><tr><th scope="col">상황</th><th scope="col">할 일</th><th scope="col">이유</th></tr></thead><tbody><tr><td>레이드</td><td>주력 딜러를 파트너로 두고 입장</td><td>한 레벨분 딜 상승</td></tr><tr><td>마스터리그</td><td>50레벨 개체를 파트너로</td><td>51레벨 상당</td></tr><tr><td>사탕 파밍</td><td>매우 기쁨 유지</td><td>걷기 거리 절반</td></tr><tr><td>컬렉션</td><td>리본 켜 두기</td><td>티가 난단다</td></tr></tbody></table></div></figure><p>부스트는 <strong>한 마리만</strong> 받는단다. 그래서 "가장 자주 쓰는 딜러"를 최고의 파트너로 만드는 게 정석이란다. 레이드용으로 1티어 딜러 하나, PvP용으로 마스터리그 개체 하나를 목표로 잡으면 된단다.</p>'
         },
         {
           id: 'candy',
           h: '사탕 파밍 — 거리와 매우 기쁨',
-          html: '<p>버디 사탕은 종마다 필요한 거리가 다르단다. 1km짜리도 있고 20km짜리도 있단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>걷기 사탕 거리</caption><thead><tr><th scope="col">거리</th><th scope="col">해당 종</th><th scope="col">전략</th></tr></thead><tbody><tr><td>1km</td><td>소형·초반 종</td><td>금방 모인단다</td></tr><tr><td>3km</td><td>중간 종</td><td>하루면 몇 개</td></tr><tr><td>5km</td><td>대부분의 주력 종</td><td>매우 기쁨이면 2.5km</td></tr><tr><td>12km</td><td>전설·환상 일부</td><td>이벤트 때 몰기</td></tr><tr><td>20km</td><td>전설급</td><td>포핀과 매우 기쁨이 필수</td></tr></tbody></table></div></figure><p>사탕을 빨리 모으려면 <strong>매우 기쁨</strong>을 유지하는 게 핵심이란다. 거리가 절반이 되니 같은 걸음으로 두 배를 받는단다. 여기에 걷기 사탕이 늘어나는 이벤트를 겹치면 하루에 수십 개도 가능하단다.</p><p>사탕XL은 트레이너 레벨이 높아야 걷기 보상에 섞여 나온단다. 40레벨 전이라면 일반 사탕만 기대하렴. XL이 필요한 종은 40레벨을 찍은 뒤에 버디로 세우는 게 효율적이란다.</p><div class="gtip"><strong>걸음이 안 쌓일 때</strong><p>시속 10km를 넘는 속도로 움직이면 걷기로 쳐 주지 않는다. 자전거와 차량은 안 된단다. 앱을 꺼도 언제나 모험 모드가 켜져 있으면 걸음이 쌓인단다.</p></div>'
+          html: '<p>파트너 사탕은 종마다 필요한 거리가 다르단다. 1km짜리도 있고 20km짜리도 있단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>걷기 사탕 거리</caption><thead><tr><th scope="col">거리</th><th scope="col">해당 종</th><th scope="col">전략</th></tr></thead><tbody><tr><td>1km</td><td>소형·초반 종</td><td>금방 모인단다</td></tr><tr><td>3km</td><td>중간 종</td><td>하루면 몇 개</td></tr><tr><td>5km</td><td>대부분의 주력 종</td><td>매우 기쁨이면 2.5km</td></tr><tr><td>12km</td><td>전설·환상 일부</td><td>이벤트 때 몰기</td></tr><tr><td>20km</td><td>전설급</td><td>포핀과 매우 기쁨이 필수</td></tr></tbody></table></div></figure><p>사탕을 빨리 모으려면 <strong>매우 기쁨</strong>을 유지하는 게 핵심이란다. 거리가 절반이 되니 같은 걸음으로 두 배를 받는단다. 여기에 걷기 사탕이 늘어나는 이벤트를 겹치면 하루에 수십 개도 가능하단다.</p><p>사탕XL은 트레이너 레벨이 높아야 걷기 보상에 섞여 나온단다. 40레벨 전이라면 일반 사탕만 기대하렴. XL이 필요한 종은 40레벨을 찍은 뒤에 파트너로 세우는 게 효율적이란다.</p><div class="gtip"><strong>걸음이 안 쌓일 때</strong><p>시속 10km를 넘는 속도로 움직이면 걷기로 쳐 주지 않는다. 자전거와 차량은 안 된단다. 앱을 꺼도 언제나 모험 모드가 켜져 있으면 걸음이 쌓인단다.</p></div>'
         },
         {
           id: 'checklist',
-          h: '버디 체크리스트',
-          html: '<ul class="gcheck"><li>버디는 한 마리만 정해서 30일 붙여 두었다.</li><li>매일 스냅샷·간식·배틀 세 가지를 먼저 했다.</li><li>30분 알람으로 매우 기쁨을 한 번 만들어 봤다.</li><li>레이드 전에 딜러가 버디인지 확인했다.</li><li>최고의 파트너 목표를 딜러 한 마리로 정했다.</li><li>사탕XL은 40레벨 이후에 기대한다.</li></ul><p>버디는 하루에 10분이면 충분하단다. 그 10분이 한 달 모이면 레이드 딜이 한 단계 올라가고, 같은 거리로 사탕이 두 배 모인단다. 오늘부터 한 마리만 정해서 붙여 보렴.</p>'
+          h: '파트너 체크리스트',
+          html: '<ul class="gcheck"><li>파트너는 한 마리만 정해서 30일 붙여 두었다.</li><li>매일 스냅샷·간식·배틀 세 가지를 먼저 했다.</li><li>30분 알람으로 매우 기쁨을 한 번 만들어 봤다.</li><li>레이드 전에 딜러가 파트너인지 확인했다.</li><li>최고의 파트너 목표를 딜러 한 마리로 정했다.</li><li>사탕XL은 40레벨 이후에 기대한다.</li></ul><p>파트너는 하루에 10분이면 충분하단다. 그 10분이 한 달 모이면 레이드 딜이 한 단계 올라가고, 같은 거리로 사탕이 두 배 모인단다. 오늘부터 한 마리만 정해서 붙여 보렴.</p>'
         }
       ]
     },
@@ -1608,12 +1608,12 @@
         {
           id: 'summary',
           h: '루트 세 줄 요약',
-          html: '<div class="gkey"><p class="gkey-title">루트와 셀, 세 줄 요약</p><ul><li><strong>루트는 다른 트레이너가 만든 길</strong>이란다. 따라 걸으면 완료 보상과 지가르데 셀이 붙는단다.</li><li><strong>셀은 하루 3개까지</strong>란다. 같은 루트를 다시 걸어도 그날은 더 안 나온단다.</li><li><strong>마테오는 하루 첫 루트</strong>에서만 만난단다. 엽서를 받으면 비비용 수집에도 도움이 된단다.</li></ul></div><p>루트는 "걷는 김에 보상까지 챙기는" 시스템이란다. 완료하면 XP와 아이템이 들어오고, 루트 위에서는 버디 사탕이 더 빨리 모인단다. 그런데 진짜 값은 따로 있단다. <strong>지가르데 셀</strong>이란다.</p><p>지가르데를 완성 폼까지 올리려면 셀이 250개 필요한데, 이걸 모으는 길이 사실상 루트뿐이란다. 하루 3개씩이면 84일이란다. 오늘부터 한 개씩 모으는 사람이 세 달 뒤에 완성 폼을 들고 있단다.</p>'
+          html: '<div class="gkey"><p class="gkey-title">루트와 셀, 세 줄 요약</p><ul><li><strong>루트는 다른 트레이너가 만든 길</strong>이란다. 따라 걸으면 완료 보상과 지가르데 셀이 붙는단다.</li><li><strong>셀은 하루 3개까지</strong>란다. 같은 루트를 다시 걸어도 그날은 더 안 나온단다.</li><li><strong>마테오는 하루 첫 루트</strong>에서만 만난단다. 엽서를 받으면 비비용 수집에도 도움이 된단다.</li></ul></div><p>루트는 "걷는 김에 보상까지 챙기는" 시스템이란다. 완료하면 XP와 아이템이 들어오고, 루트 위에서는 파트너 사탕이 더 빨리 모인단다. 그런데 진짜 값은 따로 있단다. <strong>지가르데 셀</strong>이란다.</p><p>지가르데를 완성 폼까지 올리려면 셀이 250개 필요한데, 이걸 모으는 길이 사실상 루트뿐이란다. 하루 3개씩이면 84일이란다. 오늘부터 한 개씩 모으는 사람이 세 달 뒤에 완성 폼을 들고 있단다.</p>'
         },
         {
           id: 'what',
           h: '루트가 뭔가 — 걸으면 생기는 것',
-          html: '<p>루트는 지도에 표시된 <strong>정해진 길</strong>이란다. 시작 지점과 끝 지점이 있고, 중간에 길을 벗어나면 잠시 멈췄다가 다시 이어 걸으면 된단다. 다른 트레이너가 만든 루트와 공식 루트가 같이 뜬단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>루트를 걸으면 생기는 것</caption><thead><tr><th scope="col">보상</th><th scope="col">내용</th><th scope="col">체감</th></tr></thead><tbody><tr><td>완료 보상</td><td>XP와 아이템</td><td>한 번에 꽤 쌓인단다</td></tr><tr><td>버디 사탕</td><td>루트 위에서 거리 감소</td><td>사탕이 빨리 모인단다</td></tr><tr><td>지가르데 셀</td><td>완료 보상에 포함</td><td>하루 3개까지</td></tr><tr><td>마테오</td><td>첫 루트 끝에서 교환</td><td>엽서와 아이템</td></tr><tr><td>루트 기록</td><td>같은 루트를 반복하면 쌓임</td><td>기록용이란다</td></tr></tbody></table></div></figure><p>루트를 만드는 것도 가능하지만, 만드는 기능은 레벨이 꽤 높아야 열린단다. 처음에는 <strong>남이 만든 루트를 따라 걷는 것</strong>부터 시작하렴. 집 근처에 짧은 루트가 몇 개 있는지 먼저 확인하는 게 첫걸음이란다.</p><div class="gtip"><strong>짧은 루트가 남는단다</strong><p>셀은 루트당 하루 한 번만 기회가 있단다. 그래서 1km짜리 긴 루트 하나보다 300~500m짜리 짧은 루트 여러 개가 훨씬 유리하단다.</p></div>'
+          html: '<p>루트는 지도에 표시된 <strong>정해진 길</strong>이란다. 시작 지점과 끝 지점이 있고, 중간에 길을 벗어나면 잠시 멈췄다가 다시 이어 걸으면 된단다. 다른 트레이너가 만든 루트와 공식 루트가 같이 뜬단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>루트를 걸으면 생기는 것</caption><thead><tr><th scope="col">보상</th><th scope="col">내용</th><th scope="col">체감</th></tr></thead><tbody><tr><td>완료 보상</td><td>XP와 아이템</td><td>한 번에 꽤 쌓인단다</td></tr><tr><td>파트너 사탕</td><td>루트 위에서 거리 감소</td><td>사탕이 빨리 모인단다</td></tr><tr><td>지가르데 셀</td><td>완료 보상에 포함</td><td>하루 3개까지</td></tr><tr><td>마테오</td><td>첫 루트 끝에서 교환</td><td>엽서와 아이템</td></tr><tr><td>루트 기록</td><td>같은 루트를 반복하면 쌓임</td><td>기록용이란다</td></tr></tbody></table></div></figure><p>루트를 만드는 것도 가능하지만, 만드는 기능은 레벨이 꽤 높아야 열린단다. 처음에는 <strong>남이 만든 루트를 따라 걷는 것</strong>부터 시작하렴. 집 근처에 짧은 루트가 몇 개 있는지 먼저 확인하는 게 첫걸음이란다.</p><div class="gtip"><strong>짧은 루트가 남는단다</strong><p>셀은 루트당 하루 한 번만 기회가 있단다. 그래서 1km짜리 긴 루트 하나보다 300~500m짜리 짧은 루트 여러 개가 훨씬 유리하단다.</p></div>'
         },
         {
           id: 'start',
@@ -1928,12 +1928,12 @@
       no: 21,
       emoji: '🌦️',
       title: '날씨 부스트 완벽 가이드 — 오늘 날씨로 무엇이 세지나',
-      kicker: '여섯 가지 날씨, 부스트 타입, 레이드와 파밍에 쓰는 법',
+      kicker: '일곱 가지 날씨, 부스트 타입, 레이드와 파밍에 쓰는 법',
       summary: '게임 속 날씨는 실제 날씨를 따라간단다.\n부스트 타입을 알면 오늘 무엇을 잡고 누구를 데려갈지가 정해진단다.',
       tags: ['날씨 부스트', '레이드', '파밍'],
       related: ['type-tier-top10', 'stardust-candy-farming', 'raid-catch-party'],
       readMin: 11,
-      updated: '2026-12-13',
+      updated: '2026-12-14',
       tools: [
         { tab: 'raids', label: '지금 보스 카운터', desc: '날씨 부스트 타입으로 딜러 고르기', boss: 'mega-gengar' },
         { tab: 'tier', label: '타입 티어 보기', desc: '부스트 타입의 1픽 확인' },
@@ -1943,22 +1943,22 @@
         {
           id: 'summary',
           h: '날씨 부스트 세 줄 요약',
-          html: '<div class="gkey"><p class="gkey-title">날씨 부스트 세 줄 요약</p><ul><li><strong>날씨마다 부스트 타입이 정해져 있단다.</strong> 여섯 가지 날씨에 여섯 묶음이란다.</li><li><strong>부스트 타입은 레벨이 오르고, 기술이 세지고, 별의모래가 더 나온단다.</strong></li><li><strong>레이드에서는 보스 기술도 같이 세진단다.</strong> 그래서 무조건 좋은 것만은 아니란다.</li></ul></div><p>포켓몬고의 날씨는 장식이 아니란다. 실제 날씨를 따라가고, 그날 잡히는 포켓몬의 <strong>레벨과 기술 위력, 별의모래</strong>까지 바꾼단다. 그래서 같은 동네를 걸어도 어떤 날은 별의모래가 더 쌓이고, 어떤 날은 특정 타입만 유난히 강해진단다.</p><p>카톡방에서 <strong>“오늘 비 오는데 뭐가 좋아?”</strong> 같은 질문이 나오는 이유가 여기 있단다. 답은 표 하나로 정해진단다. 오늘 날씨의 부스트 타입을 알고, 그 타입의 딜러와 잡을 종을 고르면 된단다.</p>'
+          html: '<div class="gkey"><p class="gkey-title">날씨 부스트 세 줄 요약</p><ul><li><strong>날씨마다 부스트 타입이 정해져 있단다.</strong> 일곱 가지 날씨에 일곱 묶음이란다.</li><li><strong>부스트 타입은 레벨이 오르고, 기술이 세지고, 별의모래가 더 나온단다.</strong></li><li><strong>레이드에서는 보스 기술도 같이 세진단다.</strong> 그래서 무조건 좋은 것만은 아니란다.</li></ul></div><p>포켓몬고의 날씨는 장식이 아니란다. 실제 날씨를 따라가고, 그날 잡히는 포켓몬의 <strong>레벨과 기술 위력, 별의모래</strong>까지 바꾼단다. 그래서 같은 동네를 걸어도 어떤 날은 별의모래가 더 쌓이고, 어떤 날은 특정 타입만 유난히 강해진단다.</p><p>카톡방에서 <strong>“오늘 비 오는데 뭐가 좋아?”</strong> 같은 질문이 나오는 이유가 여기 있단다. 답은 표 하나로 정해진단다. 오늘 날씨의 부스트 타입을 알고, 그 타입의 딜러와 잡을 종을 고르면 된단다.</p>'
         },
         {
           id: 'table',
-          h: '여섯 가지 날씨와 부스트 타입',
-          html: '<p>게임 속 날씨는 여섯 가지란다. 각 날씨에 세 타입씩 붙어 있단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>날씨별 부스트 타입</caption><thead><tr><th scope="col">날씨</th><th scope="col">부스트 타입</th><th scope="col">메모</th></tr></thead><tbody><tr><td>맑음</td><td>풀 · 땅 · 불꽃</td><td>가장 흔하게 보는 조합이란다</td></tr><tr><td>비</td><td>물 · 전기 · 벌레</td><td>비 오는 날 물 타입이 몰려온단다</td></tr><tr><td>바람</td><td>드래곤 · 비행 · 에스퍼</td><td>드래곤을 노릴 때 노리렴</td></tr><tr><td>눈</td><td>얼음 · 강철</td><td>얼음 딜러에게 좋은 날이란다</td></tr><tr><td>안개</td><td>고스트 · 악</td><td>안개는 드물어서 고스트 파밍 날이란다</td></tr><tr><td>흐림</td><td>격투 · 독 · 페어리</td><td>페어리 조우가 늘어난단다</td></tr></tbody></table></div></figure><p>여기서 눈여겨볼 것이 두 가지란다. 첫째, <strong>노말 타입은 어느 날씨에도 안 붙는단다</strong>. 둘째, <strong>강철·페어리처럼 평소 조우가 적은 타입</strong>은 해당 날씨에만 부스트로 만나기 쉽단다.</p><div class="gwarn"><strong>날씨는 한 시간마다 바뀐다</strong><p>게임 속 날씨는 실제 날씨를 받아 <strong>한 시간 단위로 갱신</strong>된단다. 아침에 맑음이었어도 오후에 비로 바뀌면 부스트 타입도 바뀐단다. 하루 종일 같은 줄 알고 계획을 세우면 안 된단다.</p></div>'
+          h: '일곱 가지 날씨와 부스트 타입',
+          html: '<p>게임 속 날씨는 일곱 가지란다. 날씨마다 두세 타입이 붙어 있단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>날씨별 부스트 타입</caption><thead><tr><th scope="col">날씨</th><th scope="col">부스트 타입</th><th scope="col">메모</th></tr></thead><tbody><tr><td>맑음</td><td>풀 · 땅 · 불꽃</td><td>가장 흔하게 보는 조합이란다</td></tr><tr><td>비</td><td>물 · 전기 · 벌레</td><td>비 오는 날 물 타입이 몰려온단다</td></tr><tr><td>구름 조금</td><td>노말 · 바위</td><td>노말이 부스트되는 유일한 날씨란다</td></tr><tr><td>바람</td><td>드래곤 · 비행 · 에스퍼</td><td>드래곤을 노릴 때 노리렴</td></tr><tr><td>눈</td><td>얼음 · 강철</td><td>얼음 딜러에게 좋은 날이란다</td></tr><tr><td>안개</td><td>고스트 · 악</td><td>안개는 드물어서 고스트 파밍 날이란다</td></tr><tr><td>흐림</td><td>격투 · 독 · 페어리</td><td>페어리 조우가 늘어난단다</td></tr></tbody></table></div></figure><p>여기서 눈여겨볼 것이 두 가지란다. 첫째, <strong>노말과 바위는 구름 조금에만 붙는단다</strong> — 그래서 노말 딜러를 쓸 날은 구름 조금뿐이란다. 둘째, <strong>강철·페어리처럼 평소 조우가 적은 타입</strong>은 해당 날씨에만 부스트로 만나기 쉽단다.</p><div class="gwarn"><strong>날씨는 한 시간마다 바뀐다</strong><p>게임 속 날씨는 실제 날씨를 받아 <strong>한 시간 단위로 갱신</strong>된단다. 아침에 맑음이었어도 오후에 비로 바뀌면 부스트 타입도 바뀐단다. 하루 종일 같은 줄 알고 계획을 세우면 안 된단다.</p></div>'
         },
         {
           id: 'effects',
           h: '부스트가 정확히 하는 일',
-          html: '<p>부스트는 “기분”이 아니라 숫자란다. 무엇이 얼마나 바뀌는지 정리했단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>부스트 효과</caption><thead><tr><th scope="col">항목</th><th scope="col">바뀌는 것</th></tr></thead><tbody><tr><td>야생 레벨</td><td>기본보다 레벨이 5 높게 나온단다 (최대 35)</td></tr><tr><td>개체 CP</td><td>레벨이 높으니 같은 종이라도 CP가 높게 보인단다</td></tr><tr><td>별의모래</td><td>포획 시 25% 더 받는단다</td></tr><tr><td>기술 위력</td><td>해당 타입 기술이 20% 세진단다</td></tr><tr><td>레이드 보스 포획</td><td>부스트를 받으면 포획 레벨이 25가 된단다</td></tr></tbody></table></div></figure><p>야생 레벨이 5 오른다는 건 <strong>강화 비용이 그만큼 줄어든다</strong>는 뜻이란다. 같은 종을 잡아도 레벨이 높으면 사탕과 모래를 덜 들이고 바로 쓸 수 있단다. 그래서 부스트 날에 잡은 개체는 <strong>개체값이 조금 낮아도 값어치가 있단다</strong>.</p><p>별의모래 25%도 무시할 수 없단다. 하루 100마리를 잡으면 25마리분이 더 들어오는 셈이란다. 별의조각을 켠 날과 부스트 날이 겹치면 <strong>그날이 파밍 날</strong>이란다.</p><div class="gtip"><strong>색이 다른 확률은 날씨와 상관없다</strong><p>날씨 부스트는 <strong>레벨·위력·별의모래</strong>를 올릴 뿐이란다. <strong>색이 다른(이로치) 확률</strong>은 날씨와 관계없단다. “비 오면 이로치 잘 나온다”는 말은 사실이 아니란다.</p></div>'
+          html: '<p>부스트는 “기분”이 아니라 숫자란다. 무엇이 얼마나 바뀌는지 정리했단다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>부스트 효과</caption><thead><tr><th scope="col">항목</th><th scope="col">바뀌는 것</th></tr></thead><tbody><tr><td>야생 레벨</td><td>기본보다 레벨이 5 높게 나온단다 (최대 35)</td></tr><tr><td>개체 CP</td><td>레벨이 높으니 같은 종이라도 CP가 높게 보인단다</td></tr><tr><td>별의모래</td><td>포획 시 25% 더 받는단다</td></tr><tr><td>기술 위력</td><td>해당 타입 기술이 20% 세진단다</td></tr><tr><td>레이드 보스 포획</td><td>부스트 타입이면 포획 레벨이 25가 된단다 (맥스배틀은 Lv.20 고정)</td></tr></tbody></table></div></figure><p>야생 레벨이 5 오른다는 건 <strong>강화 비용이 그만큼 줄어든다</strong>는 뜻이란다. 같은 종을 잡아도 레벨이 높으면 사탕과 모래를 덜 들이고 바로 쓸 수 있단다. 그래서 부스트 날에 잡은 개체는 <strong>개체값이 조금 낮아도 값어치가 있단다</strong>.</p><p>별의모래 25%도 무시할 수 없단다. 하루 100마리를 잡으면 25마리분이 더 들어오는 셈이란다. 별의조각을 켠 날과 부스트 날이 겹치면 <strong>그날이 파밍 날</strong>이란다.</p><div class="gtip"><strong>색이 다른 확률은 날씨와 상관없다</strong><p>날씨 부스트는 <strong>레벨·위력·별의모래</strong>를 올릴 뿐이란다. <strong>색이 다른(이로치) 확률</strong>은 날씨와 관계없단다. “비 오면 이로치 잘 나온다”는 말은 사실이 아니란다.</p></div>'
         },
         {
           id: 'raid',
           h: '레이드에서 쓰는 법',
-          html: '<p>레이드에서 부스트는 <strong>양쪽에 다 적용</strong>된단다. 내 딜러 기술도 세지고, <strong>보스가 쓰는 기술도 세진단다</strong>. 그래서 부스트가 항상 이득은 아니란다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>레이드에서 판단하는 법</caption><thead><tr><th scope="col">상황</th><th scope="col">판단</th></tr></thead><tbody><tr><td>내 딜러 타입이 부스트</td><td>딜이 늘어난다 — 그 타입 딜러를 앞에 둔다</td></tr><tr><td>보스 기술 타입이 부스트</td><td>보스가 더 아프다 — 내구 좋은 딜러를 섞는다</td></tr><tr><td>내 딜러와 보스 기술이 같은 타입</td><td>서로 세지니 인원을 더 채운다</td></tr><tr><td>둘 다 아님</td><td>평소와 같다 — 상성만 본다</td></tr></tbody></table></div></figure><p>예를 들어 비 오는 날 물 타입 보스와 싸우면 <strong>보스 기술도 20% 세진단다</strong>. 이럴 때는 딜러만 믿지 말고 <strong>내구가 좋은 개체</strong>를 두 번째 자리에 넣어 두렴.</p><p>반대로 바람 부는 날 드래곤 보스를 잡으면 <strong>드래곤 딜러가 20% 세진단다</strong>. 이날은 평소보다 인원을 덜 채워도 되는 경우가 있단다.</p><div class="gwarn"><strong>에스퍼가 약한 보스에 바람은 함정</strong><p>바람은 드래곤·비행·에스퍼를 올린단다. 에스퍼 약점 보스에 바람이 불면 <strong>내 에스퍼 딜러도 세지지만 보스의 에스퍼 기술도 세진단다</strong>. 상성표를 먼저 보고, 부스트는 그다음에 보렴.</p></div>'
+          html: '<p>레이드에서는 <strong>두 가지 날씨 부스트를 나눠 봐야 한단다</strong>. <strong>포획 Lv.25</strong>는 잡히는 포켓몬의 타입 기준이고, <strong>딜 +20%</strong>는 내가 찌르는 약점 타입 기준이란다. 그래서 둘이 서로 다른 날씨일 수 있단다. 예를 들어 무장조(강철·비행)는 눈·바람에 잡으면 Lv.25로 잡히지만, 내 불꽃·전기 기술이 세지는 날씨는 맑음·비란다.</p><p>레이드에서 부스트는 <strong>양쪽에 다 적용</strong>된단다. 내 딜러 기술도 세지고, <strong>보스가 쓰는 기술도 세진단다</strong>. 그래서 부스트가 항상 이득은 아니란다.</p><figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable"><caption>레이드에서 판단하는 법</caption><thead><tr><th scope="col">상황</th><th scope="col">판단</th></tr></thead><tbody><tr><td>내 딜러 타입이 부스트</td><td>딜이 늘어난다 — 그 타입 딜러를 앞에 둔다</td></tr><tr><td>보스 기술 타입이 부스트</td><td>보스가 더 아프다 — 내구 좋은 딜러를 섞는다</td></tr><tr><td>내 딜러와 보스 기술이 같은 타입</td><td>서로 세지니 인원을 더 채운다</td></tr><tr><td>둘 다 아님</td><td>평소와 같다 — 상성만 본다</td></tr></tbody></table></div></figure><p>예를 들어 비 오는 날 물 타입 보스와 싸우면 <strong>보스 기술도 20% 세진단다</strong>. 이럴 때는 딜러만 믿지 말고 <strong>내구가 좋은 개체</strong>를 두 번째 자리에 넣어 두렴.</p><p>반대로 바람 부는 날 드래곤 보스를 잡으면 <strong>드래곤 딜러가 20% 세진단다</strong>. 이날은 평소보다 인원을 덜 채워도 되는 경우가 있단다.</p><div class="gwarn"><strong>에스퍼가 약한 보스에 바람은 함정</strong><p>바람은 드래곤·비행·에스퍼를 올린단다. 에스퍼 약점 보스에 바람이 불면 <strong>내 에스퍼 딜러도 세지지만 보스의 에스퍼 기술도 세진단다</strong>. 상성표를 먼저 보고, 부스트는 그다음에 보렴.</p></div>'
         },
         {
           id: 'catch',

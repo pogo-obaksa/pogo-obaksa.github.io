@@ -229,12 +229,12 @@
 
   var COUNTERS = {
     fire: [
-      C('메가리자몽 Y', 'Mega Charizard Y', 'S', '불꽃세례', 'Fire Spin', 'fire', '블러스트번', 'Blast Burn', 'fire'),
-      C('메가리자몽 X', 'Mega Charizard X', 'S', '불꽃세례', 'Fire Spin', 'fire', '블러스트번', 'Blast Burn', 'fire'),
-      C('리자몽', 'Charizard', 'A', '불꽃세례', 'Fire Spin', 'fire', '블러스트번', 'Blast Burn', 'fire'),
-      C('레시라무', 'Reshiram', 'A', '불꽃세례', 'Fire Spin', 'fire', '오버히트', 'Overheat', 'fire'),
-      C('앤테이', 'Entei', 'A', '불꽃세례', 'Fire Spin', 'fire', '오버히트', 'Overheat', 'fire'),
-      C('히드런', 'Heatran', 'A', '불꽃세례', 'Fire Spin', 'fire', '마그마스톰', 'Magma Storm', 'fire')
+      C('메가리자몽 Y', 'Mega Charizard Y', 'S', '회오리불꽃', 'Fire Spin', 'fire', '블라스트번', 'Blast Burn', 'fire'),
+      C('메가리자몽 X', 'Mega Charizard X', 'S', '회오리불꽃', 'Fire Spin', 'fire', '블라스트번', 'Blast Burn', 'fire'),
+      C('리자몽', 'Charizard', 'A', '회오리불꽃', 'Fire Spin', 'fire', '블라스트번', 'Blast Burn', 'fire'),
+      C('레시라무', 'Reshiram', 'A', '회오리불꽃', 'Fire Spin', 'fire', '오버히트', 'Overheat', 'fire'),
+      C('앤테이', 'Entei', 'A', '회오리불꽃', 'Fire Spin', 'fire', '오버히트', 'Overheat', 'fire'),
+      C('히드런', 'Heatran', 'A', '회오리불꽃', 'Fire Spin', 'fire', '마그마스톰', 'Magma Storm', 'fire')
     ],
     water: [
       C('메가대짱이', 'Mega Swampert', 'S', '물대포', 'Water Gun', 'water', '하이드로캐논', 'Hydro Cannon', 'water'),
@@ -249,14 +249,14 @@
       C('라이코우', 'Raikou', 'A', '전기쇼크', 'Thunder Shock', 'electric', '와일드볼트', 'Wild Charge', 'electric'),
       C('에레키블', 'Electivire', 'A', '전기쇼크', 'Thunder Shock', 'electric', '와일드볼트', 'Wild Charge', 'electric'),
       C('메가전룡', 'Mega Ampharos', 'A', '차지빔', 'Charge Beam', 'electric', '전자포', 'Zap Cannon', 'electric'),
-      C('썬더 (화신)', 'Thundurus', 'A', '전기쇼크', 'Thunder Shock', 'electric', '썬더볼트', 'Thunderbolt', 'electric'),
+      C('썬더 (화신)', 'Thundurus', 'A', '전기쇼크', 'Thunder Shock', 'electric', '10만볼트', 'Thunderbolt', 'electric'),
       C('자포코일', 'Magnezone', 'B', '스파크', 'Spark', 'electric', '전자포', 'Zap Cannon', 'electric')
     ],
     grass: [
-      C('메가이상해꽃', 'Mega Venusaur', 'S', '덩굴채찍', 'Vine Whip', 'grass', '프렌지플랜트', 'Frenzy Plant', 'grass'),
-      C('메가나무킹', 'Mega Sceptile', 'S', '연속자르기', 'Fury Cutter', 'bug', '프렌지플랜트', 'Frenzy Plant', 'grass'),
-      C('이상해꽃', 'Venusaur', 'A', '덩굴채찍', 'Vine Whip', 'grass', '프렌지플랜트', 'Frenzy Plant', 'grass'),
-      C('나무킹', 'Sceptile', 'A', '연속자르기', 'Fury Cutter', 'bug', '프렌지플랜트', 'Frenzy Plant', 'grass'),
+      C('메가이상해꽃', 'Mega Venusaur', 'S', '덩굴채찍', 'Vine Whip', 'grass', '하드플랜트', 'Frenzy Plant', 'grass'),
+      C('메가나무킹', 'Mega Sceptile', 'S', '연속자르기', 'Fury Cutter', 'bug', '하드플랜트', 'Frenzy Plant', 'grass'),
+      C('이상해꽃', 'Venusaur', 'A', '덩굴채찍', 'Vine Whip', 'grass', '하드플랜트', 'Frenzy Plant', 'grass'),
+      C('나무킹', 'Sceptile', 'A', '연속자르기', 'Fury Cutter', 'bug', '하드플랜트', 'Frenzy Plant', 'grass'),
       C('로즈레이드', 'Roserade', 'A', '잎날가르기', 'Razor Leaf', 'grass', '풀묶기', 'Grass Knot', 'grass'),
       C('이상해풀', 'Ivysaur', 'B', '덩굴채찍', 'Vine Whip', 'grass', '파워휩', 'Power Whip', 'grass')
     ],
@@ -270,7 +270,7 @@
     ],
     fighting: [
       C('메가루카리오', 'Mega Lucario', 'S', '카운터', 'Counter', 'fighting', '파동탄', 'Aura Sphere', 'fighting'),
-      C('테라키온', 'Terrakion', 'S', '더블킥', 'Double Kick', 'fighting', '성검', 'Sacred Sword', 'fighting'),
+      C('테라키온', 'Terrakion', 'S', '두번차기', 'Double Kick', 'fighting', '성스러운칼', 'Sacred Sword', 'fighting'),
       C('메가번치코', 'Mega Blaziken', 'S', '카운터', 'Counter', 'fighting', '기합구슬', 'Focus Blast', 'fighting'),
       C('루카리오', 'Lucario', 'A', '카운터', 'Counter', 'fighting', '파동탄', 'Aura Sphere', 'fighting'),
       C('괴력몬', 'Machamp', 'A', '카운터', 'Counter', 'fighting', '폭발펀치', 'Dynamic Punch', 'fighting'),
@@ -285,9 +285,9 @@
       C('팬텀', 'Gengar', 'B', '핥기', 'Lick', 'ghost', '오물폭탄', 'Sludge Bomb', 'poison')
     ],
     ground: [
-      C('랜드로스 (화신)', 'Landorus (Incarnate)', 'S', '진흙뿌리기', 'Mud Shot', 'ground', '지진', 'Earthquake', 'ground'),
-      C('랜드로스 (영물)', 'Landorus (Therian)', 'S', '진흙뿌리기', 'Mud Shot', 'ground', '지진', 'Earthquake', 'ground'),
-      C('한카리아스', 'Garchomp', 'A', '진흙뿌리기', 'Mud Shot', 'ground', '지진', 'Earthquake', 'ground'),
+      C('랜드로스 (화신)', 'Landorus (Incarnate)', 'S', '머드샷', 'Mud Shot', 'ground', '지진', 'Earthquake', 'ground'),
+      C('랜드로스 (영물)', 'Landorus (Therian)', 'S', '머드샷', 'Mud Shot', 'ground', '지진', 'Earthquake', 'ground'),
+      C('한카리아스', 'Garchomp', 'A', '머드샷', 'Mud Shot', 'ground', '지진', 'Earthquake', 'ground'),
       C('거대코뿌리', 'Rhyperior', 'A', '진흙뿌리기', 'Mud-Slap', 'ground', '지진', 'Earthquake', 'ground'),
       C('맘모꾸리', 'Mamoswine', 'A', '진흙뿌리기', 'Mud-Slap', 'ground', '지진', 'Earthquake', 'ground'),
       C('몰드류', 'Excadrill', 'B', '진흙뿌리기', 'Mud-Slap', 'ground', '지진', 'Earthquake', 'ground')
@@ -295,10 +295,10 @@
     flying: [
       C('메가레쿠쟈', 'Mega Rayquaza', 'S', '에어슬래시', 'Air Slash', 'flying', '드래곤어센트', 'Dragon Ascent', 'flying'),
       C('레쿠쟈', 'Rayquaza', 'A', '에어슬래시', 'Air Slash', 'flying', '드래곤어센트', 'Dragon Ascent', 'flying'),
-      C('메가피죤투', 'Mega Pidgeot', 'A', '돌풍', 'Gust', 'flying', '브레이브버드', 'Brave Bird', 'flying'),
-      C('토네로스 (화신)', 'Tornadus (Incarnate)', 'A', '돌풍', 'Gust', 'flying', '폭풍', 'Hurricane', 'flying'),
-      C('칠색조', 'Ho-Oh', 'B', '염동력', 'Extrasensory', 'psychic', '브레이브버드', 'Brave Bird', 'flying'),
-      C('파이어', 'Moltres', 'B', '날개치기', 'Wing Attack', 'flying', '스카이어택', 'Sky Attack', 'flying')
+      C('메가피죤투', 'Mega Pidgeot', 'A', '바람일으키기', 'Gust', 'flying', '브레이브버드', 'Brave Bird', 'flying'),
+      C('토네로스 (화신)', 'Tornadus (Incarnate)', 'A', '바람일으키기', 'Gust', 'flying', '폭풍', 'Hurricane', 'flying'),
+      C('칠색조', 'Ho-Oh', 'B', '신통력', 'Extrasensory', 'psychic', '브레이브버드', 'Brave Bird', 'flying'),
+      C('파이어', 'Moltres', 'B', '날개치기', 'Wing Attack', 'flying', '불새', 'Sky Attack', 'flying')
     ],
     psychic: [
       C('메가뮤츠 Y', 'Mega Mewtwo Y', 'S', '염동력', 'Confusion', 'psychic', '사이코브레이크', 'Psystrike', 'psychic'),
@@ -318,18 +318,18 @@
       C('메가핫삼', 'Mega Scizor', 'A', '연속자르기', 'Fury Cutter', 'bug', '엑스시저', 'X-Scissor', 'bug')
     ],
     rock: [
-      C('거대코뿌리', 'Rhyperior', 'S', '스매시다운', 'Smack Down', 'rock', '암석포', 'Rock Wrecker', 'rock'),
-      C('램펄드', 'Rampardos', 'A', '스매시다운', 'Smack Down', 'rock', '스톤샤워', 'Rock Slide', 'rock'),
-      C('테라키온', 'Terrakion', 'A', '스매시다운', 'Smack Down', 'rock', '스톤샤워', 'Rock Slide', 'rock'),
-      C('메가마기라스', 'Mega Tyranitar', 'A', '스매시다운', 'Smack Down', 'rock', '스톤에지', 'Stone Edge', 'rock'),
-      C('마기라스', 'Tyranitar', 'A', '스매시다운', 'Smack Down', 'rock', '스톤에지', 'Stone Edge', 'rock'),
-      C('기가이어스', 'Gigalith', 'B', '스매시다운', 'Smack Down', 'rock', '스톤에지', 'Stone Edge', 'rock')
+      C('거대코뿌리', 'Rhyperior', 'S', '떨어뜨리기', 'Smack Down', 'rock', '암석포', 'Rock Wrecker', 'rock'),
+      C('램펄드', 'Rampardos', 'A', '떨어뜨리기', 'Smack Down', 'rock', '스톤샤워', 'Rock Slide', 'rock'),
+      C('테라키온', 'Terrakion', 'A', '떨어뜨리기', 'Smack Down', 'rock', '스톤샤워', 'Rock Slide', 'rock'),
+      C('메가마기라스', 'Mega Tyranitar', 'A', '떨어뜨리기', 'Smack Down', 'rock', '스톤에지', 'Stone Edge', 'rock'),
+      C('마기라스', 'Tyranitar', 'A', '떨어뜨리기', 'Smack Down', 'rock', '스톤에지', 'Stone Edge', 'rock'),
+      C('기가이어스', 'Gigalith', 'B', '떨어뜨리기', 'Smack Down', 'rock', '스톤에지', 'Stone Edge', 'rock')
     ],
     ghost: [
       C('메가팬텀', 'Mega Gengar', 'S', '핥기', 'Lick', 'ghost', '섀도볼', 'Shadow Ball', 'ghost'),
       C('기라티나 (오리진)', 'Giratina (Origin)', 'S', '섀도클로', 'Shadow Claw', 'ghost', '섀도볼', 'Shadow Ball', 'ghost'),
       C('팬텀', 'Gengar', 'A', '핥기', 'Lick', 'ghost', '섀도볼', 'Shadow Ball', 'ghost'),
-      C('샹델라', 'Chandelure', 'A', '불꽃세례', 'Fire Spin', 'fire', '섀도볼', 'Shadow Ball', 'ghost'),
+      C('샹델라', 'Chandelure', 'A', '회오리불꽃', 'Fire Spin', 'fire', '섀도볼', 'Shadow Ball', 'ghost'),
       C('다크펫', 'Banette', 'B', '섀도클로', 'Shadow Claw', 'ghost', '섀도볼', 'Shadow Ball', 'ghost'),
       C('기라티나 (어나더)', 'Giratina (Altered)', 'B', '섀도클로', 'Shadow Claw', 'ghost', '섀도볼', 'Shadow Ball', 'ghost')
     ],
@@ -337,23 +337,23 @@
       C('다크라이', 'Darkrai', 'S', '바크아웃', 'Snarl', 'dark', '악의파동', 'Dark Pulse', 'dark'),
       C('이벨타르', 'Yveltal', 'A', '바크아웃', 'Snarl', 'dark', '악의파동', 'Dark Pulse', 'dark'),
       C('메가앱솔', 'Mega Absol', 'A', '바크아웃', 'Snarl', 'dark', '악의파동', 'Dark Pulse', 'dark'),
-      C('마기라스', 'Tyranitar', 'A', '바크아웃', 'Snarl', 'dark', '크런치', 'Crunch', 'dark'),
+      C('마기라스', 'Tyranitar', 'A', '바크아웃', 'Snarl', 'dark', '깨물어부수기', 'Crunch', 'dark'),
       C('포푸니라', 'Weavile', 'B', '바크아웃', 'Snarl', 'dark', '속임수', 'Foul Play', 'dark'),
       C('삼삼드래', 'Hydreigon', 'B', '바크아웃', 'Snarl', 'dark', '악의파동', 'Dark Pulse', 'dark')
     ],
     steel: [
       C('메가메타그로스', 'Mega Metagross', 'S', '불릿펀치', 'Bullet Punch', 'steel', '코멧펀치', 'Meteor Mash', 'steel'),
       C('메타그로스', 'Metagross', 'S', '불릿펀치', 'Bullet Punch', 'steel', '코멧펀치', 'Meteor Mash', 'steel'),
-      C('자시안', 'Zacian', 'A', '메탈크로우', 'Metal Claw', 'steel', '아이언헤드', 'Iron Head', 'steel'),
-      C('디아루가', 'Dialga', 'A', '메탈크로우', 'Metal Claw', 'steel', '아이언헤드', 'Iron Head', 'steel'),
-      C('몰드류', 'Excadrill', 'A', '메탈크로우', 'Metal Claw', 'steel', '아이언헤드', 'Iron Head', 'steel'),
-      C('멜메탈', 'Melmetal', 'A', '전기쇼크', 'Thunder Shock', 'electric', '더블아이언바시', 'Double Iron Bash', 'steel')
+      C('자시안', 'Zacian', 'A', '메탈클로', 'Metal Claw', 'steel', '아이언헤드', 'Iron Head', 'steel'),
+      C('디아루가', 'Dialga', 'A', '메탈클로', 'Metal Claw', 'steel', '아이언헤드', 'Iron Head', 'steel'),
+      C('몰드류', 'Excadrill', 'A', '메탈클로', 'Metal Claw', 'steel', '아이언헤드', 'Iron Head', 'steel'),
+      C('멜메탈', 'Melmetal', 'A', '전기쇼크', 'Thunder Shock', 'electric', '더블펀처', 'Double Iron Bash', 'steel')
     ],
     fairy: [
       C('메가가디안', 'Mega Gardevoir', 'S', '애교부리기', 'Charm', 'fairy', '매지컬샤인', 'Dazzling Gleam', 'fairy'),
       C('가디안', 'Gardevoir', 'A', '애교부리기', 'Charm', 'fairy', '매지컬샤인', 'Dazzling Gleam', 'fairy'),
       C('토게키스', 'Togekiss', 'A', '애교부리기', 'Charm', 'fairy', '매지컬샤인', 'Dazzling Gleam', 'fairy'),
-      C('자시안', 'Zacian', 'A', '메탈크로우', 'Metal Claw', 'steel', '장난치기', 'Play Rough', 'fairy'),
+      C('자시안', 'Zacian', 'A', '메탈클로', 'Metal Claw', 'steel', '치근거리기', 'Play Rough', 'fairy'),
       C('님피아', 'Sylveon', 'B', '애교부리기', 'Charm', 'fairy', '문포스', 'Moonblast', 'fairy'),
       C('픽시', 'Clefable', 'B', '애교부리기', 'Charm', 'fairy', '문포스', 'Moonblast', 'fairy')
     ],
@@ -385,23 +385,23 @@
   var MAX_COUNTERS = [
     /* 거다이맥스 18종 — G-Max 무브는 종마다 고정 */
     { n: '거다이맥스 이상해꽃', dex: 3, form: 'gmax', types: ['grass', 'poison'], mv: { en: 'G-Max Vine Lash', type: 'grass' }, fast: { kr: '덩굴채찍', en: 'Vine Whip', type: 'grass' } },
-    { n: '거다이맥스 리자몽', dex: 6, form: 'gmax', types: ['fire', 'flying'], mv: { en: 'G-Max Wildfire', type: 'fire' }, fast: { kr: '불꽃세례', en: 'Fire Spin', type: 'fire' } },
+    { n: '거다이맥스 리자몽', dex: 6, form: 'gmax', types: ['fire', 'flying'], mv: { en: 'G-Max Wildfire', type: 'fire' }, fast: { kr: '회오리불꽃', en: 'Fire Spin', type: 'fire' } },
     { n: '거다이맥스 거북왕', dex: 9, form: 'gmax', types: ['water'], mv: { en: 'G-Max Cannonade', type: 'water' }, fast: { kr: '물대포', en: 'Water Gun', type: 'water' } },
     { n: '거다이맥스 버터플', dex: 12, form: 'gmax', types: ['bug', 'flying'], mv: { en: 'G-Max Befuddle', type: 'bug' }, fast: { kr: '벌레먹기', en: 'Bug Bite', type: 'bug' } },
     { n: '거다이맥스 피카츄', dex: 25, form: 'gmax', types: ['electric'], mv: { en: 'G-Max Volt Crash', type: 'electric' }, fast: { kr: '전기쇼크', en: 'Thunder Shock', type: 'electric' } },
     { n: '거다이맥스 나옹', dex: 52, form: 'gmax', types: ['normal'], mv: { en: 'G-Max Gold Rush', type: 'normal' }, fast: { kr: '할퀴기', en: 'Scratch', type: 'normal' } },
     { n: '거다이맥스 괴력몬', dex: 68, form: 'gmax', types: ['fighting'], mv: { en: 'G-Max Chi Strike', type: 'fighting' }, fast: { kr: '카운터', en: 'Counter', type: 'fighting' } },
     { n: '거다이맥스 팬텀', dex: 94, form: 'gmax', types: ['ghost', 'poison'], mv: { en: 'G-Max Terror', type: 'ghost' }, fast: { kr: '핥기', en: 'Lick', type: 'ghost' } },
-    { n: '거다이맥스 킹크랩', dex: 99, form: 'gmax', types: ['water'], mv: { en: 'G-Max Foam Burst', type: 'water' }, fast: { kr: '버블', en: 'Bubble', type: 'water' } },
+    { n: '거다이맥스 킹크랩', dex: 99, form: 'gmax', types: ['water'], mv: { en: 'G-Max Foam Burst', type: 'water' }, fast: { kr: '거품', en: 'Bubble', type: 'water' } },
     { n: '거다이맥스 라프라스', dex: 131, form: 'gmax', types: ['water', 'ice'], mv: { en: 'G-Max Resonance', type: 'ice' }, fast: { kr: '얼음숨결', en: 'Frost Breath', type: 'ice' } },
     { n: '거다이맥스 잠만보', dex: 143, form: 'gmax', types: ['normal'], mv: { en: 'G-Max Replenish', type: 'normal' }, fast: { kr: '핥기', en: 'Lick', type: 'ghost' } },
     { n: '거다이맥스 더스트나', dex: 569, form: 'gmax', types: ['poison'], mv: { en: 'G-Max Malodor', type: 'poison' }, fast: { kr: '돌진', en: 'Take Down', type: 'normal' } },
     { n: '거다이맥스 고릴타', dex: 812, form: 'gmax', types: ['grass'], mv: { en: 'G-Max Drum Solo', type: 'grass' }, fast: { kr: '할퀴기', en: 'Scratch', type: 'normal' } },
-    { n: '거다이맥스 에이스번', dex: 815, form: 'gmax', types: ['fire'], mv: { en: 'G-Max Fireball', type: 'fire' }, fast: { kr: '불꽃세례', en: 'Fire Spin', type: 'fire' } },
+    { n: '거다이맥스 에이스번', dex: 815, form: 'gmax', types: ['fire'], mv: { en: 'G-Max Fireball', type: 'fire' }, fast: { kr: '회오리불꽃', en: 'Fire Spin', type: 'fire' } },
     { n: '거다이맥스 인텔리레온', dex: 818, form: 'gmax', types: ['water'], mv: { en: 'G-Max Hydrosnipe', type: 'water' }, fast: { kr: '물대포', en: 'Water Gun', type: 'water' } },
     { n: '거다이맥스 스트린더', dex: 849, form: 'gmax', types: ['electric', 'poison'], mv: { en: 'G-Max Stun Shock', type: 'electric' }, fast: { kr: '스파크', en: 'Spark', type: 'electric' } },
     { n: '거다이맥스 오롱털', dex: 861, form: 'gmax', types: ['dark', 'fairy'], mv: { en: 'G-Max Snooze', type: 'dark' }, fast: { kr: '물기', en: 'Bite', type: 'dark' } },
-    { n: '거다이맥스 두랄루돈', dex: 884, form: 'gmax', types: ['steel', 'dragon'], mv: { en: 'G-Max Depletion', type: 'dragon' }, fast: { kr: '메탈크로우', en: 'Metal Claw', type: 'steel' } },
+    { n: '거다이맥스 두랄루돈', dex: 884, form: 'gmax', types: ['steel', 'dragon'], mv: { en: 'G-Max Depletion', type: 'dragon' }, fast: { kr: '메탈클로', en: 'Metal Claw', type: 'steel' } },
 
     /* 다이맥스 — 노말 기술 타입 = 맥스무브 타입 */
     { n: '다이맥스 썬더', dex: 145, form: 'dmax', types: ['electric', 'flying'], mv: { type: 'electric' }, fast: { kr: '전기쇼크', en: 'Thunder Shock', type: 'electric' } },
@@ -415,14 +415,14 @@
     { n: '다이맥스 리피아', dex: 470, form: 'dmax', types: ['grass'], mv: { type: 'grass' }, fast: { kr: '잎날가르기', en: 'Razor Leaf', type: 'grass' } },
     { n: '다이맥스 가디안', dex: 282, form: 'dmax', types: ['psychic', 'fairy'], mv: { type: 'grass' }, fast: { kr: '매지컬리프', en: 'Magical Leaf', type: 'grass' } },
     { n: '다이맥스 거북왕', dex: 9, form: 'dmax', types: ['water'], mv: { type: 'water' }, fast: { kr: '물대포', en: 'Water Gun', type: 'water' } },
-    { n: '다이맥스 킹크랩', dex: 99, form: 'dmax', types: ['water'], mv: { type: 'water' }, fast: { kr: '버블', en: 'Bubble', type: 'water' } },
+    { n: '다이맥스 킹크랩', dex: 99, form: 'dmax', types: ['water'], mv: { type: 'water' }, fast: { kr: '거품', en: 'Bubble', type: 'water' } },
     { n: '다이맥스 스이쿤', dex: 245, form: 'dmax', types: ['water'], mv: { type: 'water' }, fast: { kr: '물대포', en: 'Water Gun', type: 'water' } },
     { n: '다이맥스 갸라도스', dex: 130, form: 'dmax', types: ['water', 'flying'], mv: { type: 'water' }, fast: { kr: '폭포오르기', en: 'Waterfall', type: 'water' } },
     { n: '다이맥스 인텔리레온', dex: 818, form: 'dmax', types: ['water'], mv: { type: 'water' }, fast: { kr: '물대포', en: 'Water Gun', type: 'water' } },
-    { n: '다이맥스 리자몽', dex: 6, form: 'dmax', types: ['fire', 'flying'], mv: { type: 'fire' }, fast: { kr: '불꽃세례', en: 'Fire Spin', type: 'fire' } },
-    { n: '다이맥스 에이스번', dex: 815, form: 'dmax', types: ['fire'], mv: { type: 'fire' }, fast: { kr: '불꽃세례', en: 'Fire Spin', type: 'fire' } },
-    { n: '다이맥스 앤테이', dex: 244, form: 'dmax', types: ['fire'], mv: { type: 'fire' }, fast: { kr: '불꽃세례', en: 'Fire Spin', type: 'fire' } },
-    { n: '다이맥스 칠색조', dex: 250, form: 'dmax', types: ['fire', 'flying'], mv: { type: 'fire' }, fast: { kr: '불꽃세례', en: 'Fire Spin', type: 'fire' } },
+    { n: '다이맥스 리자몽', dex: 6, form: 'dmax', types: ['fire', 'flying'], mv: { type: 'fire' }, fast: { kr: '회오리불꽃', en: 'Fire Spin', type: 'fire' } },
+    { n: '다이맥스 에이스번', dex: 815, form: 'dmax', types: ['fire'], mv: { type: 'fire' }, fast: { kr: '회오리불꽃', en: 'Fire Spin', type: 'fire' } },
+    { n: '다이맥스 앤테이', dex: 244, form: 'dmax', types: ['fire'], mv: { type: 'fire' }, fast: { kr: '회오리불꽃', en: 'Fire Spin', type: 'fire' } },
+    { n: '다이맥스 칠색조', dex: 250, form: 'dmax', types: ['fire', 'flying'], mv: { type: 'fire' }, fast: { kr: '회오리불꽃', en: 'Fire Spin', type: 'fire' } },
     { n: '다이맥스 달막화', dex: 554, form: 'dmax', types: ['fire'], mv: { type: 'fire' }, fast: { kr: '불꽃엄니', en: 'Fire Fang', type: 'fire' } },
     { n: '다이맥스 글레이시아', dex: 471, form: 'dmax', types: ['ice'], mv: { type: 'ice' }, fast: { kr: '얼음숨결', en: 'Frost Breath', type: 'ice' } },
     { n: '다이맥스 프리지오', dex: 615, form: 'dmax', types: ['ice'], mv: { type: 'ice' }, fast: { kr: '얼음숨결', en: 'Frost Breath', type: 'ice' } },
@@ -430,32 +430,32 @@
     { n: '다이맥스 괴력몬', dex: 68, form: 'dmax', types: ['fighting'], mv: { type: 'fighting' }, fast: { kr: '카운터', en: 'Counter', type: 'fighting' } },
     { n: '다이맥스 대여르', dex: 870, form: 'dmax', types: ['fighting'], mv: { type: 'fighting' }, fast: { kr: '카운터', en: 'Counter', type: 'fighting' } },
     { n: '다이맥스 내던숭이', dex: 766, form: 'dmax', types: ['fighting'], mv: { type: 'fighting' }, fast: { kr: '카운터', en: 'Counter', type: 'fighting' } },
-    { n: '다이맥스 엘레이드', dex: 475, form: 'dmax', types: ['psychic', 'fighting'], mv: { type: 'fighting' }, fast: { kr: '로우킥', en: 'Low Kick', type: 'fighting' } },
+    { n: '다이맥스 엘레이드', dex: 475, form: 'dmax', types: ['psychic', 'fighting'], mv: { type: 'fighting' }, fast: { kr: '안다리걸기', en: 'Low Kick', type: 'fighting' } },
     { n: '다이맥스 팬텀', dex: 94, form: 'dmax', types: ['ghost', 'poison'], mv: { type: 'ghost' }, fast: { kr: '핥기', en: 'Lick', type: 'ghost' } },
     { n: '다이맥스 깜까미', dex: 302, form: 'dmax', types: ['dark', 'ghost'], mv: { type: 'ghost' }, fast: { kr: '섀도클로', en: 'Shadow Claw', type: 'ghost' } },
     { n: '다이맥스 블래키', dex: 197, form: 'dmax', types: ['dark'], mv: { type: 'dark' }, fast: { kr: '바크아웃', en: 'Snarl', type: 'dark' } },
     { n: '다이맥스 삼삼드래', dex: 635, form: 'dmax', types: ['dark', 'dragon'], mv: { type: 'dark' }, fast: { kr: '물기', en: 'Bite', type: 'dark' } },
     { n: '다이맥스 메타그로스', dex: 376, form: 'dmax', types: ['steel', 'psychic'], mv: { type: 'steel' }, fast: { kr: '불릿펀치', en: 'Bullet Punch', type: 'steel' } },
-    { n: '다이맥스 레지스틸', dex: 379, form: 'dmax', types: ['steel'], mv: { type: 'steel' }, fast: { kr: '메탈크로우', en: 'Metal Claw', type: 'steel' } },
-    { n: '다이맥스 두랄루돈', dex: 884, form: 'dmax', types: ['steel', 'dragon'], mv: { type: 'steel' }, fast: { kr: '메탈크로우', en: 'Metal Claw', type: 'steel' } },
+    { n: '다이맥스 레지스틸', dex: 379, form: 'dmax', types: ['steel'], mv: { type: 'steel' }, fast: { kr: '메탈클로', en: 'Metal Claw', type: 'steel' } },
+    { n: '다이맥스 두랄루돈', dex: 884, form: 'dmax', types: ['steel', 'dragon'], mv: { type: 'steel' }, fast: { kr: '메탈클로', en: 'Metal Claw', type: 'steel' } },
     { n: '다이맥스 님피아', dex: 700, form: 'dmax', types: ['fairy'], mv: { type: 'fairy' }, fast: { kr: '애교부리기', en: 'Charm', type: 'fairy' } },
     { n: '다이맥스 브리무음', dex: 858, form: 'dmax', types: ['psychic', 'fairy'], mv: { type: 'fairy' }, fast: { kr: '애교부리기', en: 'Charm', type: 'fairy' } },
-    { n: '다이맥스 레지드래고', dex: 895, form: 'dmax', types: ['dragon'], mv: { type: 'dragon' }, fast: { kr: '드래곤브레스', en: 'Dragon Breath', type: 'dragon' } },
-    { n: '다이맥스 라티아스', dex: 380, form: 'dmax', types: ['dragon', 'psychic'], mv: { type: 'dragon' }, fast: { kr: '드래곤브레스', en: 'Dragon Breath', type: 'dragon' } },
-    { n: '다이맥스 라티오스', dex: 381, form: 'dmax', types: ['dragon', 'psychic'], mv: { type: 'dragon' }, fast: { kr: '드래곤브레스', en: 'Dragon Breath', type: 'dragon' } },
-    { n: '다이맥스 펄기아', dex: 484, form: 'dmax', types: ['water', 'dragon'], mv: { type: 'dragon' }, fast: { kr: '드래곤브레스', en: 'Dragon Breath', type: 'dragon' } },
+    { n: '다이맥스 레지드래고', dex: 895, form: 'dmax', types: ['dragon'], mv: { type: 'dragon' }, fast: { kr: '용의숨결', en: 'Dragon Breath', type: 'dragon' } },
+    { n: '다이맥스 라티아스', dex: 380, form: 'dmax', types: ['dragon', 'psychic'], mv: { type: 'dragon' }, fast: { kr: '용의숨결', en: 'Dragon Breath', type: 'dragon' } },
+    { n: '다이맥스 라티오스', dex: 381, form: 'dmax', types: ['dragon', 'psychic'], mv: { type: 'dragon' }, fast: { kr: '용의숨결', en: 'Dragon Breath', type: 'dragon' } },
+    { n: '다이맥스 펄기아', dex: 484, form: 'dmax', types: ['water', 'dragon'], mv: { type: 'dragon' }, fast: { kr: '용의숨결', en: 'Dragon Breath', type: 'dragon' } },
     { n: '다이맥스 잠만보', dex: 143, form: 'dmax', types: ['normal'], mv: { type: 'normal' }, fast: { kr: '몸통박치기', en: 'Tackle', type: 'normal' } },
-    { n: '다이맥스 해피너스', dex: 242, form: 'dmax', types: ['normal'], mv: { type: 'normal' }, fast: { kr: '파운드', en: 'Pound', type: 'normal' } },
+    { n: '다이맥스 해피너스', dex: 242, form: 'dmax', types: ['normal'], mv: { type: 'normal' }, fast: { kr: '막치기', en: 'Pound', type: 'normal' } },
     { n: '다이맥스 배우르', dex: 832, form: 'dmax', types: ['normal'], mv: { type: 'normal' }, fast: { kr: '몸통박치기', en: 'Tackle', type: 'normal' } },
     { n: '다이맥스 요씽리스', dex: 820, form: 'dmax', types: ['normal'], mv: { type: 'normal' }, fast: { kr: '몸통박치기', en: 'Tackle', type: 'normal' } },
     { n: '다이맥스 이브이', dex: 133, form: 'dmax', types: ['normal'], mv: { type: 'normal' }, fast: { kr: '몸통박치기', en: 'Tackle', type: 'normal' } },
-    { n: '다이맥스 몰드류', dex: 530, form: 'dmax', types: ['ground', 'steel'], mv: { type: 'ground' }, fast: { kr: '진흙뿌리기', en: 'Mud Shot', type: 'ground' } },
-    { n: '다이맥스 두더류', dex: 529, form: 'dmax', types: ['ground'], mv: { type: 'ground' }, fast: { kr: '진흙뿌리기', en: 'Mud Shot', type: 'ground' } },
+    { n: '다이맥스 몰드류', dex: 530, form: 'dmax', types: ['ground', 'steel'], mv: { type: 'ground' }, fast: { kr: '머드샷', en: 'Mud Shot', type: 'ground' } },
+    { n: '다이맥스 두더류', dex: 529, form: 'dmax', types: ['ground'], mv: { type: 'ground' }, fast: { kr: '머드샷', en: 'Mud Shot', type: 'ground' } },
     { n: '다이맥스 아머까오', dex: 823, form: 'dmax', types: ['flying', 'steel'], mv: { type: 'flying' }, fast: { kr: '에어슬래시', en: 'Air Slash', type: 'flying' } },
     { n: '다이맥스 에브이', dex: 196, form: 'dmax', types: ['psychic'], mv: { type: 'psychic' }, fast: { kr: '염동력', en: 'Confusion', type: 'psychic' } },
     { n: '다이맥스 아그놈', dex: 482, form: 'dmax', types: ['psychic'], mv: { type: 'psychic' }, fast: { kr: '염동력', en: 'Confusion', type: 'psychic' } },
     { n: '다이맥스 엠라이트', dex: 481, form: 'dmax', types: ['psychic'], mv: { type: 'psychic' }, fast: { kr: '염동력', en: 'Confusion', type: 'psychic' } },
-    { n: '다이맥스 루기아', dex: 249, form: 'dmax', types: ['psychic', 'flying'], mv: { type: 'psychic' }, fast: { kr: '염동력', en: 'Extrasensory', type: 'psychic' } },
+    { n: '다이맥스 루기아', dex: 249, form: 'dmax', types: ['psychic', 'flying'], mv: { type: 'psychic' }, fast: { kr: '신통력', en: 'Extrasensory', type: 'psychic' } },
     { n: '다이맥스 버터플', dex: 12, form: 'dmax', types: ['bug', 'flying'], mv: { type: 'bug' }, fast: { kr: '벌레먹기', en: 'Bug Bite', type: 'bug' } },
 
     /* 다이맥스 없이 참가하는 예외 — 다이맥스 캐논은 G-Max 급(450) */

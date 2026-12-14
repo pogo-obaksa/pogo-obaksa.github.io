@@ -1983,10 +1983,20 @@
     if (info.isMega) notes.push('메가 레이드에서 잡히는 건 기본 폼이란다 — ' + info.caught + ' 종족값으로 계산했단다.');
     if (info.isShadow) notes.push('그림자 레이드는 최저 개체값이 6/6/6이라 최저 CP가 일반보다 낮단다.');
     if (info.isMax) notes.push('맥스배틀에서 잡히는 포켓몬은 날씨와 상관없이 Lv.20 고정이란다 — 날씨 부스트는 기술 위력에만 붙고 포획 레벨에는 붙지 않는다란다.');
+    else {
+      var cw = catchBoostWeather(boss);
+      if (cw.length) notes.push('포획 Lv.25는 잡히는 ' + info.caught + '의 타입(' + PGO.typeKoList(boss.types || []).join('·') + ')을 부스트하는 <b>' + cw.join('·') + '</b> 날씨일 때만 붙는단다.');
+    }
     if (noteEl) {
       noteEl.innerHTML = notes.join(' ');
       noteEl.hidden = !notes.length;
     }
+  }
+
+  /* 보스가 잡힐 때 포획 레벨(Lv.25)을 올려 주는 날씨 — 잡히는 포켓몬의 타입 기준이다.
+     카운터 쪽 날씨(약점 타입 딜 +20%)와 다른 값이라 섞지 않는다. */
+  function catchBoostWeather(boss) {
+    return PGO.weatherFor((boss && boss.types) || []).map(function (w) { return w.ko; });
   }
 
   /* ─────────────── 단톡방 공유용 보스 요약 ─────────────── */
@@ -2016,7 +2026,10 @@
     if (info) {
       cpLine = '• 포획 100% CP: ' + num(info.lv20.max);
       if (info.isMax) cpLine += ' (Lv.20 고정 · 날씨 부스트 미적용)';
-      else cpLine += ' (날씨부스트 ' + num(info.lv25.max) + ')';
+      else {
+        var sw = catchBoostWeather(boss).join('·');
+        cpLine += ' (' + (sw ? sw + ' 날씨 Lv.25 ' : '날씨 부스트 Lv.25 ') + num(info.lv25.max) + ')';
+      }
       if (info.isShadow) cpLine += ' · 그림자 최저 ' + info.minIV + '/' + info.minIV + '/' + info.minIV;
     } else {
       cpLine = '• 포획 100% CP: 자료 없음';
@@ -2612,11 +2625,12 @@
     y = cardSectionLabel(ctx, '포획 100% CP', left, y);
     if (info) {
       var boxH = 166;
+      var cwPng = info.isMax ? '' : catchBoostWeather(boss).join('·');
       /* 맥스배틀은 포획 레벨이 Lv.20 고정 — 날씨 부스트 칸을 만들지 않는다 */
       var boxes = info.isMax
         ? [{ label: 'Lv.20 (고정)', max: info.lv20.max, min: info.lv20.min, boost: false }]
         : [{ label: 'Lv.20 (기본)', max: info.lv20.max, min: info.lv20.min, boost: false },
-           { label: 'Lv.25 (날씨 부스트)', max: info.lv25.max, min: info.lv25.min, boost: true }];
+           { label: 'Lv.25 (' + (cwPng || '날씨 부스트') + ')', max: info.lv25.max, min: info.lv25.min, boost: true }];
       var boxW = Math.floor((cw - 18 * (boxes.length - 1)) / boxes.length);
       boxes.forEach(function (b, i) {
         var bx = left + i * (boxW + 18);
@@ -2651,6 +2665,10 @@
     if (info && info.isMega) notes.push('메가 레이드에서 잡히는 건 기본 폼 — ' + info.caught + ' 종족값으로 계산했단다.');
     if (info && info.isShadow) notes.push('그림자 레이드는 최저 개체값이 6/6/6 — 최저 CP가 일반보다 낮단다.');
     if (info && info.isMax) notes.push('맥스배틀 포획은 Lv.20 고정 — 날씨 부스트가 포획 레벨에는 붙지 않는다란다.');
+    if (info && !info.isMax) {
+      var cwn = catchBoostWeather(boss).join('·');
+      if (cwn) notes.push('포획 Lv.25는 ' + PGO.typeKoList(boss.types || []).join('·') + ' 타입을 부스트하는 ' + cwn + ' 날씨일 때만이란다.');
+    }
     if (notes.length) {
       ctx.font = cardFont(23, 700);
       ctx.fillStyle = CARD_C.muted;

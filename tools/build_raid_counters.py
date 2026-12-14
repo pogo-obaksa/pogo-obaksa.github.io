@@ -37,7 +37,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EN_KO = {v: k for k, v in TYPE_KO.items()}
 
 # 도감에 폼별 종족값이 없는 보스 — pogoapi pokemon_stats 의 폼 값
-BOSS_DEF = {'deoxys-normal': 115, 'deoxys-attack': 46, 'deoxys-defense': 330, 'deoxys-speed': 218}
+BOSS_DEF = {'deoxys-normal': 115, 'deoxys-attack': 46, 'deoxys-defense': 330, 'deoxys-speed': 218,
+            # 아머드 뮤츠 — 방어 278 (기본 뮤츠 182). pogoapi.net pokemon_stats 'Mewtwo' form 'A'
+            'armored-mewtwo': 278}
 # 폼 표기 보스는 기술 배치가 기본 폼과 같다고 보고 도감 종족값을 그대로 쓴다
 BOSS_SPECIES = {'gmax-inteleon': '인텔리레온', 'shadow-tornadus': '토네로스',
                 'tornadus-therian': '토네로스', 'thundurus-therian': '볼트로스',

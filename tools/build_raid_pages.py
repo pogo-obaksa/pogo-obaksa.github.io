@@ -66,10 +66,14 @@ PAGE_STYLE = '''  <style>
   .ct-body{display:flex;flex-direction:column;min-width:0;line-height:1.45;}
   .ct-body b{font-weight:800;color:#0F172A;}
   .gtable th,.gtable td{line-height:1.55;}
+  .weather-chip.is-catch{background:#EAF6FF;border-color:#BFE0F5;}
+  .wblock{margin:10px 0 4px;font-weight:800;color:#0F172A;}
   </style>'''
 
 # 도감(data/pokedex.js)에 없는 폼의 종족값 (pogoapi.net pokemon_stats, 2026-12 기준)
 FORM_STATS = {
+    # 갑옷 뮤츠 — pogoapi.net pokemon_stats 'Mewtwo' form 'A' (182/278/214). 기본 뮤츠(300/182/214)와 다르다
+    ('Mewtwo', 'Armored'): (182, 278, 214),
     ('Deoxys', 'Attack'): (414, 46, 137),
     ('Deoxys', 'Defense'): (144, 330, 137),
     ('Deoxys', 'Speed'): (230, 218, 137),
@@ -91,6 +95,13 @@ STRIP_PREFIX = ('Mega ', 'Shadow ', 'Gigantamax ', 'Dynamax ', 'Primal ')
 FORM_SUFFIX = ('Normal', 'Attack', 'Defense', 'Speed', 'Therian', 'Incarnate', 'Origin', 'Altered')
 
 PHASE_TEXT = {'now': '진행 중', 'rot': '로테이션 중', 'soon': '곧 시작', 'past': '종료', 'ref': '참고'}
+
+# 보스 정적 페이지 수 — 생성할 때 실제 보스 목록으로 채운다(문구의 '33종' 하드코딩 방지)
+BOSS_TOTAL = 0
+
+
+def raid_total_text():
+    return f'레이드 보스 {BOSS_TOTAL}종'
 
 
 # ────────────────────────────── 공통 유틸 ──────────────────────────────
@@ -309,6 +320,8 @@ def species_of(en_name):
         changed = False
         if name.startswith('Shadow '):
             shadow, name, changed = True, name[len('Shadow '):], True
+        if name.startswith('Armored '):
+            form, name, changed = 'Armored', name[len('Armored '):], True
         for pre, reg in REGION_PREFIX.items():
             if name.startswith(pre):
                 form, name, changed = reg, name[len(pre):], True
@@ -647,7 +660,7 @@ def site_footer():
   <nav class="footer-links" aria-label="정책 및 안내">
     <a href="/">홈</a>
     <a href="/#raids">레이드 카운터</a>
-    <a href="/raid/">레이드 보스 33종</a>
+    <a href="/raid/">{raid_total_text()}</a>
     <a href="/friends.html">친구추가</a>
     <a href="/privacy.html">개인정보처리방침</a>
     <a href="/terms.html">이용약관</a>
@@ -772,7 +785,7 @@ def counter_note(data, boss, rows, source):
     return first + tail
 
 
-def cp_paragraph(data, boss, cp):
+def cp_paragraph(data, boss, cp, catch_weathers):
     if not cp:
         return ('이 보스의 종족값을 도감에서 찾지 못해 포획 CP는 싣지 않았단다. '
                 '허브 도감 탭에서 종족값과 최대 CP를 확인하렴.')
@@ -782,9 +795,17 @@ def cp_paragraph(data, boss, cp):
     else:
         floor_txt = ('레이드에서 잡히는 포켓몬은 개체값이 10/10/10 이상이라, '
                      '최저 CP는 10/10/10 · 최고 CP는 100%(15/15/15)란다.')
-    return (f'레이드 보상 포켓몬은 트레이너 레벨과 상관없이 <strong>Lv.20</strong>으로 잡히고, '
-            f'날씨 부스트를 받으면 <strong>Lv.25</strong>로 잡힌단다. {floor_txt} '
-            f'잡은 뒤 CP가 {fmt_num(cp["l20_max"])}에 가까울수록 개체값이 높다고 보면 된단다.')
+    if boss.get('max'):
+        first = ('맥스배틀에서 잡히는 포켓몬은 날씨와 상관없이 <strong>Lv.20</strong>으로 고정이란다. '
+                 '일반 레이드처럼 날씨 부스트로 Lv.25가 되지 않아서, 포획 화면 CP는 날씨가 어떻든 한 가지란다. ')
+    else:
+        boost = ', '.join(w['ko'] for w in catch_weathers) if catch_weathers else ''
+        boost_txt = (f'잡히는 포켓몬의 타입을 부스트하는 <strong>{esc(boost)}</strong> 날씨일 때만 ' if boost
+                     else '잡히는 포켓몬의 타입을 부스트하는 날씨가 없어서 항상 ')
+        first = (f'레이드 보상 포켓몬은 트레이너 레벨과 상관없이 <strong>Lv.20</strong>으로 잡히고, '
+                 f'{boost_txt}<strong>Lv.25</strong>로 잡힌단다. ')
+    return (first + floor_txt +
+            f' 잡은 뒤 CP가 {fmt_num(cp["l20_max"])}에 가까울수록 개체값이 높다고 보면 된단다.')
 
 
 def related_guide_slugs(boss):
@@ -803,9 +824,40 @@ def build_boss_page(data, boss, now, build_date, neighbors):
     kr = boss['kr']
     weak = data.weaknesses(boss['types'])
     resist = data.resistances(boss['types'])
-    weathers = data.weather_for([r['type'] for r in weak])
+    # 날씨 부스트는 두 가지를 따로 적는다.
+    #   catch_weathers — 보스가 잡힐 때 그 포켓몬의 타입으로 붙는 부스트(Lv.25). 예: 무장조(강철·비행) → 눈·바람
+    #   atk_weathers   — 보스의 약점을 찌는 내 기술 위력 부스트(딜 +20%). 예: 무장조 약점 불꽃·전기 → 맑음·비
+    catch_weathers = data.weather_for(boss['types'])
+    atk_weathers = data.weather_for([r['type'] for r in weak])
+    boss_type_names = '·'.join(data.type_ko(t) for t in boss['types'])
     rows, source = boss_counters(data, boss)
     cp = catch_cp(data, boss)
+    # 잡히는 포켓몬을 부르는 말 — 메가 레이드는 메가진화 전 기본 종이 잡힌다
+    if '메가' in boss['tier'] or boss['kr'].startswith('메가'):
+        caught_name = '메가진화 전 기본 종 ' + re.sub(r'^메가', '', boss['kr'])
+        form_note = '메가 레이드에서 잡히는 건 메가진화 전 기본 종이라, 기본 종의 종족값으로 계산했단다.'
+    elif boss.get('max'):
+        caught_name = boss['kr']
+        form_note = '맥스배틀에서 잡히는 것도 같은 종이라, 그 종의 종족값으로 계산했단다.'
+    elif '그림자' in boss['tier'] or boss['kr'].startswith('그림자'):
+        caught_name = boss['kr']
+        form_note = '그림자 레이드에서 잡히는 그림자 개체도 종족값은 같고, 개체값 하한만 6/6/6이란다.'
+    else:
+        caught_name = boss['kr']
+        form_note = ''
+
+    # 날씨 문단 — 잡히는 포켓몬 타입 기준(포획 Lv.25)과 내 기술 기준(딜 +20%)을 문장으로 나눠 적는다
+    if boss.get('max'):
+        catch_para = (f'맥스배틀에서 잡히는 <strong>{esc(kr)}</strong>의 타입({esc(boss_type_names)})을 부스트하는 날씨란다. '
+                      '다만 맥스배틀은 포획 레벨에 날씨 부스트가 붙지 않아서 <strong>Lv.20 고정</strong>이고, '
+                      '이 날씨에는 내 기술 위력만 1.2배가 붙는단다.')
+    elif '메가' in boss['tier'] or boss['kr'].startswith('메가'):
+        catch_para = (f'<strong>{esc(kr)}</strong>에서 잡히는 건 메가진화 전 기본 종 {esc(caught_name.replace("메가진화 전 기본 종 ", ""))}란다. '
+                      f'잡히는 포켓몬의 타입({esc(boss_type_names)})을 부스트하는 날씨라, 이 날씨에 이기면 '
+                      'Lv.20이 아니라 <strong>Lv.25</strong>로 잡힌단다.')
+    else:
+        catch_para = (f'잡히는 <strong>{esc(kr)}</strong>의 타입({esc(boss_type_names)})을 부스트하는 날씨란다. '
+                      '이 날씨에 이기면 Lv.20이 아니라 <strong>Lv.25</strong>로 잡힌단다.')
     phase = phase_of(boss, now)
     weak_names = '·'.join(data.type_ko(w['type']) for w in weak) or '없음'
     weak_short = '·'.join(data.type_ko(w['type']) for w in weak[:4])
@@ -815,9 +867,11 @@ def build_boss_page(data, boss, now, build_date, neighbors):
     title = f'{kr} 약점·추천 카운터 TOP 6·100% CP | {SITE_NAME}'
     if len(title) > 72:
         title = f'{kr} 약점·추천 카운터·포획 CP | {SITE_NAME}'
-    cp_txt = (f'포획 CP는 Lv.20 {fmt_num(cp["l20_min"])}~{fmt_num(cp["l20_max"])}, '
-              f'날씨 부스트 Lv.25 {fmt_num(cp["l25_min"])}~{fmt_num(cp["l25_max"])}란다.') if cp \
-        else '포획 CP는 도감 종족값으로 확인한단다.'
+    cp_txt = (f'포획 CP는 Lv.20 {fmt_num(cp["l20_min"])}~{fmt_num(cp["l20_max"])}로 고정이고, '
+              f'날씨 부스트는 포획 레벨에 붙지 않는다란다.') if (cp and boss.get('max')) else \
+        (f'포획 CP는 Lv.20 {fmt_num(cp["l20_min"])}~{fmt_num(cp["l20_max"])}, '
+         f'{esc("·".join(w["ko"] for w in catch_weathers))} 날씨에 잡으면 Lv.25 '
+         f'{fmt_num(cp["l25_min"])}~{fmt_num(cp["l25_max"])}란다.') if cp else '포획 CP는 도감 종족값으로 확인한단다.'
     desc = (f'{kr} {boss["tier"]} 약점은 {weak_short}. {cp_txt} '
             f'{("다이맥스·거다이맥스 전용 맥스 딜러 TOP 6와 1회 데미지" if boss.get("max") else "추천 카운터 TOP 6의 졸업 기술·DPS")}와 레이드 팁까지 한 장에 정리했단다.')
     if len(desc) > 165:
@@ -826,7 +880,7 @@ def build_boss_page(data, boss, now, build_date, neighbors):
         desc = f'{kr} {boss["tier"]} 약점은 {weak_short}. 날씨 부스트와 포획 CP, 추천 카운터 TOP 6를 정리했단다.'
     keywords = ', '.join([f'포켓몬고 {kr}', f'{kr} 약점', f'{kr} 카운터', f'{kr} 레이드',
                           f'{kr} CP', boss['en'], '포켓몬고 레이드 보스'])
-    summary = (f'{kr}의 약점·날씨 부스트·포획 CP·추천 카운터 TOP 6을 한 장에 모았단다.\n'
+    summary = (f'{kr}의 약점·포획 날씨 부스트·포획 CP·추천 카운터 TOP 6을 한 장에 모았단다.\n'
                f'카운터 타입과 기술만 맞춰 가면 {boss["tier"]}도 훨씬 수월하단다.')
 
     # 약점 표
@@ -846,11 +900,21 @@ def build_boss_page(data, boss, now, build_date, neighbors):
         else '<span class="fineprint">반감되는 타입이 없단다.</span>'
 
     weak_ids = [w['type'] for w in weak]
-    weather_chips = ''.join(
+    boss_type_ids = list(boss['types'])
+    attack_chips = ''.join(
         f'<span class="weather-chip">{w["icon"]} {esc(w["ko"])} '
         f'<span style="opacity:.75">'
         f'{esc("·".join(data.type_ko(t) for t in w["types"] if t in weak_ids))} 딜 +20%</span></span>'
-        for w in weathers) if weathers else '<span class="fineprint">약점 타입을 부스트하는 날씨가 없단다.</span>'
+        for w in atk_weathers) if atk_weathers else '<span class="fineprint">약점 타입을 부스트하는 날씨가 없단다.</span>'
+    catch_chip_tail = '기술 +20% · 포획 Lv.20' if boss.get('max') else '포획 Lv.25'
+    catch_chips = ''.join(
+        f'<span class="weather-chip is-catch">{w["icon"]} {esc(w["ko"])} '
+        f'<span style="opacity:.75">'
+        f'{esc("·".join(data.type_ko(t) for t in w["types"] if t in boss_type_ids))} {catch_chip_tail}</span></span>'
+        for w in catch_weathers) if catch_weathers \
+        else '<span class="fineprint">잡히는 포켓몬의 타입을 부스트하는 날씨가 없단다.</span>'
+    catch_names = esc(', '.join(w['ko'] for w in catch_weathers)) if catch_weathers else '없음'
+    atk_names = esc(', '.join(w['ko'] for w in atk_weathers)) if atk_weathers else '없음'
 
     # 카운터 표 — 모바일 390px 에서도 가로 스크롤 없이 읽히도록 5열로 줄인다
     if rows and source == 'max':
@@ -900,8 +964,27 @@ def build_boss_page(data, boss, now, build_date, neighbors):
     else:
         counter_table = '<p>카운터 표를 아직 만들지 못했단다. 허브 레이드 탭에서 확인하렴.</p>'
 
-    # 포획 CP
-    if cp:
+    # 포획 CP — 맥스배틀은 Lv.20 고정이라 Lv.25 칸을 두지 않는다
+    if cp and boss.get('max'):
+        cp_block = (
+            '<div class="dex-cp-row is-single">'
+            f'<div class="cp-card is-max"><span class="cp-label">100% · Lv.20 (고정)</span>'
+            f'<strong>{fmt_num(cp["l20_max"])}</strong></div>'
+            f'<div class="cp-card"><span class="cp-label">최저 · Lv.20 ({cp["iv_floor"]}/{cp["iv_floor"]}/{cp["iv_floor"]})</span>'
+            f'<strong>{fmt_num(cp["l20_min"])}</strong></div>'
+            '</div>'
+            '<figure class="gtable-fig"><div class="gtable-wrap"><table class="gtable">'
+            f'<caption>{esc(kr)} 포획 CP — Lv.20 고정</caption>'
+            '<thead><tr><th scope="col">포획 레벨</th><th scope="col">최저 CP</th>'
+            '<th scope="col">100% CP</th></tr></thead><tbody>'
+            f'<tr><td>Lv.20 (레이드 기본)</td><td>{fmt_num(cp["l20_min"])}'
+            f'<span class="gsub">개체값 {cp["iv_floor"]}/{cp["iv_floor"]}/{cp["iv_floor"]}</span></td>'
+            f'<td>{fmt_num(cp["l20_max"])}<span class="gsub">15/15/15</span></td></tr>'
+            '<tr><td>날씨 부스트</td><td colspan="2">맥스배틀은 포획 레벨에 붙지 않는다 — Lv.20 고정이란다</td></tr>'
+            '</tbody></table></div></figure>')
+        stats_txt = (f'공격 {cp["stats"][0]} · 방어 {cp["stats"][1]} · 체력 {cp["stats"][2]} '
+                     f'종족값으로 계산했단다.')
+    elif cp:
         cp_block = (
             '<div class="dex-cp-row">'
             f'<div class="cp-card is-max"><span class="cp-label">100% · Lv.20 (기본)</span>'
@@ -942,7 +1025,7 @@ def build_boss_page(data, boss, now, build_date, neighbors):
         ('/guide/raid-catch-party.html', '레이드 파티·포획 요령', '프리미어볼 더 받고 잡는 순서'),
     ])
 
-    crumb = [('홈', SITE + '/'), ('레이드 보스 33종', SITE + '/raid/'), (kr, f'{SITE}/raid/{boss["id"]}.html')]
+    crumb = [('홈', SITE + '/'), (raid_total_text(), SITE + '/raid/'), (kr, f'{SITE}/raid/{boss["id"]}.html')]
     head = build_head(title, desc, keywords, f'{SITE}/raid/{boss["id"]}.html', crumb, build_date)
     neighbors_html = ''.join(boss_chip(data, n, now) for n in neighbors)
 
@@ -972,8 +1055,9 @@ def build_boss_page(data, boss, now, build_date, neighbors):
 
 <div class="gkey"><p class="gkey-title">{esc(kr)} 한눈에 보기</p><ul>
 <li><strong>약점</strong> — {esc(weak_names)}{' (이중 약점 포함)' if any(w['mult'] > 2.5 for w in weak) else ''}</li>
-<li><strong>날씨 부스트</strong> — {esc(', '.join(w['ko'] for w in weathers) if weathers else '없음')}</li>
-<li><strong>포획 CP</strong> — {f'Lv.20 {fmt_num(cp["l20_min"])}~{fmt_num(cp["l20_max"])} · Lv.25 {fmt_num(cp["l25_min"])}~{fmt_num(cp["l25_max"])}' if cp else '도감 참고'}</li>
+<li><strong>포획 날씨 부스트</strong> — {esc(catch_names)}{' (맥스배틀은 포획 Lv.20 고정)' if boss.get('max') else ' (이 날씨에 잡으면 Lv.25)'}</li>
+<li><strong>공격 날씨 부스트</strong> — {esc(atk_names)} (약점 기술 +20%)</li>
+<li><strong>포획 CP</strong> — {f'Lv.20 {fmt_num(cp["l20_min"])}~{fmt_num(cp["l20_max"])} (날씨 부스트 미적용)' if boss.get('max') else f'Lv.20 {fmt_num(cp["l20_min"])}~{fmt_num(cp["l20_max"])} · Lv.25 {fmt_num(cp["l25_min"])}~{fmt_num(cp["l25_max"])}' if cp else '도감 참고'}</li>
 </ul></div>
 
 <div class="guide-body">
@@ -988,9 +1072,13 @@ def build_boss_page(data, boss, now, build_date, neighbors):
 </section>
 
 <section class="guide-sec" id="raid-weather">
-<h2>날씨 부스트 — {esc(', '.join(w['ko'] for w in weathers) if weathers else '해당 없음')}</h2>
-<p>날씨가 맞으면 약점 기술 위력이 1.2배로 올라가서 같은 파티로도 클리어가 빨라진단다. 반대로 보스의 타입 기술도 같이 세지니, 보스가 강한 기술을 쏟아 내는 날씨라면 탱커를 한 마리 섞자꾸나.</p>
-<div class="weather-row">{weather_chips}</div>
+<h2>날씨 부스트 — 포획 {esc(catch_names)} / 공격 {esc(atk_names)}</h2>
+<p class="wblock">포획 날씨 부스트 — {esc(catch_names)}</p>
+<p>{catch_para}</p>
+<div class="weather-row">{catch_chips}</div>
+<p class="wblock">공격 날씨 부스트 — {esc(atk_names)}</p>
+<p>내 쪽에서는 약점 기술 위력이 1.2배로 올라가서 같은 파티로도 클리어가 빨라진단다. 반대로 보스의 타입 기술도 같이 세지니, 보스가 강한 기술을 쏟아 내는 날씨라면 탱커를 한 마리 섞자꾸나.</p>
+<div class="weather-row">{attack_chips}</div>
 </section>
 
 <section class="guide-sec" id="raid-counters">
@@ -1001,10 +1089,10 @@ def build_boss_page(data, boss, now, build_date, neighbors):
 </section>
 
 <section class="guide-sec" id="raid-cp">
-<h2>포획 CP — Lv.20 · Lv.25</h2>
-<p>{cp_paragraph(data, boss, cp)}</p>
+<h2>포획 CP — {'Lv.20 고정' if boss.get('max') else 'Lv.20 · Lv.25'}</h2>
+<p>{cp_paragraph(data, boss, cp, catch_weathers)}</p>
 {cp_block}
-<p class="fineprint">{stats_txt} 메가·다이맥스 레이드라도 잡히는 건 기본 종이라, 기본 종의 종족값으로 계산한단다.</p></section>
+<p class="fineprint">{stats_txt}{(' ' + form_note) if form_note else ''}</p></section>
 
 <section class="guide-sec" id="raid-tips">
 <h2>레이드 팁</h2>
@@ -1028,7 +1116,7 @@ def build_boss_page(data, boss, now, build_date, neighbors):
     <h2 id="raid-neighbors">같은 시기 레이드 보스</h2>
     <p class="fineprint">같은 기간에 열리는 보스란다. 파티를 한 번에 짜 둘 때 같이 보렴.</p>
     <div class="boss-grid">{neighbors_html}</div>
-    <a class="guide-hub-back" href="/raid/">레이드 보스 33종 전체 보기 →</a>
+    <a class="guide-hub-back" href="/raid/">{raid_total_text()} 전체 보기 →</a>
   </section>
 </main>
 
@@ -1063,7 +1151,7 @@ def build_index_page(data, now, build_date):
     keywords = ('포켓몬고 레이드 보스, 레이드 보스 약점, 포켓몬고 카운터, 레이드 CP, '
                 '전설 레이드 보스 목록, 메가 레이드, 그림자 레이드, 다이맥스 맥스배틀')
     url = SITE + '/raid/'
-    crumb = [('홈', SITE + '/'), ('레이드 보스 33종', url)]
+    crumb = [('홈', SITE + '/'), (raid_total_text(), url)]
     head = build_head(title, desc, keywords, url, crumb, build_date)
 
     item_list = {
@@ -1333,6 +1421,8 @@ def main(argv=None):
     build_date = args.date or now.strftime('%Y-%m-%d')
 
     data = Data()
+    global BOSS_TOTAL
+    BOSS_TOTAL = len(data.bosses)
     pages = {b['id']: build_boss_page(data, b, now, build_date, neighbors_of(data, b))
              for b in data.bosses}
     pages['index'] = build_index_page(data, now, build_date)

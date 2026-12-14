@@ -89,6 +89,14 @@ window.HUB_RAID_TOP = {
     {n:'테라키온', tag:'일반', t:['바위', '격투'], f:'두번차기', fEn:'Double Kick', c:'성스러운칼', cEn:'Sacred Sword', fe:0, ce:1, dps:24.0, eff:1.60, score:65},
     {n:'무한다이노', tag:'일반', t:['독', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'다이맥스포', cEn:'Dynamax Cannon', fe:0, ce:1, dps:22.5, eff:1.00, score:65}
   ],
+  'armored-mewtwo': [
+    {n:'메가팬텀', tag:'메가', t:['고스트', '독'], f:'핥기', fEn:'Lick', c:'섀도볼', cEn:'Shadow Ball', fe:1, ce:0, dps:24.5, eff:1.60, score:100},
+    {n:'메가마기라스', tag:'메가', t:['바위', '악'], f:'물기', fEn:'Bite', c:'세차게휘두르기', cEn:'Brutal Swing', fe:0, ce:0, dps:20.5, eff:1.60, score:99},
+    {n:'그림자 마기라스', tag:'그림자', t:['바위', '악'], f:'물기', fEn:'Bite', c:'세차게휘두르기', cEn:'Brutal Swing', fe:0, ce:0, dps:20.2, eff:1.60, score:86},
+    {n:'루나아라', tag:'일반', t:['에스퍼', '고스트'], f:'섀도클로', fEn:'Shadow Claw', c:'섀도볼', cEn:'Shadow Ball', fe:0, ce:0, dps:17.6, eff:1.60, score:81},
+    {n:'무한다이노', tag:'일반', t:['독', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'다이맥스포', cEn:'Dynamax Cannon', fe:0, ce:1, dps:17.0, eff:1.00, score:79},
+    {n:'다크라이', tag:'일반', t:['악'], f:'바크아웃', fEn:'Snarl', c:'섀도볼', cEn:'Shadow Ball', fe:0, ce:0, dps:18.1, eff:1.60, score:76}
+  ],
   'palkia': [
     {n:'무한다이노', tag:'일반', t:['독', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'다이맥스포', cEn:'Dynamax Cannon', fe:0, ce:1, dps:34.6, eff:1.60, score:100},
     {n:'메가레쿠쟈', tag:'메가', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'와이드브레이커', cEn:'Breaking Swipe', fe:0, ce:1, dps:32.7, eff:1.60, score:93},

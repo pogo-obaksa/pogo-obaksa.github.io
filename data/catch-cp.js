@@ -18,6 +18,8 @@ window.HUB_CATCH_DEX = {
 };
 
 window.HUB_CATCH_STATS = {
+  /* 아머드 뮤츠 — 도감(150)은 기본 뮤츠(300/182/214) 종족값이다 */
+  'armored-mewtwo': { a: 182, d: 278, s: 214, name: '아머드 뮤츠' },
   /* 테오키스 4폼 — 도감(386)은 노말 폼 종족값만 갖고 있다 */
   'deoxys-attack': { a: 414, d: 46, s: 137, name: '테오키스 (어택 폼)' },
   'deoxys-defense': { a: 144, d: 330, s: 137, name: '테오키스 (디펜스 폼)' },

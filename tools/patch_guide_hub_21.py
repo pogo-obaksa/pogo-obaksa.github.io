@@ -48,7 +48,7 @@ new_raid_cards = max_battle_card_end + '''        <a class="guide-card" href="re
         <a class="guide-card" href="weather-boost.html">
           <span class="guide-card-top"><span class="guide-num">21</span><span class="guide-card-emoji" aria-hidden="true">🌦️</span><span class="guide-read">11분</span></span>
           <span class="guide-card-title">날씨 부스트 완벽 가이드 — 오늘 날씨로 무엇이 세지나</span>
-          <span class="guide-card-kicker">여섯 가지 날씨, 부스트 타입, 레이드와 파밍에 쓰는 법</span>
+          <span class="guide-card-kicker">일곱 가지 날씨, 부스트 타입, 레이드와 파밍에 쓰는 법</span>
           <span class="guide-card-summary">게임 속 날씨는 실제 날씨를 따라간단다. 부스트 타입을 알면 오늘 무엇을 잡고 누구를 데려갈지가 정해진단다.</span>
           <span class="guide-card-foot"><span class="guide-tags"><span class="guide-tag">#날씨 부스트</span><span class="guide-tag">#레이드</span><span class="guide-tag">#파밍</span></span><span class="guide-go">읽기 →</span></span>
         </a>
