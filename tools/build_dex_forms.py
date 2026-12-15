@@ -137,6 +137,14 @@ ADD_CHARGED = {
     (889, 'Crowned_shield'): ['거수탄'],
 }
 
+# 진화 조건이 기본 종과 다른 폼 — data/evolutions.js 의 조건을 덮어쓴다.
+#   루가루암은 낮→한낮 · 밤→한밤중 · 황혼은 시간 조건 없음 (암멍이 (황혼)에서 진화)
+EVO_REQ_OVERRIDE = {
+    745: {'c': 50, 'd': 1},        # 기본 종 = 한낮
+    10126: {'c': 50, 'n': 1},      # 루가루암 (한밤중)
+    10152: {'c': 50},              # 루가루암 (황혼)
+}
+
 # 기본 종 카드에 붙는 폼 이름표 — '루가루암 (한낮)'처럼 폼까지 불러 줄 때 쓴다
 DEFAULT_LABEL = {
     351: '노말 모습', 386: '노말폼', 413: '초목도롱', 487: '어나더폼', 492: '랜드폼',
@@ -405,6 +413,7 @@ def main():
     lines.append('   HUB_DEX_MOVES_EXTRA : 도감 기술 사전에 없는 폼 전용기 — HUB_DEX_MOVES 뒤에 이어진다')
     lines.append('   HUB_DEX_FORM_ART : 폼 그림 미러 (기본 CDN 이 막는 폼만)')
     lines.append('   HUB_DEX_FORM_DEFAULT : 기본 종 카드에 붙는 폼 이름표 (745 → 한낮)')
+    lines.append('   HUB_DEX_FORM_EVO : 기본 종과 진화 조건이 다른 폼의 조건 (루가루암 황혼 등)')
     lines.append('   ========================================================= */')
     lines.append('')
     lines.append('window.HUB_DEX_MOVES_EXTRA = %s;' % js(extra_moves))
@@ -416,6 +425,9 @@ def main():
     lines.append(',\n'.join(js(e) for e in out))
     lines.append('];')
     lines.append('')
+    if EVO_REQ_OVERRIDE:
+        lines.append('window.HUB_DEX_FORM_EVO = %s;' % js({str(k): v for k, v in sorted(EVO_REQ_OVERRIDE.items())}))
+        lines.append('')
     lines.append('window.HUB_DEX_FORM_DEFAULT = %s;' % js({str(k): v for k, v in sorted(DEFAULT_LABEL.items())}))
     text = '\n'.join(lines) + '\n'
     with open(OUT, 'w', encoding='utf-8') as f:

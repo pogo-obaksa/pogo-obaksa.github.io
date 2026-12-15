@@ -4991,6 +4991,7 @@
     var levels = evoLevels(id);
     if (!levels) return '<h4 class="dex-h">진화 과정</h4><p class="dex-none">진화하지 않는 포켓몬이란다.</p>';
     var reqMap = window.HUB_EVO_REQ || {};
+    var formReq = window.HUB_DEX_FORM_EVO || {};
     var CARD = 92, GAP = 7, ARROW = 18;
     /* 카드를 가로로 늘어놓았을 때 시트 폭을 넘으면 단계를 위→아래로 쌓는다 */
     var bodyEl = document.getElementById('dex-sheet-body');
@@ -5008,7 +5009,8 @@
         var p = dexById(pid);
         if (!p) return '';
         var cur = pid === id;
-        var req = evoReqText(reqMap[pid]) || '기본 단계';
+        /* 폼은 진화 조건을 폼 표 → 기본 종 순서로 찾는다 (루가루암 황혼 = 사탕 50, 시간 조건 없음) */
+        var req = evoReqText(formReq[pid] || reqMap[pid] || (p.b ? reqMap[p.b] : null)) || '기본 단계';
         return '<button class="evo-card' + (cur ? ' is-current' : '') + '" type="button" data-evo-id="' + pid + '"' +
             (cur ? ' aria-current="true"' : '') + ' aria-label="' + dexLabel(p) + ' 상세로 보기">' +
             '<span class="evo-thumb"><img src="' + dexArt(pid) + '" alt="" loading="lazy" ' +
