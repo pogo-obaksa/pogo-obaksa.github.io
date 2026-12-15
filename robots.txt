@@ -5,8 +5,7 @@ Allow: /
 # 운영 주소: https://pogo-obaksa.github.io/
 Sitemap: https://pogo-obaksa.github.io/sitemap.xml
 
-# 같은 도메인에 올려 둔 다른 주제 프로젝트 페이지 — 검색 수집·노출에서 제외한다.
-# (파일은 지우지 않고 그대로 둔다. 애드센스 승인 뒤 필요하면 이 줄만 지우면 다시 열린다.)
+# 같은 도메인에 올려 둔 별도 웹 도구 경로 — 검색 수집 제외
 Disallow: /bongtu/
 Disallow: /phonetool/
 Disallow: /promptlab/

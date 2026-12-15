@@ -388,6 +388,8 @@ main{
 
 /* ─────────── 제휴 배너 (쿠팡 파트너스 · 겜스고) ─────────── */
 .promo-slot{max-width:760px;margin:18px auto;}
+/* 배너가 꺼져 있거나 자리가 비어 있으면 여백·빈 박스까지 남기지 않는다 */
+.promo-slot:empty{display:none;}
 .promo{
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;
   padding:13px 14px;border-radius:var(--radius);background:#FFFFFF;

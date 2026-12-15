@@ -773,6 +773,7 @@ def page_html(g):
     <a href="/privacy.html">개인정보처리방침</a>
     <a href="/terms.html">이용약관</a>
     <a href="/disclaimer.html">면책조항</a>
+    <a href="/contact.html">문의</a>
     <a href="/guide/">공략 %(total)d편</a>
     <a href="/about.html">소개</a>
     <a href="/">홈</a>

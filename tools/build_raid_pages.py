@@ -665,6 +665,7 @@ def site_footer():
     <a href="/privacy.html">개인정보처리방침</a>
     <a href="/terms.html">이용약관</a>
     <a href="/disclaimer.html">면책조항</a>
+    <a href="/contact.html">문의</a>
   </nav>
   <p class="footer-legal">
     본 사이트는 팬이 만든 비공식 정보 도구다. Pokémon 및 Pokémon GO 관련 상표·콘텐츠의 권리는
