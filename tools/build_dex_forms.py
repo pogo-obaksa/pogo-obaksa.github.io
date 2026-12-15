@@ -518,9 +518,24 @@ def main():
         print('· 한국어 이름을 못 붙인 기술:', sorted(set(missing)))
 
     if args.check:
-        cur = read_literal(open(OUT, encoding='utf-8').read(), 'HUB_DEX_FORMS')
+        text = open(OUT, encoding='utf-8').read()
+        cur = read_literal(text, 'HUB_DEX_FORMS')
         same = json.loads(json.dumps(cur, ensure_ascii=False)) == json.loads(json.dumps(out, ensure_ascii=False))
         print('· 폼 목록', '같습니다.' if same else '다릅니다 — 다시 만들어 주세요.')
+        want_aux = {
+            'HUB_DEX_FORM_EVO': {str(k): v for k, v in sorted(EVO_REQ_OVERRIDE.items())},
+            'HUB_DEX_FORM_CHAIN': {str(k): v for k, v in sorted(FORM_CHAIN.items())},
+            'HUB_DEX_FORM_NOTE': {str(k): v for k, v in sorted(FORM_NOTE.items())},
+            'HUB_DEX_FORM_DEFAULT': {str(k): v for k, v in sorted(DEFAULT_LABEL.items())},
+        }
+        for name, want in want_aux.items():
+            try:
+                got = read_literal(text, name)
+            except Exception:  # noqa: BLE001
+                got = None
+            ok = json.loads(json.dumps(got, ensure_ascii=False)) == json.loads(json.dumps(want, ensure_ascii=False))
+            print('·', name, '같습니다.' if ok else '다릅니다 — 다시 만들어 주세요.')
+            same = same and ok
         return
     if args.verify_art:
         bad = []
