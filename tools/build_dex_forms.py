@@ -143,6 +143,121 @@ EVO_REQ_OVERRIDE = {
     745: {'c': 50, 'd': 1},        # 기본 종 = 한낮
     10126: {'c': 50, 'n': 1},      # 루가루암 (한밤중)
     10152: {'c': 50},              # 루가루암 (황혼)
+    # 이벤트 때만 진화하는 폼 (포켓몬고) — 카드에 '이벤트 한정'을 붙인다
+    10114: {'c': 50, 'ev': 1},     # 알로라 나시 (아라리에서)
+    10115: {'c': 50, 'ev': 1},     # 알로라 텅구리 (탕구리에서)
+    10167: {'c': 50, 'ev': 1},     # 가라르 또도가스 (또가스에서)
+}
+
+# ── 폼별 진화 계열 ───────────────────────────────────────────────
+# data/evolutions.js 의 계열은 도감번호 단위라, 같은 번호를 쓰는 지역 폼끼리 진화체가
+# 섞인다(가라르 나옹 → 관동 페르시온, 알로라 나옹 → 나이킹). 폼이 갈리는 계열만
+# 포켓몬고 실제 진화 경로를 노드(기본 종 번호 · 폼 그림 번호)로 직접 적어 덮어쓴다.
+#   출처: pokemondb.net/go/evolution 진화표 · pokemon.gameinfo.io 폼별 Evolution
+#   · 한 단계에 여럿이면 갈래 카드로 나란히 그린다 (루가루암 한낮·한밤중·황혼)
+#   · 진화로 얻을 수 없는 폼(알로라 라이츄·히스이 블래범 등)은 계열을 적지 않고
+#     FORM_NOTE 에 이유를 적는다
+FORM_CHAIN = {}
+
+
+def form_line(*stages, viewers=None):
+    """진화 계열 하나 — 계열에 나오는 노드는 모두 이 계열을 본다(views 로 덮어쓸 수 있다)."""
+    nodes = [n for st in stages for n in st]
+    for v in (viewers if viewers is not None else nodes):
+        FORM_CHAIN[v] = [list(st) for st in stages]
+
+
+# 꼬렛·모래두지·식스테일·디그다·꼬마돌·포니타·야돈·질퍽이·찌리리공 — 지역 폼이 그대로 이어진다
+form_line([19], [20]); form_line([10091], [10092])
+form_line([27], [28]); form_line([10101], [10102])
+form_line([37], [38]); form_line([10103], [10104])
+form_line([50], [51]); form_line([10105], [10106])
+form_line([74], [75], [76]); form_line([10109], [10110], [10111])
+form_line([77], [78]); form_line([10162], [10163])
+form_line([79], [80, 199]); form_line([10164], [10165, 10172])
+form_line([88], [89]); form_line([10112], [10113])
+form_line([100], [101]); form_line([10231], [10232])
+
+# 나옹 — 관동·알로라·가라르가 각자 진화체로만 이어진다
+form_line([52], [53])          # 관동 나옹 → 페르시온
+form_line([10107], [10108])    # 알로라 나옹 → 알로라 페르시온
+form_line([10161], [863])      # 가라르 나옹 → 나이킹만
+
+# 파오리 — 관동 파오리는 진화하지 않는다
+form_line([83])
+form_line([10166], [865])      # 가라르 파오리 → 창파나이트
+
+# 마임맨 — 흉내내는 관동 마임맨으로만, 가라르 마임맨 → 마임꽁꽁
+form_line([439], [122])
+form_line([10168], [866])
+
+# 아라리·탕구리·또가스 — 알로라 나시·알로라 텅구리·가라르 또도가스는 이벤트 때만 진화한다
+# (기본 종 카드는 그 폼을 섞지 않고, 폼 카드에서만 이벤트 진화를 보여 준다)
+form_line([102], [103])
+form_line([104], [105])
+form_line([109], [110])
+form_line([102], [10114], viewers=[10114])
+form_line([104], [10115], viewers=[10115])
+form_line([109], [10167], viewers=[10167])
+
+# 우파 — 성도 우파 → 누오 / 팔데아 우파 → 토오
+form_line([194], [195])
+form_line([10253], [980])
+
+# 침바루 — 성도 침바루는 진화하지 않는다
+form_line([211])
+form_line([10234], [904])
+
+# 포푸니 — 성도 → 포푸니라 / 히스이 → 포푸니크
+form_line([215], [461])
+form_line([10235], [903])
+
+# 코산호 — 성도 코산호는 진화하지 않는다
+form_line([222])
+form_line([10173], [864])
+
+# 지그제구리 — 호연은 직구리에서 끝, 가라르만 가로막구리까지
+form_line([263], [264])
+form_line([10174], [10175], [862])
+
+# 달막화 — 가라르 달막화는 가라르 불비달마로 (달마모드는 모습 전환)
+form_line([554], [10017], viewers=[10017])
+form_line([10176], [10177])
+form_line([10176], [10178])
+
+# 데스마스 — 성도 → 데스니칸 / 가라르 → 데스판
+form_line([562], [563])
+form_line([10179], [867])
+
+# 조로아·미끄네일 — 히스이 폼끼리만 잇는다 (미끄네일 히스이는 미끄메라에서 오지 않는다)
+form_line([10238], [10239])
+form_line([10241], [10242])
+
+# 도롱마담 — 도롱충이의 모습별 진화
+form_line([412], [10004], viewers=[10004])
+form_line([412], [10005], viewers=[10005])
+
+# 킬가르도 — 블레이드폼도 쌍검킬에서
+form_line([679], [680], [10026], viewers=[10026])
+
+# 암멍이 — 기본 암멍이는 세 갈래, 황혼 암멍이는 루가루암 (황혼)으로만
+form_line([744], [745, 10126, 10152], viewers=[744, 745])
+form_line([744], [10126], viewers=[10126])
+form_line([10151], [10152], viewers=[10151, 10152])
+
+# 치고마 — 우라오스 일격·연격 두 갈래
+form_line([891], [892, 10191], viewers=[891])
+form_line([891], [10191], viewers=[10191])
+
+# 진화로 얻을 수 없는 지역 폼 — 계열 대신 이유를 적는다
+FORM_NOTE = {
+    10100: '진화로는 얻을 수 없는 폼이란다. 레이드나 이벤트에서 만난단다.',   # 알로라 라이츄
+    10233: '진화로는 얻을 수 없는 폼이란다. 레이드나 이벤트에서 만난단다.',   # 히스이 블레이범
+    10236: '진화로는 얻을 수 없는 폼이란다. 레이드나 이벤트에서 만난단다.',   # 히스이 대검귀
+    10237: '진화로는 얻을 수 없는 폼이란다. 레이드나 이벤트에서 만난단다.',   # 히스이 드레디어
+    10240: '진화로는 얻을 수 없는 폼이란다. 레이드나 이벤트에서 만난단다.',   # 히스이 워글
+    10243: '진화로는 얻을 수 없는 폼이란다. 레이드나 이벤트에서 만난단다.',   # 히스이 크레베이스
+    10244: '진화로는 얻을 수 없는 폼이란다. 레이드나 이벤트에서 만난단다.',   # 히스이 모크나이퍼
 }
 
 # 기본 종 카드에 붙는 폼 이름표 — '루가루암 (한낮)'처럼 폼까지 불러 줄 때 쓴다
@@ -375,6 +490,25 @@ def main():
     # 진화: 같은 폼 종류가 계열 안에 있으면 그 폼으로 잇는다 (암멍이 (황혼) → 루가루암 (황혼))
     out.sort(key=lambda x: (x['b'], x['id']))
 
+    # 폼별 진화 계열 검사 — 노드가 도감(기본 종·폼)에 있는지, 진화 설명이 폼에 붙었는지
+    form_ids = {e['id'] for e in out}
+    known = set(by_id) | form_ids
+    for viewer, stages in FORM_CHAIN.items():
+        if viewer not in known:
+            raise SystemExit('진화 계열의 기준이 도감에 없습니다: %s' % viewer)
+        for stage in stages:
+            if not stage:
+                raise SystemExit('진화 단계가 비었습니다: %s' % viewer)
+            for node in stage:
+                if node not in known:
+                    raise SystemExit('진화 계열의 진화체가 도감에 없습니다: %s → %s' % (viewer, node))
+    for node in FORM_NOTE:
+        if node not in form_ids:
+            raise SystemExit('진화 설명을 붙인 폼이 없습니다: %s' % node)
+    for node in EVO_REQ_OVERRIDE:
+        if node not in known:
+            raise SystemExit('진화 조건을 붙인 노드가 도감에 없습니다: %s' % node)
+
     if args.list:
         for e in out:
             print('%-4s %-6s %s' % (e['b'], e['id'], e['n']))
@@ -386,7 +520,7 @@ def main():
     if args.check:
         cur = read_literal(open(OUT, encoding='utf-8').read(), 'HUB_DEX_FORMS')
         same = json.loads(json.dumps(cur, ensure_ascii=False)) == json.loads(json.dumps(out, ensure_ascii=False))
-        print('·', '같습니다.' if same else '다릅니다 — 다시 만들어 주세요.')
+        print('· 폼 목록', '같습니다.' if same else '다릅니다 — 다시 만들어 주세요.')
         return
     if args.verify_art:
         bad = []
@@ -421,6 +555,9 @@ def main():
     lines.append('   HUB_DEX_FORM_ART : 폼 그림 미러 (기본 CDN 이 막는 폼만)')
     lines.append('   HUB_DEX_FORM_DEFAULT : 기본 종 카드에 붙는 폼 이름표 (745 → 한낮)')
     lines.append('   HUB_DEX_FORM_EVO : 기본 종과 진화 조건이 다른 폼의 조건 (루가루암 황혼 등)')
+    lines.append('   HUB_DEX_FORM_CHAIN : 폼이 갈리는 계열의 진화 단계 — 노드(기본 종 번호·폼 그림 번호)')
+    lines.append('                        배열. 이 계열이 있으면 도감번호 계열 대신 이것을 그린다')
+    lines.append('   HUB_DEX_FORM_NOTE : 진화로 얻을 수 없는 폼의 설명 (알로라 라이츄·히스이 블래범 등)')
     lines.append('   ========================================================= */')
     lines.append('')
     lines.append('window.HUB_DEX_MOVES_EXTRA = %s;' % js(extra_moves))
@@ -436,6 +573,12 @@ def main():
         lines.append('window.HUB_DEX_FORM_EVO = %s;' % js({str(k): v for k, v in sorted(EVO_REQ_OVERRIDE.items())}))
         lines.append('')
     lines.append('window.HUB_DEX_FORM_DEFAULT = %s;' % js({str(k): v for k, v in sorted(DEFAULT_LABEL.items())}))
+    lines.append('')
+    if FORM_CHAIN:
+        lines.append('window.HUB_DEX_FORM_CHAIN = %s;' % js({str(k): v for k, v in sorted(FORM_CHAIN.items())}))
+        lines.append('')
+    if FORM_NOTE:
+        lines.append('window.HUB_DEX_FORM_NOTE = %s;' % js({str(k): v for k, v in sorted(FORM_NOTE.items())}))
     text = '\n'.join(lines) + '\n'
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(text)

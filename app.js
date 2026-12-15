@@ -4922,6 +4922,7 @@
     if (r.n) t.push('밤');
     if (r.u) t.push('거꾸로');
     if (r.t) t.push('교환하면 사탕 0');
+    if (r.ev) t.push('이벤트 한정');
     return t.join(' · ');
   }
 
@@ -4959,6 +4960,13 @@
      · 폼이면 같은 폼 종류로 계열을 잇는다 (암멍이 (황혼) → 루가루암 (황혼))
      · 기본 종에서 보면 진화 갈래가 갈리는 폼(루가루암 한낮·한밤중·황혼)을 같은 단계에 늘어놓는다 */
   function evoLevels(id) {
+    /* 폼이 갈리는 계열 — data/pokedex-forms.js 의 HUB_DEX_FORM_CHAIN 이 있으면 그것을 그린다.
+       도감번호 계열은 같은 번호를 쓰는 지역 폼끼리 진화체가 섞여서(가라르 나옹 → 관동 페르시온)
+       폼 단위로 적어 둔 계열을 먼저 본다. 진화로 얻을 수 없는 폼(HUB_DEX_FORM_NOTE)은
+       도감번호 계열을 따라가지 않는다. */
+    if ((window.HUB_DEX_FORM_NOTE || {})[String(id)]) return null;
+    var formChain = (window.HUB_DEX_FORM_CHAIN || {})[String(id)];
+    if (formChain) return formChain.length > 1 ? formChain : null;
     var rootMap = window.HUB_EVO_ROOT || {};
     var parentMap = window.HUB_EVO_PARENT || {};
     var mon = dexById(Number(id));
@@ -5024,7 +5032,11 @@
 
   function evoSectionHTML(id) {
     var levels = evoLevels(id);
-    if (!levels) return '<h4 class="dex-h">진화 과정</h4><p class="dex-none">진화하지 않는 포켓몬이란다.</p>';
+    if (!levels) {
+      /* 진화로 얻을 수 없는 지역 폼(알로라 라이츄·히스이 블래범)은 이유를 적어 준다 */
+      var why = (window.HUB_DEX_FORM_NOTE || {})[String(id)] || '진화하지 않는 포켓몬이란다.';
+      return '<h4 class="dex-h">진화 과정</h4><p class="dex-none">' + why + '</p>';
+    }
     var reqMap = window.HUB_EVO_REQ || {};
     var formReq = window.HUB_DEX_FORM_EVO || {};
     var CARD = 92, GAP = 7, ARROW = 18;
