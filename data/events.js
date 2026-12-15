@@ -1,6 +1,6 @@
 /* =========================================================
    오박사의 포켓몬 백과사전 — 일정 데이터 (한국 시간 KST 기준)
-   기준 확인일: 2026-12-15 (leekduck.com/events/ 및 각 이벤트 상세 페이지 대조)
+   기준 확인일: 2026-12-16 (leekduck.com/events/ 및 각 이벤트 상세 페이지 대조)
    - 모든 시각은 한국 표준시(+09:00) 고정값입니다. 기기 시간대와 무관하게 동작합니다.
    - desc·tip 은 사이트 말투와 같이 태초마을 오박사 말투(~단다·~란다·~구나·~하렴·~보렴·~자꾸나)로 쓴다.
      일반 반말(~야·~어·~나와·~사라져·~올라가·~열려)과 존댓말·'~다네'는 쓰지 않는다.
@@ -813,7 +813,7 @@
       ]
     }),
 
-    // ── 2027년 1~2월 (2026-12-15 04:05 KST leekduck.com/events/ 및 공식 공지 대조) ──────
+    // ── 2027년 1~2월 (2026-12-16 04:05 KST leekduck.com/events/ 및 공식 공지 대조) ──────
     E('jan-cd-classic-2027', '나무지기 커뮤니티 데이 클래식', '2027-01-02T14:00:00+09:00', '2027-01-02T17:00:00+09:00', 'community', {
       badge: '커뮤니티 데이', emoji: '🌿', pokemonId: 252, priority: 70,
       tags: ['나무지기', '하드플랜트', 'XP 3배', '루어 21시까지'],
@@ -831,11 +831,80 @@
       ],
       source: 'https://leekduck.com/events/january-communitydayclassic2027/'
     }),
+    E('max-monday-roggenrola', '다이맥스 단굴 맥스 먼데이', '2027-01-04T06:00:00+09:00', '2027-01-04T21:00:00+09:00', 'max', {
+      badge: '맥스 먼데이', pokemonId: 524, priority: 45,
+      desc: '1/4 맥스 먼데이 메인은 단굴(바위)이란다.\n06:00~21:00 파워스팟이 평소보다 자주 새로고침되고 많이 열린단다.',
+      tip: '단굴은 1/4~1/10 주간 맥스배틀에도 나올 수 있구나.\n물·풀·격투·땅·강철 맥스무브로 맞서 보렴.',
+      featuredMons: [
+        { dex: 524, name: '단굴', role: '다이맥스 맥스배틀' }
+      ],
+      bonuses: ['06:00~21:00 파워스팟 추가 출현·빠른 갱신'],
+      source: 'https://leekduck.com/events/max-mondays-2027-01-04/'
+    }),
+    E('winter-marathon-2027', '윈터 마라톤: 워밍업', '2027-01-05T10:00:00+09:00', '2027-01-11T20:00:00+09:00', 'event', {
+      badge: '메인 이벤트', icon: 'calendar', priority: 60,
+      desc: '1/5 10:00 ~ 1/11 20:00, 새해 첫 주를 여는 「윈터 마라톤: 워밍업」 이벤트가 열린단다.\n등장 포켓몬과 세부 보너스는 아직 공지 전이구나.',
+      tip: '날짜와 시각만 먼저 잡혀 있는 상태란다.\n공식 공지가 나오면 바로 채워 넣자꾸나.',
+      source: 'https://leekduck.com/events/winter-marathon-warming-up-2027/'
+    }),
+    E('shadow-palkia-jan2027', '그림자 펄기아 그림자 레이드', '2027-01-06T06:00:00+09:00', '2027-02-02T22:00:00+09:00', 'raid', {
+      badge: '그림자 5성', pokemonId: 484, priority: 68, boss: 'palkia',
+      tags: ['물·드래곤', '정화 크리스탈'],
+      desc: '1/6 06:00 ~ 2/2 22:00, 그림자 펄기아가 5성 그림자 레이드에 나온단다.\n물·드래곤이라 드래곤과 페어리가 1.6배 약점이구나.',
+      tip: '그림자 레이드 보스는 체력이 깎이면 폭주하니 정화 크리스탈을 챙겨 가렴.\n이번 기간 공지에는 이로치 표기가 아직 없구나.',
+      featuredMons: [
+        { dex: 484, name: '펄기아 (그림자)', role: '5성 그림자 레이드 보스' }
+      ],
+      tabLink: { href: 'raid/palkia.html', label: '펄기아 보스 공략' },
+      source: 'https://leekduck.com/events/shadow-palkia-in-shadow-raids-january-2027/'
+    }),
+    E('mega-latios-jan2027', '메가라티오스 메가 레이드', '2027-01-06T06:00:00+09:00', '2027-01-12T22:00:00+09:00', 'raid', {
+      badge: '메가 레이드', pokemonId: 10063, priority: 52, boss: 'latios',
+      desc: '메가라티오스가 1/6 06:00 ~ 1/12 22:00 메가 레이드에 나온단다.\n드래곤·에스퍼 조합이라 얼음·드래곤·고스트·악·페어리·벌레가 약점이구나.',
+      tip: '1/6 18:00~19:00에는 메가라티오스 레이드 아워도 열린단다.\n메가 전설 레이드라 난도가 높으니 인원을 넉넉히 모아 들어가렴.',
+      featuredMons: [
+        { dex: 10063, name: '메가라티오스', shiny: true, role: '메가 레이드 보스' },
+        { dex: 381, name: '라티오스', shiny: true, role: '레이드 포획 · 이로치 가능' }
+      ],
+      bonuses: ['1/6 18:00~19:00 · 메가라티오스 레이드 아워'],
+      tabLink: { href: 'raid/latios.html', label: '라티오스 보스 공략' },
+      source: 'https://leekduck.com/events/mega-latios-in-mega-raids-january-2027/'
+    }),
+    E('mega-latios-raid-hour', '메가라티오스 레이드 아워', '2027-01-06T18:00:00+09:00', '2027-01-06T19:00:00+09:00', 'raid', {
+      badge: '레이드 아워', pokemonId: 10063, priority: 72, boss: 'latios',
+      desc: '1/6 18:00~19:00 체육관마다 메가라티오스가 몰려온단다.\n메가 에너지를 한 번에 모으기 좋은 시간이구나.',
+      tip: '일반 메가 레이드보다 단단하니 화력 좋은 드래곤·얼음·악 딜러를 앞세우렴.',
+      featuredMons: [
+        { dex: 10063, name: '메가라티오스', shiny: true, role: '레이드 아워 보스' }
+      ],
+      tabLink: { href: 'raid/latios.html', label: '라티오스 보스 공략' },
+      source: 'https://leekduck.com/events/raidhour20270106/'
+    }),
+    E('machop-spotlight-jan07', '알통몬 스포트라이트 아워 (박사 전송 사탕 2배)', '2027-01-07T18:00:00+09:00', '2027-01-07T19:00:00+09:00', 'spotlight', {
+      badge: '스포트라이트', pokemonId: 66, priority: 54,
+      desc: '1/7 18:00~19:00 알통몬이 쏟아지고, 박사에게 보낼 때 사탕이 2배로 들어온단다.\n박스 정리하기 딱 좋은 한 시간이구나.',
+      tip: '잡기 사탕이 아니라 전송 사탕 2배니 묵혀 둔 전설·커뮤니티 데이 잉여 개체를 이때 보내렴.',
+      featuredMons: [
+        { dex: 66, name: '알통몬', role: '대량 발생' }
+      ],
+      bonuses: ['박사 전송 사탕 2배'],
+      source: 'https://leekduck.com/events/pokemonspotlighthour2027-01-07/'
+    }),
     E('super-mega-raid-day-jan09', '슈퍼 메가 레이드 데이 (1월 9일)', '2027-01-09T14:00:00+09:00', '2027-01-09T17:00:00+09:00', 'raid', {
       badge: '슈퍼 메가 레이드 데이', icon: 'raid', priority: 72,
       desc: '1/9 14:00~17:00, 슈퍼 메가 레이드 데이가 열린단다.\n어떤 메가 포켓몬이 몰려오는지는 아직 감춰져 있구나.',
       tip: '이날만 열리는 메가 보스들이니, 메가 에너지를 모아 둘 포켓몬을 미리 정해 두렴.',
       source: 'https://leekduck.com/events/super-mega-raid-day-january-2027/'
+    }),
+    E('max-monday-slowpoke', '다이맥스 야돈 맥스 먼데이', '2027-01-11T06:00:00+09:00', '2027-01-11T21:00:00+09:00', 'max', {
+      badge: '맥스 먼데이', pokemonId: 79, priority: 45,
+      desc: '1/11 맥스 먼데이 메인은 야돈(물·에스퍼)이란다.\n06:00~21:00 파워스팟이 평소보다 자주 새로고침되고 많이 열린단다.',
+      tip: '야돈은 1/11~1/17 주간 맥스배틀에도 나올 수 있구나.\n전기·풀·벌레·고스트·악 맥스무브로 맞서 보렴.',
+      featuredMons: [
+        { dex: 79, name: '야돈', role: '다이맥스 맥스배틀' }
+      ],
+      bonuses: ['06:00~21:00 파워스팟 추가 출현·빠른 갱신'],
+      source: 'https://leekduck.com/events/max-mondays-2027-01-11/'
     }),
     E('choose-your-path-jan12', 'Choose Your Path (1월 12일 · 탐험·포획·배틀)', '2027-01-12T10:00:00+09:00', '2027-01-18T20:00:00+09:00', 'event', {
       badge: '타임드 리서치', icon: 'calendar', priority: 35,
@@ -843,11 +912,118 @@
       tip: '갈래별 보너스는 아직 공지되지 않았단다.\n받은 시점 기준으로 만료되니 1/18 20:00 전에 다 깨 두렴.',
       source: 'https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-12/'
     }),
-    E('jan-community-day-2027', '1월 커뮤니티 데이 2027', '2027-01-16T14:00:00+09:00', '2027-01-16T17:00:00+09:00', 'community', {
-      badge: '커뮤니티 데이', icon: 'party', priority: 78,
-      desc: '1/16 14:00~17:00, 2027년 첫 커뮤니티 데이가 열린단다.\n대상 포켓몬과 보너스는 아직 「기다려 달라」는 말만 있구나.',
-      tip: '대상이 발표되면 사탕과 기술머신을 미리 준비해 두렴.\n그날 세 시간은 볼과 사탕 칸을 비워 두는 게 좋단다.',
+    E('mega-latias-jan2027', '메가라티아스 메가 레이드', '2027-01-13T06:00:00+09:00', '2027-01-19T22:00:00+09:00', 'raid', {
+      badge: '메가 레이드', pokemonId: 10062, priority: 52, boss: 'latias',
+      desc: '메가라티아스가 1/13 06:00 ~ 1/19 22:00 메가 레이드에 나온단다.\n방어가 단단한 드래곤·에스퍼 보스라 인원을 넉넉히 모아 도전하렴.',
+      tip: '1/13 18:00~19:00에는 메가라티아스 레이드 아워도 열린단다.\n라티오스보다 체력이 오래 버티니 파티를 꽉 채워 들어가렴.',
+      featuredMons: [
+        { dex: 10062, name: '메가라티아스', shiny: true, role: '메가 레이드 보스' },
+        { dex: 380, name: '라티아스', shiny: true, role: '레이드 포획 · 이로치 가능' }
+      ],
+      bonuses: ['1/13 18:00~19:00 · 메가라티아스 레이드 아워'],
+      tabLink: { href: 'raid/latias.html', label: '라티아스 보스 공략' },
+      source: 'https://leekduck.com/events/mega-latias-in-mega-raids-january-2027/'
+    }),
+    E('mega-latias-raid-hour', '메가라티아스 레이드 아워', '2027-01-13T18:00:00+09:00', '2027-01-13T19:00:00+09:00', 'raid', {
+      badge: '레이드 아워', pokemonId: 10062, priority: 72, boss: 'latias',
+      desc: '1/13 18:00~19:00 체육관마다 메가라티아스가 몰려온단다.\n방어력이 높으니 인원이 모이는 번화가 체육관을 노려 보렴.',
+      tip: '드래곤·얼음·악·고스트 딜러를 미리 편성해 두렴.',
+      featuredMons: [
+        { dex: 10062, name: '메가라티아스', shiny: true, role: '레이드 아워 보스' }
+      ],
+      tabLink: { href: 'raid/latias.html', label: '라티아스 보스 공략' },
+      source: 'https://leekduck.com/events/raidhour20270113/'
+    }),
+    E('shroomish-spotlight-jan14', '버섯꼬 스포트라이트 아워 (별의모래 2배)', '2027-01-14T18:00:00+09:00', '2027-01-14T19:00:00+09:00', 'spotlight', {
+      badge: '스포트라이트', pokemonId: 285, priority: 64,
+      desc: '1/14 18:00~19:00 버섯꼬가 대량 발생하고, 잡을 때마다 별의모래가 2배로 들어온단다.\n버섯꼬 자체가 기본 별의모래가 500인 포켓몬이라 효율이 엄청나구나.',
+      tip: '기본 별의모래 500 × 2배 = 마리당 1,000, 별의조각까지 켜면 마리당 1,500이란다.\n별의모래 파밍용으로 절대 놓치지 말아야 할 한 시간이구나.',
+      featuredMons: [
+        { dex: 285, name: '버섯꼬', role: '대량 발생 · 기본 별모래 500' }
+      ],
+      bonuses: ['잡기 별의모래 2배 (마리당 기본 1,000 · 별의조각 시 1,500)'],
+      source: 'https://leekduck.com/events/pokemonspotlighthour2027-01-14/'
+    }),
+    E('jan-community-day-2027', '카르본 커뮤니티 데이', '2027-01-16T14:00:00+09:00', '2027-01-16T17:00:00+09:00', 'community', {
+      badge: '커뮤니티 데이', emoji: '🔥', pokemonId: 935, priority: 84,
+      tags: ['카르본', '전용기 2종', '별모래 3배', '진화 조건 완화'],
+      desc: '1/16 14:00~17:00, 2027년 1월 커뮤니티 데이 주인공으로 카르본이 찾아온단다.\n14:00~21:00에 진화시키면 카디나르마는 아머캐논, 파라블레이즈는 원념의칼을 배운단다.\n같은 시간 동안 파트너로 두고 에스퍼 3마리(카디나르마) 또는 고스트 3마리(파라블레이즈)만 이기면 진화 조건도 풀리는구나.',
+      tip: '원래는 각 타입 30마리씩 이겨야 진화하는데 21:00까지 단 3마리로 줄어드니 꼭 이날 진화시키렴.\n14:00~21:00 일반 루어모듈에서도 카르본이 많이 나오고 이로치·스페셜 배경을 노릴 수 있단다.\n잡기 별의모래 3배와 사탕 2배까지 붙으니 별의조각과 파인열매를 챙겨 두렴.',
+      featuredMons: [
+        { dex: 935, name: '카르본', shiny: true, role: '대량 발생 · 스페셜 배경' },
+        { dex: 936, name: '카디나르마', shiny: true, role: '진화 · 전용기 아머캐논' },
+        { dex: 937, name: '파라블레이즈', shiny: true, role: '진화 · 전용기 원념의칼' }
+      ],
+      bonuses: [
+        '포획 별의모래 3배 · 포획 사탕 2배 · Lv.31+ 사탕XL 확률 2배',
+        '14:00~21:00 진화 조건 완화 (에스퍼/고스트 각 3승) 및 전용기 습득',
+        '향로 3시간 · 루어 1시간 (14:00~21:00 일반 루어 카르본 대량 출현)',
+        '14:00~21:00 특별 교환 +1회(최대 2회) · 교환 별의모래 50% 할인',
+        'GO 스냅샷 서프라이즈 · 한정 필드 리서치'
+      ],
       source: 'https://leekduck.com/events/january-communityday2027/'
+    }),
+    E('max-monday-mareanie', '다이맥스 시마사리 맥스 먼데이', '2027-01-18T06:00:00+09:00', '2027-01-18T21:00:00+09:00', 'max', {
+      badge: '맥스 먼데이', pokemonId: 747, priority: 45,
+      desc: '1/18 맥스 먼데이 메인은 시마사리(독·물)란다.\n06:00~21:00 파워스팟이 평소보다 자주 새로고침되고 많이 열린단다.',
+      tip: '시마사리는 1/18~1/24 주간 맥스배틀에도 나올 수 있구나.\n전기·땅·에스퍼 맥스무브로 맞서 보렴.',
+      featuredMons: [
+        { dex: 747, name: '시마사리', role: '다이맥스 맥스배틀' }
+      ],
+      bonuses: ['06:00~21:00 파워스팟 추가 출현·빠른 갱신'],
+      source: 'https://leekduck.com/events/max-mondays-2027-01-18/'
+    }),
+    E('gone-fishing-2027', 'Gone Fishing 이벤트', '2027-01-19T10:00:00+09:00', '2027-01-25T20:00:00+09:00', 'event', {
+      badge: '메인 이벤트', icon: 'calendar', priority: 58,
+      desc: '1/19 10:00 ~ 1/25 20:00, 물 포켓몬과 낚시 테마의 「Gone Fishing」 이벤트가 열린단다.\n등장 포켓몬과 세부 보너스는 아직 공지 전이구나.',
+      tip: '기간만 먼저 잡혀 있는 상태란다.\n공식 공지가 나오면 바로 채워 넣자꾸나.',
+      source: 'https://leekduck.com/events/gone-fishing-2027/'
+    }),
+    E('raikou-entei-suicune-jan2027', '라이코·앤테이·스이쿤 5성 레이드', '2027-01-20T06:00:00+09:00', '2027-01-26T22:00:00+09:00', 'raid', {
+      badge: '5성 레이드', pokemonId: 243, priority: 64,
+      tags: ['성도 전설 3종', '이로치 가능'],
+      desc: '1/20 06:00 ~ 1/26 22:00, 성도 지방의 전설 라이코·앤테이·스이쿤이 5성 레이드에 나온단다.\n전기(땅 약점)·불꽃(물·땅·바위 약점)·물(전기·풀 약점) 세 마리가 번갈아 뜨는구나.',
+      tip: '1/20 18:00~19:00에는 세 마리 레이드 아워도 열린단다.\n원하는 보스 알을 확인하고 파티를 골라 들어가렴.',
+      featuredMons: [
+        { dex: 243, name: '라이코', shiny: true, role: '5성 레이드 보스' },
+        { dex: 244, name: '앤테이', shiny: true, role: '5성 레이드 보스' },
+        { dex: 245, name: '스이쿤', shiny: true, role: '5성 레이드 보스' }
+      ],
+      bonuses: ['세 마리 모두 이로치 등장 가능', '1/20 18:00~19:00 · 라이코·앤테이·스이쿤 레이드 아워'],
+      source: 'https://leekduck.com/events/raikou-entei-suicune-in-5-star-raid-battles-january-2027/'
+    }),
+    E('mega-mawile-jan2027', '메가입치트 메가 레이드', '2027-01-20T06:00:00+09:00', '2027-01-26T22:00:00+09:00', 'raid', {
+      badge: '메가 레이드', pokemonId: 10052, priority: 44,
+      desc: '메가입치트가 1/20 06:00 ~ 1/26 22:00 메가 레이드에 나온단다.\n강철·페어리 조합이라 불꽃과 땅이 1.6배 약점이구나.',
+      tip: '잡을 때는 일반 입치트로 나오고 이로치도 열려 있단다.\n불꽃·땅 딜러를 데려가면 편하게 끊을 수 있구나.',
+      featuredMons: [
+        { dex: 10052, name: '메가입치트', shiny: true, role: '메가 레이드 보스' },
+        { dex: 303, name: '입치트', shiny: true, role: '레이드 포획 · 이로치 가능' }
+      ],
+      source: 'https://leekduck.com/events/mega-mawile-in-mega-raids-january-2027/'
+    }),
+    E('raikou-entei-suicune-raid-hour', '라이코·앤테이·스이쿤 레이드 아워', '2027-01-20T18:00:00+09:00', '2027-01-20T19:00:00+09:00', 'raid', {
+      badge: '레이드 아워', pokemonId: 243, priority: 72,
+      desc: '1/20 18:00~19:00 라이코·앤테이·스이쿤이 체육관마다 몰려온단다.\n체육관마다 뜨는 전설이 다르니 가까운 곳부터 확인해 보렴.',
+      tip: '라이코는 땅, 앤테이는 물·땅·바위, 스이쿤은 전기·풀로 찌르면 된단다.',
+      featuredMons: [
+        { dex: 243, name: '라이코', shiny: true, role: '레이드 아워 보스' },
+        { dex: 244, name: '앤테이', shiny: true, role: '레이드 아워 보스' },
+        { dex: 245, name: '스이쿤', shiny: true, role: '레이드 아워 보스' }
+      ],
+      source: 'https://leekduck.com/events/raidhour20270120/'
+    }),
+    E('goldeen-remoraid-finneon-spotlight-jan21', '콘치·총어·형광어 스포트라이트 (진화 XP 2배)', '2027-01-21T18:00:00+09:00', '2027-01-21T19:00:00+09:00', 'spotlight', {
+      badge: '스포트라이트', pokemonId: 118, priority: 50,
+      desc: '1/21 18:00~19:00 콘치·총어·형광어가 함께 쏟아지고, 진화 XP가 2배가 된단다.\nGone Fishing 주간과 맞물린 물 타입 스포트라이트구나.',
+      tip: '행복의알을 켜고 사탕 넉넉한 포켓몬을 몰아 진화시키면 XP를 크게 챙길 수 있단다.',
+      featuredMons: [
+        { dex: 118, name: '콘치', role: '대량 발생' },
+        { dex: 223, name: '총어', role: '대량 발생' },
+        { dex: 456, name: '형광어', role: '대량 발생' }
+      ],
+      bonuses: ['진화 XP 2배'],
+      source: 'https://leekduck.com/events/pokemonspotlighthour2027-01-21/'
     }),
     E('max-battle-day-jan23', '맥스배틀 데이 (1월 23일)', '2027-01-23T14:00:00+09:00', '2027-01-23T17:00:00+09:00', 'max', {
       badge: '맥스배틀 데이', icon: 'max', priority: 68,
@@ -855,11 +1031,61 @@
       tip: '맥스배틀 데이는 파워스팟이 크게 열리는 날이란다.\n맥스무브 파티를 미리 맞춰 두렴.',
       source: 'https://leekduck.com/events/max-battle-day-january-2027/'
     }),
+    E('max-monday-trapinch', '다이맥스 톱치 맥스 먼데이', '2027-01-25T06:00:00+09:00', '2027-01-25T21:00:00+09:00', 'max', {
+      badge: '맥스 먼데이', pokemonId: 328, priority: 45,
+      desc: '1/25 맥스 먼데이 메인은 톱치(땅)란다.\n06:00~21:00 파워스팟이 평소보다 자주 새로고침되고 많이 열린단다.',
+      tip: '톱치는 1/25~1/31 주간 맥스배틀에도 나올 수 있구나.\n물·풀·얼음 맥스무브로 맞서 보렴.',
+      featuredMons: [
+        { dex: 328, name: '톱치', role: '다이맥스 맥스배틀' }
+      ],
+      bonuses: ['06:00~21:00 파워스팟 추가 출현·빠른 갱신'],
+      source: 'https://leekduck.com/events/max-mondays-2027-01-25/'
+    }),
     E('choose-your-path-jan26', 'Choose Your Path (1월 26일 · 탐험·포획·배틀)', '2027-01-26T10:00:00+09:00', '2027-02-01T20:00:00+09:00', 'event', {
       badge: '타임드 리서치', icon: 'calendar', priority: 35,
       desc: '1/26 10:00 ~ 2/1 20:00, 세 갈래 타임드 리서치 중 하나를 고르는 주간이란다.\n고른 갈래에 따라 과제와 보너스가 달라지구나.',
       tip: '갈래별 보너스는 아직 공지되지 않았단다.\n받은 시점 기준으로 만료되니 2/1 20:00 전에 다 깨 두렴.',
       source: 'https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-26/'
+    }),
+    E('reshiram-jan2027', '레시라무 5성 레이드', '2027-01-27T06:00:00+09:00', '2027-02-02T22:00:00+09:00', 'raid', {
+      badge: '5성 레이드', pokemonId: 643, priority: 70,
+      tags: ['드래곤·불꽃', '이로치 가능'],
+      desc: '1/27 06:00 ~ 2/2 22:00, 레시라무가 5성 레이드에 돌아온단다.\n드래곤·불꽃 조합이라 땅·바위·드래곤이 1.6배 약점이구나.',
+      tip: '불꽃 레이드 1티어 딜러라 사탕·고개체 파밍 가치가 높단다.\n1/27 18:00~19:00 레이드 아워도 놓치지 마렴.',
+      featuredMons: [
+        { dex: 643, name: '레시라무', shiny: true, role: '5성 레이드 보스' }
+      ],
+      bonuses: ['이로치 등장 가능', '1/27 18:00~19:00 · 레시라무 레이드 아워'],
+      source: 'https://leekduck.com/events/reshiram-in-5-star-raid-battles-january-2027/'
+    }),
+    E('mega-steelix-jan2027', '메가강철톤 메가 레이드', '2027-01-27T06:00:00+09:00', '2027-02-02T22:00:00+09:00', 'raid', {
+      badge: '메가 레이드', pokemonId: 10072, priority: 44,
+      desc: '메가강철톤이 1/27 06:00 ~ 2/2 22:00 메가 레이드에 나온단다.\n강철·땅 조합이라 불꽃·물·격투·땅이 1.6배 약점이구나.',
+      tip: '방어력이 매우 높은 보스니 화력이 좋은 불꽃·물·격투 딜러로 들어가렴.\n잡을 때는 강철톤으로 나오고 이로치도 가능하단다.',
+      featuredMons: [
+        { dex: 10072, name: '메가강철톤', shiny: true, role: '메가 레이드 보스' },
+        { dex: 208, name: '강철톤', shiny: true, role: '레이드 포획 · 이로치 가능' }
+      ],
+      source: 'https://leekduck.com/events/mega-steelix-in-mega-raids-january-2027/'
+    }),
+    E('reshiram-raid-hour', '레시라무 레이드 아워', '2027-01-27T18:00:00+09:00', '2027-01-27T19:00:00+09:00', 'raid', {
+      badge: '레이드 아워', pokemonId: 643, priority: 74,
+      desc: '1/27 18:00~19:00 체육관마다 레시라무가 몰려온단다.\n땅·바위·드래곤 파티로 빠르게 돌려 보렴.',
+      tip: '원시그란돈이나 메가한카리아스·레쿠쟈를 세워 두면 화력과 사탕을 함께 챙길 수 있구나.',
+      featuredMons: [
+        { dex: 643, name: '레시라무', shiny: true, role: '레이드 아워 보스' }
+      ],
+      source: 'https://leekduck.com/events/raidhour20270127/'
+    }),
+    E('stunky-spotlight-jan28', '스컹뿡 스포트라이트 아워 (포획 XP 2배)', '2027-01-28T18:00:00+09:00', '2027-01-28T19:00:00+09:00', 'spotlight', {
+      badge: '스포트라이트', pokemonId: 434, priority: 50,
+      desc: '1/28 18:00~19:00 스컹뿡이 대량 발생하고, 잡을 때마다 XP가 2배로 들어온단다.\n1월 마지막 스포트라이트 아워구나.',
+      tip: '엑설런트 던지기 연습과 행복의알을 곁들이면 XP를 알차게 모을 수 있단다.',
+      featuredMons: [
+        { dex: 434, name: '스컹뿡', role: '대량 발생' }
+      ],
+      bonuses: ['잡기 XP 2배'],
+      source: 'https://leekduck.com/events/pokemonspotlighthour2027-01-28/'
     }),
     E('super-mega-raid-day-jan30', '슈퍼 메가 레이드 데이 (1월 30일)', '2027-01-30T14:00:00+09:00', '2027-01-30T17:00:00+09:00', 'raid', {
       badge: '슈퍼 메가 레이드 데이', icon: 'raid', priority: 72,
@@ -1019,7 +1245,7 @@
   global.HUB_EVENTS = EVENTS;
 
   global.HUB_META = {
-    verifiedAt: '2026-12-15',
+    verifiedAt: '2026-12-16',
     verifiedFrom: 'leekduck.com/events/ · GO 배틀리그 시즌 공지 (한국 시간 기준으로 변환)',
     disclaimer: '일정은 해외 공지 기반을 한국 시간으로 정리한 값이란다. 게임 내 공지와 다르면 게임이 우선이니, 게임 안 공지를 믿으렴.'
   };
