@@ -1013,6 +1013,14 @@ main{
 .dex-types{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;}
 .dex-types .type-chip{font-size:10px;padding:2px 7px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12);}
 .dex-cp{font-size:10.5px;font-weight:800;color:#0369A1;font-variant-numeric:tabular-nums;}
+/* 폼 카드는 이름이 길어서(나인테일 (알로라)) 두 줄까지 보여 준다 */
+.dex-card.is-form .dex-name{
+  white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  font-size:12.5px;line-height:1.2;word-break:keep-all;
+}
+/* 도감 상세의 '모습' 선택 줄 — 폼이 많은 종도 한눈에 */
+.dex-form-row{flex-wrap:wrap;overflow-x:visible;row-gap:6px;}
+.dex-form-row .dex-form-chip{font-size:12px;padding:6px 11px;}
 .dex-more-wrap{display:flex;justify-content:center;margin:16px 0 4px;}
 .dex-more{
   padding:11px 24px;border-radius:999px;font-size:13.5px;font-weight:800;

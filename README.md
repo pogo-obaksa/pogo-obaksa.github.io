@@ -25,6 +25,7 @@ web/pokemongo-hub/
 │   ├── events.js         # 일정 데이터 (여기만 고치면 일정이 갱신됩니다)
 │   ├── raids.js          # 레이드 보스 · 추천 카운터 · 기술 데이터
 │   ├── pokedex.js        # 한글 도감 데이터 1,024종 (자동 생성 파일)
+│   ├── pokedex-forms.js  # 도감 폼 데이터 — 지역 폼·특수 폼 100종 (자동 생성 파일)
 │   ├── evolutions.js     # 진화 계열·사탕·아이템·루어 조건 (자동 생성 파일, 포켓몬고 기준)
 │   ├── cpm.js            # 레벨 1~50 CPM 테이블 (배틀리그 IV 순위 계산용)
 │   ├── catch-cp.js       # 레이드 보스 '포획 CP' 보정 — 메가 보스의 기본 폼 도감번호 · 테오키스 4폼·영물 폼·알로라 폼 종족값
@@ -43,6 +44,7 @@ web/pokemongo-hub/
 │   ├── og-obaksa.jpg     # 예전 썸네일(1024×1024 JPEG) — 보존용, og 태그에서는 뺌
 │   └── events/           # 시즌·메인 이벤트·GO패스 카드용 공식 배너 썸네일 160×160 JPEG (파일명 = 이벤트 id)
 ├── tools/build_pokedex.py # 도감 데이터 생성 스크립트 (pogoapi.net + PokeAPI → data/pokedex.js)
+├── tools/build_dex_forms.py # 도감 폼 데이터 생성 스크립트 (pogoapi.net + trade-forms.js → data/pokedex-forms.js)
 ├── tools/build_evolutions.py # 진화 계열·조건 생성 스크립트 (pogoapi.net → data/evolutions.js)
 ├── tools/build_guide_pages.py # 공략 12편 → guide/*.html + sitemap.xml 생성 스크립트
 ├── tools/build_raid_pages.py # 레이드 보스 33종 → raid/*.html + 사이트맵 레이드 항목 생성 스크립트
@@ -141,6 +143,27 @@ python3 tools/build_evolutions.py [원본폴더]   # 기본: build/pokedex_src
 - 원본: pogoapi.net `pokemon_evolutions.json` — **포켓몬고에서 실제로 되는 진화만** 넣습니다(본가에만 있는 노라키→신비록·스라크→사마자르 같은 진화는 뺍니다).
 - pogoapi 원본에 아직 없는 진화(예: 모으령→타부자고 = 모으령의코인 999개)는 스크립트 안 `MANUAL_GO` 에 적습니다.
 - 사과 20개처럼 원본에 개수가 없는 아이템 수량은 `ITEM_QTY` 에 적습니다.
+
+## 도감 폼 데이터 갱신 (지역 폼·특수 폼)
+
+`data/pokedex-forms.js`는 손으로 고치지 말고 스크립트로 다시 만듭니다. `app.js`가 이 파일을 읽어
+기본 종 바로 뒤에 폼을 붙이고, 도감 검색·상세·CP→IV 역산·진화 계열이 폼까지 이어집니다.
+
+```bash
+python3 tools/build_dex_forms.py               # data/pokedex-forms.js
+python3 tools/build_dex_forms.py --list        # 만들 목록만 출력
+python3 tools/build_dex_forms.py --check       # 지금 파일이 소스와 같은지 검사
+python3 tools/build_dex_forms.py --verify-art  # 폼 그림(official-artwork) 주소 확인
+python3 tools/build_recommended_moves.py       # 폼 '추천 졸업스킬'까지 같이 굽습니다
+python3 tools/check_recommended_moves.py       # 폼 포함 전수 검사
+```
+
+- 담는 폼: 지역 폼(알로라·가라르·히스이·팔데아) + 종족값·타입·진화·전용 기술이 기본 종과 다른 특수 폼.
+  의상·안농 글자·무늬만 다른 폼(비비용·사철록·메테노 색 등)은 넣지 않습니다.
+- 스크립트 안 `SPECIAL` 표가 특수 폼 목록이고, `ADD_CHARGED` 는 pogoapi 기술 목록에 빠진 전용기
+  (시간의포효·공간절단·메테오드라이브·섀도레이·프리즈볼트·콜드플레어·거수참·거수탄)를 더합니다.
+- 새 폼은 `SPECIAL` 에 `(기본 종, pogoapi 폼 이름, PokeAPI 폼 번호, 화면 이름, 이름표, 폼 종류)` 한 줄로 넣고 다시 굽습니다.
+- 폼 그림은 PokeAPI `official-artwork/{폼 번호}.png` 를 쓴다. 기본 CDN 이 403 을 주는 파일은 `ART_HOST` 에 미러를 적습니다.
 
 ## 교환 목록 데이터 갱신 (폼·의상·배경)
 

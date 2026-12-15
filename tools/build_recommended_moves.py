@@ -51,6 +51,22 @@ TYPE_KO = {'normal': '노말', 'fire': '불꽃', 'water': '물', 'electric': '�
 TYPE_EN = {v: k for k, v in TYPE_KO.items()}
 TYPE_ID = {''.join(v): k for k, v in TYPE_KO.items()}
 
+# data/pokedex-forms.js 가 붙이는 기술(HUB_DEX_MOVES_EXTRA)의 영문 이름
+EXTRA_EN = {
+    '섀도본': 'Shadow Bone',
+    '찬바람폭풍': 'Bleakwind Storm',
+    '번개폭풍': 'Wildbolt Storm',
+    '열사의폭풍': 'Sandsear Storm',
+    '시간의포효': 'Roar of Time',
+    '공간절단': 'Spacial Rend',
+    '프리즈볼트': 'Freeze Shock',
+    '콜드플레어': 'Ice Burn',
+    '메테오드라이브': 'Sunsteel Strike',
+    '섀도레이': 'Moongeist Beam',
+    '거수참': 'Behemoth Blade',
+    '거수탄': 'Behemoth Bash',
+}
+
 LEGENDARY = set("""144 145 146 150 151 243 244 245 249 250 251 377 378 379 380 381 382 383 384 385
 386 480 481 482 483 484 485 486 487 488 489 490 491 492 493 494 638 639 640 641 642 643 644 645
 646 647 648 649 716 717 718 719 720 721 772 773 785 786 787 788 789 790 791 792 793 794 795 796
@@ -159,16 +175,29 @@ def main():
     pvp = read_literal(open(os.path.join(ROOT, 'data', 'pvp-tier.js'), encoding='utf-8').read(),
                        'HUB_PVP_TIER')
 
+    # 도감 폼(data/pokedex-forms.js) — 폼도 보유 기술·종족값이 달라 따로 계산한다
+    forms_path = os.path.join(ROOT, 'data', 'pokedex-forms.js')
+    forms, moves_extra = [], []
+    if os.path.exists(forms_path):
+        fsrc = open(forms_path, encoding='utf-8').read()
+        forms = read_literal(fsrc, 'HUB_DEX_FORMS')
+        if 'HUB_DEX_MOVES_EXTRA' in fsrc:
+            moves_extra = read_literal(fsrc, 'HUB_DEX_MOVES_EXTRA')
+
     data = load_cache(args.cache)
     k2e = build_move_map(moves_ko, dex, data['current_pokemon_moves'])
     fast, charged = move_tables(data)
 
     by_id = {p['id']: p for p in dex}
     by_name = {p['n']: p for p in dex}
-    moves_en = {i: k2e.get(m) for i, m in enumerate(moves_ko)}
+    # 폼 파일 뒤에 붙는 기술(HUB_DEX_MOVES_EXTRA)의 영문 이름
+    moves_ko_all = moves_ko + moves_extra
+    moves_en = {i: (k2e.get(m) or EXTRA_EN.get(m)) for i, m in enumerate(moves_ko_all)}
 
     e2k = {}
     for kr, en in k2e.items():
+        e2k.setdefault(en, kr)
+    for kr, en in EXTRA_EN.items():
         e2k.setdefault(en, kr)
 
     def ko_move(en):
@@ -320,6 +349,9 @@ def main():
     for p in dex:
         if pvp_reco(p):
             ids.add(p['id'])
+    # 폼이 있는 종은 기본 종도 함께 보여 준다 — 폼에만 추천이 있으면 기본 폼이 번씩 빠진다
+    for p in forms:
+        ids.add(p['b'])
 
     for pid in sorted(ids):
         p = by_id[pid]
@@ -341,6 +373,53 @@ def main():
         if pv:
             rec['pvp'] = pv
         recommended[str(pid)] = rec
+
+    # ── 폼(지역 폼·특수 폼) 추천 ────────────────────────
+    # 타입 티어 표에는 넣지 않는다(기본 종 기준 순위가 흔들리지 않게).
+    # 폼 카드의 '추천 졸업스킬'에만 쓴다.
+    form_count = 0
+    for p in forms:
+        f, ef, c, ec = moveset(p)
+        if not f or not c:
+            continue
+        types_ko = [ko_type(t) for t in p['t']]
+        stats = (p['a'], p['d'], p['s'])
+        cycles = cycleset(f + ef, c + ec, types_ko, fast, charged, stats[0])
+        by_type = {}
+        for t in TYPES:
+            ko = TYPE_KO[t]
+            if ko not in types_ko:
+                continue
+            rows = [x for x in cycles if ko_type(charged[x['c']]['type']) == ko]
+            if not rows:
+                continue
+            best = max(rows, key=lambda x: (x['dps'], x['c']))
+            bulk = stats[1] * stats[2] / 1000.0
+            by_type[t] = {
+                'dps': best['dps'], 'tdo': best['dps'] * bulk,
+                'score': (best['dps'] ** 0.75) * ((best['dps'] * bulk) ** 0.25),
+                'f': best['f'], 'c': best['c'],
+                'fe': 1 if best['f'] in ef else 0,
+                'ce': 1 if best['c'] in ec else 0,
+            }
+        if not by_type:
+            continue
+        t = max(by_type, key=lambda k: by_type[k]['score'])
+        b = by_type[t]
+        note = []
+        if b['ce'] or b['fe']:
+            note.append('커뮤니티 데이·기술머신 한정 기술')
+        rec = {'n': p['n'], 'pve': {
+            'type': t, 'f': ko_move(b['f']), 'c': ko_move(b['c']),
+            'fe': b['fe'], 'ce': b['ce'],
+            'dps': round(b['dps'], 1),
+            'note': ' · '.join(note),
+        }}
+        pv = pvp_reco(p)
+        if pv:
+            rec['pvp'] = pv
+        recommended[str(p['id'])] = rec
+        form_count += 1
 
     # ── 파일 쓰기 ────────────────────────────────────────────────
     def js(v):
@@ -380,8 +459,8 @@ def main():
     with open(args.out, 'w', encoding='utf-8') as f:
         f.write(text)
 
-    print('· %s — 타입 %d종 × TOP 5 · 도감 추천 %d종 · %.1fKB' %
-          (os.path.relpath(args.out, ROOT), len(TYPES), len(recommended),
+    print('· %s — 타입 %d종 × TOP 5 · 도감 추천 %d종(폼 %d) · %.1fKB' %
+          (os.path.relpath(args.out, ROOT), len(TYPES), len(recommended), form_count,
            len(text.encode('utf-8')) / 1024))
     for t in ('fire', 'water', 'dragon', 'ghost'):
         print(' ', TYPE_KO[t], ':', ' / '.join(r['n'] for r in tier[t]))

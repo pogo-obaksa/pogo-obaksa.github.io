@@ -30,6 +30,14 @@ def main(path=None):
     dex_src = open(os.path.join(ROOT, 'data', 'pokedex.js'), encoding='utf-8').read()
     moves = read_literal(dex_src, 'HUB_DEX_MOVES')
     dex = read_literal(dex_src, 'HUB_POKEDEX')
+    # 폼(data/pokedex-forms.js)도 도감의 한 칸이다 — 추천 기술 검사에 함께 넣는다
+    forms_path = os.path.join(ROOT, 'data', 'pokedex-forms.js')
+    if os.path.exists(forms_path):
+        fsrc = open(forms_path, encoding='utf-8').read()
+        forms = read_literal(fsrc, 'HUB_DEX_FORMS')
+        if 'HUB_DEX_MOVES_EXTRA' in fsrc:
+            moves = moves + read_literal(fsrc, 'HUB_DEX_MOVES_EXTRA')
+        dex = dex + forms
     src = open(path, encoding='utf-8').read()
     tier = read_literal(src, 'HUB_PVE_TIER')
     rec = read_literal(src, 'HUB_RECOMMENDED')

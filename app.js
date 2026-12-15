@@ -13,7 +13,7 @@
   var MAX_TANKS = window.HUB_MAX_TANKS || [];
   var MAX_TIPS = window.HUB_MAX_TIPS || {};
   var DEX = window.HUB_POKEDEX || [];
-  var DEX_MOVES = window.HUB_DEX_MOVES || [];
+  var DEX_MOVES = (window.HUB_DEX_MOVES || []).concat(window.HUB_DEX_MOVES_EXTRA || []);
   var GUIDES = window.HUB_GUIDES || [];
   var RAID_TOP = window.HUB_RAID_TOP || {};
   var PVP_TIER = window.HUB_PVP_TIER || {};
@@ -23,6 +23,31 @@
   var SPRITE_MAP = window.HUB_SPRITE_MAP || {};
   var CATCH_DEX = window.HUB_CATCH_DEX || {};
   var CATCH_STATS = window.HUB_CATCH_STATS || {};
+
+  /* ── 도감에 폼을 붙인다 ─────────────────────────────────────
+     data/pokedex-forms.js 의 HUB_DEX_FORMS(지역 폼·특수 폼)를 기본 종 바로 뒤에 넣는다.
+     폼 항목은 b(기본 종 도감번호)·k(폼 종류)·fm(이름표)를 들고 있어서
+     도감번호·이로치 체크·진화 계열이 기본 종을 따라간다. */
+  var DEX_FORM_INDEX = {};      /* '744|dusk' → 폼 항목 id (진화 계열에서 같은 폼으로 잇기) */
+  var DEX_FORMS_BY_BASE = {};   /* 기본 종 id → [폼, …] */
+  (function mergeDexForms() {
+    var forms = window.HUB_DEX_FORMS || [];
+    if (!forms.length || !DEX.length) return;
+    var def = window.HUB_DEX_FORM_DEFAULT || {};
+    var byId = {};
+    DEX.forEach(function (p) { byId[p.id] = p; });
+    Object.keys(def).forEach(function (id) { var p = byId[id]; if (p) p.dl = def[id]; });
+    forms.forEach(function (f) {
+      (DEX_FORMS_BY_BASE[f.b] = DEX_FORMS_BY_BASE[f.b] || []).push(f);
+      DEX_FORM_INDEX[f.b + '|' + f.k] = f.id;
+    });
+    var merged = [];
+    DEX.forEach(function (p) {
+      merged.push(p);
+      (DEX_FORMS_BY_BASE[p.id] || []).forEach(function (f) { merged.push(f); });
+    });
+    DEX = merged;
+  })();
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -841,7 +866,12 @@
         return DEX.some(function (p) { return p.id === id; });
       }));
       var dexDesc = $('#fd-desc-dex');
-      if (dexDesc) dexDesc.textContent = DEX.length.toLocaleString('ko-KR') + '마리 수록';
+      if (dexDesc) {
+        /* 폼은 빼고 종 수로 센다 — '1,024종 · 폼 100' */
+        var baseCount = DEX.filter(function (p) { return !p.b; }).length;
+        var formCount = DEX.length - baseCount;
+        dexDesc.textContent = baseCount.toLocaleString('ko-KR') + '종' + (formCount ? ' · 폼 ' + formCount : '') + ' 수록';
+      }
     }
 
     var pvpArt = $('#fd-art-pvp');
@@ -3572,7 +3602,7 @@
     sug.innerHTML = purState.list.map(function (p, i) {
       return '<li><button class="iv-sug' + (i === purState.active ? ' is-active' : '') + '" type="button" data-pur-dex="' + p.id + '">' +
         monSpriteHTML(p.id, 'iv-sug-sprite', 32) +
-        '<span class="iv-sug-no">' + dexNo(p.id) + '</span>' +
+        '<span class="iv-sug-no">' + dexNoOf(p) + '</span>' +
         '<span class="iv-sug-name">' + p.n + '</span>' +
         '<span class="iv-sug-types">' + p.t.map(function (t) { return PGO.typeKo(t); }).join('·') + '</span>' +
       '</button></li>';
@@ -3873,7 +3903,7 @@
     sug.innerHTML = list.map(function (p) {
       return '<li><button class="iv-sug" type="button" data-rev-dex="' + p.id + '">' +
         monSpriteHTML(p.id, 'iv-sug-sprite', 32) +
-        '<span class="iv-sug-no">' + dexNo(p.id) + '</span>' +
+        '<span class="iv-sug-no">' + dexNoOf(p) + '</span>' +
         '<span class="iv-sug-name">' + p.n + '</span>' +
         '<span class="iv-sug-types">' + p.t.map(function (t) { return PGO.typeKo(t); }).join('·') + '</span>' +
       '</button></li>';
@@ -4099,7 +4129,7 @@
     sug.innerHTML = ivState.list.map(function (p, i) {
       return '<li><button class="iv-sug' + (i === ivState.active ? ' is-active' : '') + '" type="button" data-iv-dex="' + p.id + '">' +
         monSpriteHTML(p.id, 'iv-sug-sprite', 32) +
-        '<span class="iv-sug-no">' + dexNo(p.id) + '</span>' +
+        '<span class="iv-sug-no">' + dexNoOf(p) + '</span>' +
         '<span class="iv-sug-name">' + p.n + '</span>' +
         '<span class="iv-sug-types">' + p.t.map(function (t) { return PGO.typeKo(t); }).join('·') + '</span>' +
       '</button></li>';
@@ -4505,9 +4535,19 @@
 
   /* ─────────────── 도감 탭 ─────────────── */
   var ART_BASE = CDN_HOST + 'sprites/pokemon/other/official-artwork/';
+  /* 폼 그림이 기본 CDN 에서 안 받아지는 경우만 따로 적는다 (data/pokedex-forms.js) */
+  var ART_OVERRIDE = window.HUB_DEX_FORM_ART || {};
 
-  function dexArt(id, shiny) { return ART_BASE + (shiny ? 'shiny/' : '') + id + '.png'; }
+  function dexArt(id, shiny) {
+    return (ART_OVERRIDE[id] || ART_BASE) + (shiny ? 'shiny/' : '') + id + '.png';
+  }
   function dexNo(id) { return '#' + (id < 1000 ? ('00' + id).slice(-3) : String(id)); }
+  /* 폼은 기본 종의 도감번호를 쓴다 — 알로라 나인테일도 #038 */
+  function dexNoOf(p) { return dexNo(p && p.b ? p.b : (p ? p.id : 0)); }
+  /* 화면에 부를 이름 — 기본 종에 폼 이름표가 있으면 '루가루암 (한낮)' 처럼 */
+  function dexLabel(p) { return p ? (p.n + (p.dl ? ' (' + p.dl + ')' : '')) : ''; }
+  /* 이로치 체크는 종 단위 — 폼은 기본 종 칸에 모인다 */
+  function dexShinyKey(p) { return p ? (p.b || p.id) : 0; }
 
   /* 도감번호 → 도감 항목 (진화 카드·이동 버튼에서 쓴다) */
   var DEX_BY_ID = null;
@@ -4715,9 +4755,16 @@
 
   function dexPrep() {
     if (dexState.ready) return;
+    var strip = function (s) { return String(s || '').toLowerCase().replace(/[\s()（）·.\-]/g, ''); };
     DEX.forEach(function (p) {
       p._k = chosung(p.n);
-      p._e = String(p.e || '').toLowerCase();
+      p._e = strip(p.e);
+      /* 괄호·공백을 지운 이름 — '알로라나인테일'·'루가루암황혼' 처럼 붙여 써도 찾는다 */
+      p._b = strip(String(p.n).replace(/\([^)]*\)/g, ''));
+      p._f = strip(p.dl || p.fm || '');
+      p._n = strip(p.n + (p.dl ? ' ' + p.dl : ''));
+      DEX_BY_NAME = DEX_BY_NAME || {};
+      if (!DEX_BY_NAME[p.n]) DEX_BY_NAME[p.n] = p.id;
     });
     dexState.ready = true;
   }
@@ -4727,23 +4774,30 @@
      5 영문 앞부분 · 6 이름 가운데 · 7 영문 가운데 · 8 초성 · -1 불일치
      도감번호는 25 · 025 · #25 · 0025 · No.25 처럼 써도 같은 번호로 본다. */
   function dexQueryScore(p, raw) {
-    var q = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
+    var q = String(raw || '').trim().toLowerCase();
     if (!q) return 0;
-    var numq = q.replace(/^no\.?/, '').replace(/^#/, '');
+    var qc = q.replace(/[\s()（）·.\-]/g, '');
+    var numq = qc.replace(/^no\.?/, '').replace(/^#/, '');
     if (/^\d+$/.test(numq)) {
       var n = parseInt(numq, 10);
-      if (p.id === n) return 0;
+      /* 폼은 기본 종 번호로도 찾힌다 — '38' 이면 나인테일과 알로라 나인테일이 같이 */
+      if (p.id === n || p.b === n) return 0;
       var idStr = String(p.id);
-      if (idStr.indexOf(numq) === 0 || idStr.indexOf(String(n)) === 0) return 1;
+      var baseStr = p.b ? String(p.b) : '';
+      if (idStr.indexOf(numq) === 0 || baseStr.indexOf(numq) === 0) return 1;
       return -1;
     }
-    if (p.n === q) return 2;
-    if (p.n.indexOf(q) === 0) return 3;
-    if (p._e === q) return 4;
-    if (p._e.indexOf(q) === 0) return 5;
-    if (p.n.indexOf(q) > 0) return 6;
-    if (p._e.indexOf(q) > 0) return 7;
-    if (/^[ㄱ-ㅎ]+$/.test(q) && p._k.indexOf(q) === 0) return 8;
+    var name = p._n || p.n;
+    if (name === qc) return 2;
+    if (name.indexOf(qc) === 0) return 3;
+    if (p._e === qc) return 4;
+    if (p._e.indexOf(qc) === 0) return 5;
+    if (name.indexOf(qc) > 0) return 6;
+    if (p._e.indexOf(qc) > 0) return 7;
+    /* 폼 이름을 앞에 둔 검색 — '알로라나인테일' · 폼 이름만 '알로라' */
+    if (p._f && p._b !== qc && qc.indexOf(p._f) >= 0 && qc.indexOf(p._b) >= 0) return 5;
+    if (p._f && p._f.indexOf(qc) === 0) return 6;
+    if (/^[ㄱ-ㅎ]+$/.test(qc) && (p._k.indexOf(qc) === 0 || (p._f && chosung(p._f).indexOf(qc) === 0))) return 8;
     return -1;
   }
 
@@ -4769,7 +4823,7 @@
     DEX.forEach(function (p, i) {
       if (dexState.type !== 'all' && p.t.indexOf(dexState.type) < 0) return;
       if (dexState.shinyOnly && !p.sh) return;
-      if (dexState.ownOnly && !shinyOwned(p.id)) return;
+      if (dexState.ownOnly && !shinyOwned(dexShinyKey(p))) return;
       var s = dexQueryScore(p, q);
       if (s < 0) return;
       rows.push({ p: p, s: s, i: i });
@@ -4785,14 +4839,16 @@
 
   function dexCardHTML(p) {
     var shiny = dexState.shinyOnly;
-    return '<button class="dex-card' + (shinyOwned(p.id) ? ' is-own' : '') + '" type="button" data-dex="' + p.id + '" aria-label="' + p.n + ' 도감 상세">' +
-      '<span class="dex-no">' + dexNo(p.id) + '</span>' +
+    var key = dexShinyKey(p);
+    var label = dexLabel(p);
+    return '<button class="dex-card' + (shinyOwned(key) ? ' is-own' : '') + (p.b ? ' is-form' : '') + '" type="button" data-dex="' + p.id + '" aria-label="' + label + ' 도감 상세">' +
+      '<span class="dex-no">' + dexNoOf(p) + '</span>' +
       (p.sh ? '<span class="dex-shiny" title="이로치 출시">' + uiIco('sparkle') + '</span>' : '') +
-      (shinyOwned(p.id) ? '<span class="dex-own-mark" title="내가 가진 이로치">' + uiIco('medal') + '</span>' : '') +
+      (shinyOwned(key) ? '<span class="dex-own-mark" title="내가 가진 이로치">' + uiIco('medal') + '</span>' : '') +
       '<span class="dex-thumb"><img src="' + dexArt(p.id, shiny) + '" alt="" loading="lazy" width="72" height="72" ' +
         (shiny ? 'data-alt-src="' + dexArt(p.id, false) + '" ' : '') +
         'onerror="__spriteFallback(this)||(this.style.visibility=\'hidden\')"></span>' +
-      '<span class="dex-name">' + p.n + '</span>' +
+      '<span class="dex-name">' + label + '</span>' +
       '<span class="dex-types">' + p.t.map(dexTypeChip).join('') + '</span>' +
       '<span class="dex-cp">최대 CP ' + num(maxCP(p, CPM50)) + '</span>' +
     '</button>';
@@ -4868,12 +4924,21 @@
     return t.join(' · ');
   }
 
-  /* 계열을 단계별 배열로: [[첫 단계], [2단계...], [3단계...]] / 진화가 없으면 null */
+  /* 계열을 단계별 배열로: [[첫 단계], [2단계...], [3단계...]] / 진화가 없으면 null
+     · 계열 첫 단계(파이리처럼 앞 진화가 없는 종)도 계열을 보여 준다
+     · 폼이면 같은 폼 종류로 계열을 잇는다 (암멍이 (황혼) → 루가루암 (황혼)) */
   function evoLevels(id) {
     var rootMap = window.HUB_EVO_ROOT || {};
     var parentMap = window.HUB_EVO_PARENT || {};
-    var root = rootMap[id];
-    if (root === undefined || root === null) return null;
+    var mon = dexById(Number(id));
+    var sid = (mon && mon.b) ? mon.b : Number(id);
+    var root = rootMap[sid];
+    if (root === undefined || root === null) {
+      /* 계열의 첫 단계인지는 '다른 종의 뿌리로 적혀 있는지'로 본다 */
+      var isRoot = Object.keys(rootMap).some(function (k) { return Number(rootMap[k]) === sid; });
+      if (!isRoot) return null;
+      root = sid;
+    }
     var kids = {}, levels = [], cur = [root], seen = {};
     Object.keys(parentMap).forEach(function (k) {
       var par = parentMap[k];
@@ -4888,7 +4953,38 @@
       });
       cur = next;
     }
+    if (mon && mon.b) {
+      levels = levels.map(function (ids) {
+        var out = [];
+        ids.forEach(function (x) {
+          var y = x;
+          if (x === sid) y = mon.id;
+          else if (DEX_FORM_INDEX[x + '|' + mon.k]) y = DEX_FORM_INDEX[x + '|' + mon.k];
+          if (out.indexOf(y) < 0) out.push(y);
+        });
+        return out;
+      });
+    }
     return levels.length > 1 ? levels : null;
+  }
+
+  /* ── 같은 종의 다른 모습 ──
+     폼이 있는 종(나인테일·루가루암·기라티나)은 상세 위에 폼 칩을 늘어놓아
+     기본 종 ↔ 지역 폼 ↔ 특수 폼을 바로 오갈 수 있게 한다. */
+  function formSwitchHTML(p) {
+    var baseId = p.b || p.id;
+    var list = DEX_FORMS_BY_BASE[baseId];
+    if (!list || !list.length) return '';
+    var first = dexById(baseId);
+    if (!first) return '';
+    var chips = [first].concat(list).map(function (f) {
+      if (!f) return '';
+      var on = f.id === p.id;
+      return '<button class="chip dex-form-chip' + (on ? ' is-active' : '') + '" type="button" data-evo-id="' + f.id + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '">' + dexLabel(f) + '</button>';
+    }).join('');
+    return '<h4 class="dex-h">모습 <span class="dex-h-sub">폼마다 종족값·타입·기술이 다르단다</span></h4>' +
+      '<div class="chip-row dex-form-row" role="group" aria-label="같은 종의 다른 모습">' + chips + '</div>';
   }
 
   function evoSectionHTML(id) {
@@ -4914,10 +5010,10 @@
         var cur = pid === id;
         var req = evoReqText(reqMap[pid]) || '기본 단계';
         return '<button class="evo-card' + (cur ? ' is-current' : '') + '" type="button" data-evo-id="' + pid + '"' +
-            (cur ? ' aria-current="true"' : '') + ' aria-label="' + p.n + ' 상세로 보기">' +
+            (cur ? ' aria-current="true"' : '') + ' aria-label="' + dexLabel(p) + ' 상세로 보기">' +
             '<span class="evo-thumb"><img src="' + dexArt(pid) + '" alt="" loading="lazy" ' +
               'onerror="__spriteFallback(this)||(this.parentNode.style.visibility=\'hidden\')"></span>' +
-            '<span class="evo-name">' + p.n + '</span>' +
+            '<span class="evo-name">' + dexLabel(p) + '</span>' +
             '<span class="evo-req">' + req + '</span>' +
           '</button>';
       }).join('');
@@ -4931,8 +5027,8 @@
   function renderDexSheet() {
     var p = dexSheet.list[dexSheet.idx];
     if (!p) return;
-    $('#dex-sheet-no').textContent = dexNo(p.id);
-    $('#dex-sheet-name').textContent = p.n;
+    $('#dex-sheet-no').textContent = dexNoOf(p);
+    $('#dex-sheet-name').textContent = dexLabel(p);
     $('#dex-sheet-en').textContent = p.e;
 
     var weak = PGO.weaknesses(p.t);
@@ -4966,6 +5062,7 @@
           '</div>' +
         '</div>' +
       '</div>' +
+      formSwitchHTML(p) +
       gradSectionHTML(p) +
       '<h4 class="dex-h">100% 개체값 CP <span class="dex-h-sub">15/15/15 · 이 숫자면 완벽 개체</span></h4>' +
       '<div class="dex-cp-row">' +
@@ -4979,9 +5076,9 @@
       '<h4 class="dex-h">CP → 개체값 역산 <span class="dex-h-sub">이 CP가 몇 %인지 바로</span></h4>' +
       '<div class="dex-iv" id="dex-iv-panel">' + dexIVPanelHTML() + '</div>' +
       '<div class="dex-mine">' +
-        '<button class="dex-own-btn' + (shinyOwned(p.id) ? ' is-on' : '') + '" id="dex-own-toggle" type="button" aria-pressed="' +
-          (shinyOwned(p.id) ? 'true' : 'false') + '">' +
-          (shinyOwned(p.id) ? uiIco('medal') + ' 내 이로치로 체크됨' : uiIco('medal') + ' 내 이로치로 체크') +
+        '<button class="dex-own-btn' + (shinyOwned(dexShinyKey(p)) ? ' is-on' : '') + '" id="dex-own-toggle" type="button" aria-pressed="' +
+          (shinyOwned(dexShinyKey(p)) ? 'true' : 'false') + '">' +
+          (shinyOwned(dexShinyKey(p)) ? uiIco('medal') + ' 내 이로치로 체크됨' : uiIco('medal') + ' 내 이로치로 체크') +
         '</button>' +
         '<span class="dex-mine-hint">도감 탭 «내 이로치»에서 모아볼 수 있단다 · 이 브라우저에만 저장</span>' +
       '</div>' +
@@ -5251,13 +5348,14 @@
       if (ownToggle) {
         var pm = dexSheet.list[dexSheet.idx];
         if (!pm) return;
-        var next = !shinyOwned(pm.id);
-        shinySet(pm.id, next);
+        var ownKey = dexShinyKey(pm);
+        var next = !shinyOwned(ownKey);
+        shinySet(ownKey, next);
         ownToggle.classList.toggle('is-on', next);
         ownToggle.setAttribute('aria-pressed', next ? 'true' : 'false');
         ownToggle.innerHTML = next ? uiIco('medal') + ' 내 이로치로 체크됨' : uiIco('medal') + ' 내 이로치로 체크';
         renderDex();
-        track('my_shiny_toggle', { pokemon_no: pm.id, pokemon_name: pm.n, owned: next });
+        track('my_shiny_toggle', { pokemon_no: ownKey, pokemon_name: pm.n, owned: next });
         if (next) toast(pm.n + ' 이로치를 체크했단다');
         else toast(pm.n + ' 이로치 체크를 해제했단다');
         return;
@@ -6322,7 +6420,8 @@
   function shinyReleased() {
     if (shinyReleasedSet) return shinyReleasedSet;
     shinyReleasedSet = {};
-    DEX.forEach(function (p) { if (p.sh) shinyReleasedSet[p.id] = 1; });
+    /* 폼은 기본 종 칸에 모아 세므로 달성률에서는 뺀다 */
+    DEX.forEach(function (p) { if (p.sh && !p.b) shinyReleasedSet[p.id] = 1; });
     return shinyReleasedSet;
   }
 
@@ -6559,7 +6658,7 @@
     sug.innerHTML = partyState.lists[i].map(function (p, idx) {
       return '<li><button class="iv-sug' + (idx === 0 ? ' is-active' : '') + '" type="button" data-party-pick="' + i + '" data-party-dex="' + p.id + '">' +
         monSpriteHTML(p.id, 'iv-sug-sprite', 32) +
-        '<span class="iv-sug-no">' + dexNo(p.id) + '</span>' +
+        '<span class="iv-sug-no">' + dexNoOf(p) + '</span>' +
         '<span class="iv-sug-name">' + p.n + '</span>' +
         '<span class="iv-sug-types">' + p.t.map(function (t) { return PGO.typeKo(t); }).join('·') + '</span>' +
       '</button></li>';
@@ -6850,7 +6949,7 @@
     sug.innerHTML = deckState.lists.map(function (p, idx) {
       return '<li><button class="iv-sug' + (idx === 0 ? ' is-active' : '') + '" type="button" data-deck-dex="' + p.id + '">' +
         monSpriteHTML(p.id, 'iv-sug-sprite', 32) +
-        '<span class="iv-sug-no">' + dexNo(p.id) + '</span>' +
+        '<span class="iv-sug-no">' + dexNoOf(p) + '</span>' +
         '<span class="iv-sug-name">' + p.n + '</span>' +
         '<span class="iv-sug-types">' + p.t.map(function (t) { return PGO.typeKo(t); }).join('·') + '</span>' +
       '</button></li>';
