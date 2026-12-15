@@ -210,6 +210,13 @@ OVERRIDE = {
         'f': ['Dragon Tail', 'Iron Tail', 'Water Gun'],
         'c': ['Draco Meteor', 'Heavy Slam', 'Hydro Pump', 'Sludge Wave'],
     },
+    # 네크로즈마 (울트라) — pogoapi 에는 기술이 자리표시(튀어오르기·발버둥)만 있어
+    # 게임 데이터에 올라온 기술 배치로 적는다. 아직 얻을 수 없는 폼이란다.
+    (800, 'Ultra'): {
+        'a': 337, 'd': 196, 's': 200, 't': ['psychic', 'dragon'],
+        'f': ['Metal Claw', 'Psycho Cut', 'Shadow Claw'],
+        'c': ['Dark Pulse', 'Futuresight', 'Iron Head', 'Outrage'],
+    },
 }
 
 
