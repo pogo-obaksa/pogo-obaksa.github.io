@@ -4925,9 +4925,39 @@
     return t.join(' · ');
   }
 
+  /* 폼마다 진화 갈래가 갈리는 종의 갈래 폼 — data/pokedex-forms.js 의 HUB_DEX_FORM_EVO
+     (루가루암 한밤중·황혼)에 조건이 따로 적힌 폼만 갈래로 센다. 알로라 페르시온처럼
+     기본 종과 진화 조건이 같은 폼은 갈래가 아니라 모습 칩에서만 보여 준다. */
+  function formBranchIds(sid, kind) {
+    var formReq = window.HUB_DEX_FORM_EVO || {};
+    var out = [];
+    (DEX_FORMS_BY_BASE[sid] || []).forEach(function (f) {
+      if (!formReq[f.id]) return;
+      if (kind && f.k !== kind) return;
+      out.push(f.id);
+    });
+    return out;
+  }
+
+  /* 갈래 폼에 붙는 조건 — 루가루암 (황혼)은 '황혼 암멍이에서만' 진화한다.
+     앞 단계 카드에 같은 폼이 함께 있을 때는 붙이지 않는다. */
+  function formBranchNote(p, prevIds) {
+    if (!p || !p.b || !p.k) return '';
+    var par = (window.HUB_EVO_PARENT || {})[p.b];
+    if (!par || !DEX_FORM_INDEX[par + '|' + p.k]) return '';
+    var same = (prevIds || []).some(function (q) {
+      var pp = dexById(q);
+      return pp && pp.b === par && pp.k === p.k;
+    });
+    if (same) return '';
+    var base = dexById(par);
+    return base ? p.fm + ' ' + base.n + ' 전용' : '';
+  }
+
   /* 계열을 단계별 배열로: [[첫 단계], [2단계...], [3단계...]] / 진화가 없으면 null
      · 계열 첫 단계(파이리처럼 앞 진화가 없는 종)도 계열을 보여 준다
-     · 폼이면 같은 폼 종류로 계열을 잇는다 (암멍이 (황혼) → 루가루암 (황혼)) */
+     · 폼이면 같은 폼 종류로 계열을 잇는다 (암멍이 (황혼) → 루가루암 (황혼))
+     · 기본 종에서 보면 진화 갈래가 갈리는 폼(루가루암 한낮·한밤중·황혼)을 같은 단계에 늘어놓는다 */
   function evoLevels(id) {
     var rootMap = window.HUB_EVO_ROOT || {};
     var parentMap = window.HUB_EVO_PARENT || {};
@@ -4954,14 +4984,18 @@
       });
       cur = next;
     }
-    if (mon && mon.b) {
-      levels = levels.map(function (ids) {
+    if (mon) {
+      var kind = mon.b ? mon.k : null;   /* 폼에서 보면 그 폼 종류로만 잇는다 */
+      levels = levels.map(function (ids, li) {
         var out = [];
         ids.forEach(function (x) {
           var y = x;
           if (x === sid) y = mon.id;
-          else if (DEX_FORM_INDEX[x + '|' + mon.k]) y = DEX_FORM_INDEX[x + '|' + mon.k];
+          else if (kind && DEX_FORM_INDEX[x + '|' + kind]) y = DEX_FORM_INDEX[x + '|' + kind];
           if (out.indexOf(y) < 0) out.push(y);
+          if (li > 0) {
+            formBranchIds(x, kind).forEach(function (fid) { if (out.indexOf(fid) < 0) out.push(fid); });
+          }
         });
         return out;
       });
@@ -4999,19 +5033,21 @@
     var avail = (bodyEl && bodyEl.clientWidth ? bodyEl.clientWidth : Math.min(window.innerWidth || 390, 640)) - 34;
     var total = ARROW * (levels.length - 1);
     levels.forEach(function (ids) {
-      var rows = ids.length > 2 ? 2 : 1;
+      var rows = ids.length > 4 ? 2 : 1;   /* 3갈래(루가루암 한낮·한밤중·황혼)까지는 한 줄로 */
       var cols = Math.ceil(ids.length / rows);
       total += cols * CARD + (cols - 1) * GAP;
     });
     var wrap = total > avail;
     var stages = levels.map(function (ids, li) {
-      var rows = wrap ? 1 : (ids.length > 2 ? 2 : 1);
+      var rows = wrap ? 1 : (ids.length > 4 ? 2 : 1);
       var cards = ids.map(function (pid) {
         var p = dexById(pid);
         if (!p) return '';
         var cur = pid === id;
         /* 폼은 진화 조건을 폼 표 → 기본 종 순서로 찾는다 (루가루암 황혼 = 사탕 50, 시간 조건 없음) */
         var req = evoReqText(formReq[pid] || reqMap[pid] || (p.b ? reqMap[p.b] : null)) || '기본 단계';
+        var note = li > 0 ? formBranchNote(p, levels[li - 1]) : '';
+        if (note) req += ' · ' + note;
         return '<button class="evo-card' + (cur ? ' is-current' : '') + '" type="button" data-evo-id="' + pid + '"' +
             (cur ? ' aria-current="true"' : '') + ' aria-label="' + dexLabel(p) + ' 상세로 보기">' +
             '<span class="evo-thumb"><img src="' + dexArt(pid) + '" alt="" loading="lazy" ' +
