@@ -960,7 +960,8 @@
     if (!m || !m.dex) return '';
     var p = dexById(m.dex);
     var label = m.name || (p ? p.n : '#' + m.dex);
-    /* 도감에 있는 종만 눌러서 도감 상세로 보낸다(메가·지역 폼은 도감에 없어서 민다) */
+    /* 도감에 있는 종만 눌러서 도감 상세로 보낸다 — 지역 폼·영물폼은 도감에 있어서 눌리고,
+       메가진화·거다이맥스는 도감 항목이 아니라 정적인 칩으로 둔다 */
     var tag = p ? 'button' : 'div';
     var attrs = p
       ? ' type="button" data-ev-dex="' + m.dex + '" aria-label="' + escHTML(label) + ' 도감 상세 보기"'
