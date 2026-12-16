@@ -5368,16 +5368,40 @@
     try { history.replaceState({ dexModal: id }, '', location.href); } catch (e) {}
   }
 
+  /* 검색·딥링크가 남긴 일회성 쿼리(?dex= · ?anchor=)를 주소창에서 걷어 낸다.
+     주소에 그대로 두면 상세를 닫거나 다른 탭으로 옮긴 뒤 새로고침했을 때
+     그 포켓몬 상세가 다시 열린다(예: ?dex=664 로 들어와 닫아도 계속 분이벌레가 뜸).
+     화면 상태(해시·나머지 쿼리)는 건드리지 않고, 지금 기록만 조용히 갈아끼운다. */
+  var DEX_ONESHOT_QUERY = ['dex', 'anchor'];
+
+  function stripQueryKeys(keys) {
+    if (!history.replaceState) return;
+    try {
+      var params = new URLSearchParams(location.search);
+      var changed = false;
+      (keys || DEX_ONESHOT_QUERY).forEach(function (k) {
+        if (params.has(k)) { params.delete(k); changed = true; }
+      });
+      if (!changed) return;
+      var qs = params.toString();
+      history.replaceState(history.state, '',
+        location.pathname + (qs ? '?' + qs : '') + (location.hash || ''));
+    } catch (e) { /* URL API·replaceState 가 막히면 주소는 그대로 둔다 */ }
+  }
+
   function closeDex(opts) {
     opts = opts || {};
     var wasOpen = !$('#dex-backdrop').hidden;
     $('#dex-backdrop').hidden = true;
     document.body.style.overflow = '';
     if (!wasOpen) return;
-    if (opts.history === 'keep') { dexHist.pushed = false; return; }
+    if (opts.history === 'keep') { dexHist.pushed = false; stripQueryKeys(['dex']); return; }
     if (dexHist.pushed && history.back) {
       dexHist.pushed = false;
       history.back();          /* 방금 넣은 기록을 되돌려 다음 뒤로가기가 엉키지 않게 */
+      /* 되돌아간 기록에 ?dex= 가 남아 있으면 onPopState 가 걷어 낸다 */
+    } else {
+      stripQueryKeys(['dex']);
     }
   }
 
@@ -5985,6 +6009,7 @@
       dexHist.pushed = false;
       $('#dex-backdrop').hidden = true;
       document.body.style.overflow = '';
+      stripQueryKeys(['dex']);   /* 닫고 돌아온 주소에 ?dex= 가 남지 않게 */
       if (routeFromLocation()) sendCurrentPageView();
       return;
     }
@@ -7912,7 +7937,12 @@
 
     if (dexId) {
       switchTab('pokedex', { silent: true });
+      /* ?dex= 는 이 한 번만 쓰는 값이다 — 주소에 남겨 두면 새로고침마다 다시 열린다.
+         시트를 여는 pushState 가 깨끗한 주소를 기록하도록 먼저 걷어 낸다. */
+      stripQueryKeys(['dex', 'anchor']);
       setTimeout(function () { openDex(dexId); }, 80);
+    } else if (anchor) {
+      stripQueryKeys(['anchor']);
     }
   }
 
