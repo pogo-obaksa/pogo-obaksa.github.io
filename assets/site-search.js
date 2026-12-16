@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '20261216a';
+  var VERSION = '20261216b';
 
   /* 이 스크립트의 주소에서 사이트 루트를 구한다.
      https://…/assets/site-search.js?v=… → https://…/  (하위 폴더 배포도 그대로 동작) */

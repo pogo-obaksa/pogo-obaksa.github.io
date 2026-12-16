@@ -13,8 +13,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '20261216a'
-SCRIPT_V = '20261216a'
+V = '20261216b'
+SCRIPT_V = '20261216b'
 
 BUTTON = ('<button class="site-search-btn" type="button" data-site-search-open '
           'aria-label="사이트 통합 검색" title="사이트 통합 검색 (Ctrl+K / Cmd+K)">'

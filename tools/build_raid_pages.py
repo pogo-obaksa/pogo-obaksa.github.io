@@ -19,7 +19,14 @@
   guide/*.html          공략 21편의 제목·요약(관련 공략 카드용)
 
 쓰는 파일
-  raid/<보스id>.html (33개) · raid/index.html · sitemap.xml
+  raid/<보스id>.html · raid/index.html · sitemap.xml
+
+색인 규칙 (2026-12-16)
+  기간이 끝난 옛 보스 페이지는 본문 틀이 서로 비슷해 검색에는 도움이 안 되고,
+  '가치 낮은 콘텐츠' 비중만 올린다. 그래서 phase_of() 가 'past' 인 보스 페이지만
+  <meta name="robots" content="noindex, follow"> 로 두고 sitemap.xml 에서도 뺀다.
+  페이지 자체와 허브 안 버튼·통합 검색 이동은 그대로 살려 둔다.
+  진행 중·예정·참고(ref) 보스는 지금처럼 index, follow 로 사이트맵에 남긴다.
 
 사용법
   python3 tools/build_raid_pages.py            # 생성
@@ -53,8 +60,8 @@ SITE = 'https://pogo-obaksa.github.io'
 SITE_NAME = '오박사의 포켓몬 백과사전'
 GA_ID = 'G-HXJPTGF30R'
 ADSENSE_ID = 'pub-2879207392914466'
-STYLES_V = '20261216a'
-SEARCH_V = '20261216a'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
+STYLES_V = '20261216b'
+SEARCH_V = '20261216b'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
 KST = timezone(timedelta(hours=9))
 
 # 레이드 페이지만의 작은 보정 — 보스 칩(.boss-chip)은 허브에서 한 줄 말줄임으로 쓰지만,
@@ -561,7 +568,7 @@ def boss_chip(data, boss, now):
         f'<span class="bc-top1">{esc(top)}</span></span></a>')
 
 
-def build_head(title, desc, keywords, url, crumb_items, modified):
+def build_head(title, desc, keywords, url, crumb_items, modified, robots='index, follow'):
     ld = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -604,7 +611,7 @@ def build_head(title, desc, keywords, url, crumb_items, modified):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="keywords" content="{esc(keywords)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#F4F7FA">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{SITE_NAME}">
@@ -1047,7 +1054,9 @@ def build_boss_page(data, boss, now, build_date, neighbors, same_period=True):
     ])
 
     crumb = [('홈', SITE + '/'), (raid_total_text(), SITE + '/raid/'), (kr, f'{SITE}/raid/{boss["id"]}.html')]
-    head = build_head(title, desc, keywords, f'{SITE}/raid/{boss["id"]}.html', crumb, build_date)
+    # 끝난 보스는 색인에서만 뺀다 (noindex, follow) — 허브·검색 이동은 그대로
+    robots = 'noindex, follow' if phase == 'past' else 'index, follow'
+    head = build_head(title, desc, keywords, f'{SITE}/raid/{boss["id"]}.html', crumb, build_date, robots)
     neighbors_html = ''.join(boss_chip(data, n, now) for n in neighbors)
     neighbor_title = '같은 시기 레이드 보스' if same_period else '다른 레이드 보스'
     neighbor_lead = ('같은 기간에 열리는 보스란다. 파티를 한 번에 짜 둘 때 같이 보렴.' if same_period
@@ -1245,8 +1254,11 @@ def sitemap_block(loc, lastmod, changefreq, priority):
             '  </url>\n')
 
 
-def build_sitemap(data, build_date, existing_path):
-    """기존 항목(홈·친구추가·공략·정책)은 그대로 두고 레이드 항목만 새로 만든다."""
+def build_sitemap(data, build_date, existing_path, now=None):
+    """기존 항목(홈·친구추가·공략·정책)은 그대로 두고 레이드 항목만 새로 만든다.
+
+    기간이 끝난 보스(phase 'past')는 색인 대상이 아니라 사이트맵에서도 뺀다.
+    """
     kept = []
     if os.path.exists(existing_path):
         src = open(existing_path, encoding='utf-8').read()
@@ -1263,8 +1275,10 @@ def build_sitemap(data, build_date, existing_path):
             kept.append(sitemap_block(loc, field('lastmod'), field('changefreq', 'monthly'),
                                       field('priority', '0.5')))
 
+    now = now or datetime.now(KST)
+    open_bosses = [b for b in data.bosses if phase_of(b, now) != 'past']
     raid_blocks = [sitemap_block(SITE + '/raid/', build_date, 'daily', '0.9')]
-    for b in data.bosses:
+    for b in open_bosses:
         raid_blocks.append(sitemap_block(f'{SITE}/raid/{b["id"]}.html', build_date, 'weekly', '0.7'))
 
     total = len(kept) + len(raid_blocks)
@@ -1272,6 +1286,7 @@ def build_sitemap(data, build_date, existing_path):
     header = (f'<?xml version="1.0" encoding="UTF-8"?>\n'
               f'<!-- {SITE_NAME} (포켓몬고 허브) — {SITE}/\n'
               f'     정적 페이지 {len(kept)} + 레이드 {len(raid_blocks)} = 총 {total}개 URL.\n'
+              f'     끝난 옛 보스 {len(data.bosses) - len(open_bosses)}개는 noindex 라 사이트맵에서 뺐다.\n'
               f'     정적 페이지 항목은 기존 sitemap.xml 값을 그대로 두고, 레이드 항목만 tools/build_raid_pages.py 가,\n'
               f'     이벤트 항목만 tools/build_event_pages.py 가 다시 만든다. -->\n'
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
@@ -1363,9 +1378,11 @@ def check_note_consistency(data):
     return problems
 
 
-def check_pages(pages, data, sitemap, build_date):
+def check_pages(pages, data, sitemap, build_date, now=None):
     """생성한 페이지·사이트맵이 배포해도 되는 상태인지 검사한다. 문제 목록을 돌려준다."""
     problems = []
+    now = now or datetime.now(KST)
+    past_ids = {b['id'] for b in data.bosses if phase_of(b, now) == 'past'}
     titles, descs, canonicals = {}, {}, {}
 
     problems += check_note_consistency(data)
@@ -1418,9 +1435,21 @@ def check_pages(pages, data, sitemap, build_date):
             if not (os.path.isfile(target) or os.path.isdir(target)):
                 problems.append(f'{where}: 끊긴 링크 {href}')
 
-        # 이 페이지가 사이트맵에 있는지
+        # 이 페이지가 사이트맵에 있는지 — 끝난 보스는 반대로 없어야 한다
         url = can_m.group(1) if can_m else ''
-        if url and f'<loc>{url}</loc>' not in sitemap:
+        robots_m = re.search(r'<meta name="robots" content="(.*?)">', html_text)
+        robots = robots_m.group(1) if robots_m else ''
+        if name in past_ids:
+            if 'noindex' not in robots:
+                problems.append(f'{where}: 끝난 보스인데 robots 가 {robots!r}')
+            if url and f'<loc>{url}</loc>' in sitemap:
+                problems.append(f'{where}: 끝난 보스인데 사이트맵에 남아 있다')
+        elif name != 'index':
+            if 'noindex' in robots:
+                problems.append(f'{where}: 진행·예정 보스인데 noindex 다')
+            if url and f'<loc>{url}</loc>' not in sitemap:
+                problems.append(f'{where}: 사이트맵에 {url} 없음')
+        elif url and f'<loc>{url}</loc>' not in sitemap:
             problems.append(f'{where}: 사이트맵에 {url} 없음')
 
     for title, where in titles.items():
@@ -1454,8 +1483,10 @@ def check_pages(pages, data, sitemap, build_date):
                 path = os.path.join(path, 'index.html')
             if not os.path.isfile(path):
                 problems.append(f'sitemap.xml: 파일이 없는 URL {loc}')
-        if len(locs) != len(data.bosses) + 1 + len([l for l in locs if '/raid/' not in l]):
-            problems.append('sitemap.xml: 레이드 URL 이 33+1개가 아니다')
+        want_raid = len([b for b in data.bosses if b['id'] not in past_ids]) + 1
+        got_raid = len([l for l in locs if '/raid/' in l])
+        if got_raid != want_raid:
+            problems.append(f'sitemap.xml: 레이드 URL 이 {got_raid}개 (진행·예정 {want_raid}개여야 한다)')
 
     return problems
 
@@ -1477,10 +1508,10 @@ def main(argv=None):
         nb, same_period = neighbors_of(data, b)
         pages[b['id']] = build_boss_page(data, b, now, build_date, nb, same_period)
     pages['index'] = build_index_page(data, now, build_date)
-    sitemap = build_sitemap(data, build_date, os.path.join(ROOT, 'sitemap.xml'))
+    sitemap = build_sitemap(data, build_date, os.path.join(ROOT, 'sitemap.xml'), now)
 
     if args.check:
-        problems = check_pages(pages, data, sitemap, build_date)
+        problems = check_pages(pages, data, sitemap, build_date, now)
         print(f'[check] 보스 페이지 {len(pages) - 1}개 + 목록 1개 · 사이트맵 {sitemap.count("<url>")}개 URL')
         if problems:
             print(f'[check] 문제 {len(problems)}건')

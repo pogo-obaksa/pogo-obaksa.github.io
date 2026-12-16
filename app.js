@@ -23,6 +23,7 @@
   var SPRITE_MAP = window.HUB_SPRITE_MAP || {};
   var CATCH_DEX = window.HUB_CATCH_DEX || {};
   var CATCH_STATS = window.HUB_CATCH_STATS || {};
+  var DEX_NOTES = window.HUB_DEX_NOTES || {};
 
   /* ── 도감에 폼을 붙인다 ─────────────────────────────────────
      data/pokedex-forms.js 의 HUB_DEX_FORMS(지역 폼·특수 폼)를 기본 종 바로 뒤에 넣는다.
@@ -5075,6 +5076,153 @@
       '<div class="dex-evo' + (wrap ? ' is-wrap' : '') + '">' + stages + '</div>';
   }
 
+  /* ─────────────── 도감 상세 · 오박사의 한마디 ───────────────
+     두 계층으로 만든다.
+       1) data/dex-notes.js 에 사람이 쓴 코멘트 — 획득법·진화·관련 공략 링크까지 붙는다.
+       2) 나머지는 배틀리그 티어·레이드(PvE) 티어·레이드 카운터·종족값·진화 단계로 한 줄을 만든다.
+     그래서 도감 1,124종 어느 것을 열어도 빈칸이 없다. */
+  var DEX_NOTE_IX = null;
+  var LEAGUE_KO = { '1500': '슈퍼리그', '2500': '하이퍼리그', '10000': '마스터리그' };
+
+  /* '그림자 나인테일' · '메가리자몽 X' · '원시그란돈' → 도감 이름 '나인테일' · '리자몽' · '그란돈' */
+  function dexNoteKey(name) {
+    var s = String(name || '').replace(/\s+/g, ' ').trim();
+    var m = s.match(/^(그림자|메가|원시)\s*(.+)$/);
+    if (m) s = m[2].replace(/\s+[XY]$/, '');
+    return s.trim();
+  }
+
+  /* 티어·카운터 데이터를 도감 이름 기준으로 한 번만 훑어 둔다 */
+  function dexNoteIndex() {
+    if (DEX_NOTE_IX) return DEX_NOTE_IX;
+    var ix = { pvp: {}, pve: {}, raid: {} };
+    Object.keys(PVP_TIER || {}).forEach(function (lg) {
+      (PVP_TIER[lg] || []).forEach(function (e) {
+        var k = dexNoteKey(e.n), cur = ix.pvp[k];
+        if (!cur || e.r < cur.r) ix.pvp[k] = { r: e.r, lg: lg, role: e.role || '' };
+      });
+    });
+    Object.keys(PVE_TIER || {}).forEach(function (tp) {
+      (PVE_TIER[tp] || []).forEach(function (e) {
+        if (!e.dex) return;
+        var cur = ix.pve[e.dex];
+        if (!cur || e.r < cur.r) ix.pve[e.dex] = { r: e.r, type: tp };
+      });
+    });
+    /* 레이드 카운터는 지금·곧 열리는 보스를 먼저 본다 (끝난 보스만 있으면 그것도 쓴다) */
+    Object.keys(RAID_TOP || {}).forEach(function (bid) {
+      var b = null;
+      for (var i = 0; i < BOSSES.length; i++) { if (BOSSES[i].id === bid) { b = BOSSES[i]; break; } }
+      if (!b) return;
+      var ph = bossPhase(b);
+      var live = (ph === 'now' || ph === 'rot' || ph === 'soon') ? 0 : 1;
+      (RAID_TOP[bid] || []).forEach(function (e, idx) {
+        var k = dexNoteKey(e.n), cur = ix.raid[k], rank = idx + 1;
+        var best = { rank: rank, boss: b.kr, live: live };
+        if (!cur || best.live < cur.live || (best.live === cur.live && rank < cur.rank)) ix.raid[k] = best;
+      });
+    });
+    DEX_NOTE_IX = ix;
+    return ix;
+  }
+
+  function dexAutoNote(p) {
+    var ix = dexNoteIndex();
+    var key = dexNoteKey(p.n);
+    var pv = ix.pvp[key], pve = ix.pve[p.id], rd = ix.raid[key];
+    var v = p.id % 3;
+
+    if (pv && pv.r <= 5) {
+      var lg = LEAGUE_KO[pv.lg] || '배틀리그';
+      return {
+        tag: '배틀리그',
+        text: lg + ' ' + pv.r + '위' + (pv.role ? ' ' + pv.role : '') + ' 자리란다. 이 리그는 CP 상한이 있어서 공격이 낮은 개체가 오히려 유리하니, 개체값이 낮다고 바로 버리지 말고 순위 계산을 한 번 돌려 보렴.'
+      };
+    }
+    if (rd && rd.rank <= 3) {
+      return {
+        tag: '레이드',
+        text: (rd.live === 0 ? rd.boss + ' 레이드' : '레이드') + '에서 ' + rd.rank + '번째로 뽑히는 딜러란다. 약점 파티 여섯 자리에 넣어 두면 클리어가 눈에 띄게 빨라진단다.'
+      };
+    }
+    if (pve && pve.r <= 3) {
+      var tk = PGO.typeKo(pve.type);
+      return {
+        tag: '레이드',
+        text: tk + ' 타입 레이드 딜러 ' + pve.r + '위란다. ' + tk + '가 약점인 보스를 만나면 1픽으로 넣으렴.'
+      };
+    }
+    if (pv && pv.r <= 20) {
+      return {
+        tag: '배틀리그',
+        text: (LEAGUE_KO[pv.lg] || '배틀리그') + ' ' + pv.r + '위에 드는 ' + (pv.role || '픽') + '란다. 1픽은 아니어도 여섯 자리 중 하나를 든든하게 채우는 카드란다.'
+      };
+    }
+    if (pve && pve.r <= 10) {
+      var t2 = PGO.typeKo(pve.type);
+      return {
+        tag: '레이드',
+        text: t2 + ' 레이드 딜러 ' + pve.r + '위에 들어가는 화력이란다. ' + t2 + ' 1픽이 없을 때 두 번째 카드로 세우렴.'
+      };
+    }
+    if (rd) {
+      return {
+        tag: '레이드',
+        text: rd.boss + ' 레이드 카운터 상위 6마리에 드는 녀석이란다. 보스가 바뀌면 다시 확인하되, 약점 타입이 맞으면 한 자리는 남겨 둘 만하단다.'
+      };
+    }
+    if (p.ev) {
+      var parent = (window.HUB_EVO_PARENT || {})[String(p.id)];
+      if (parent) {
+        return {
+          tag: '진화',
+          text: (v === 0 ? '진화 사탕 ' + p.ev + '개가 더 필요한 중간 단계란다. ' : '') +
+            '공격 ' + p.a + '·방어 ' + p.d + '로 아직은 어중간하니, 최종 진화까지 사탕을 모아 한 번에 올리렴.'
+        };
+      }
+      var evt = [
+        '사탕 ' + p.ev + '개면 다음 단계로 간단다. 공격 ' + p.a + '에 방어 ' + p.d + '라 지금은 약하지만, 끝까지 올리면 레이드나 배틀리그에서 쓸 자리가 생긴단다.',
+        '진화 사탕 ' + p.ev + '개가 필요한 단계란다. 진화 전에도 도감 등록은 되니, 개체값 좋은 녀석부터 천천히 올리고 사탕은 파인열매로 모으렴.',
+        '아직 진화 전이라 공격 ' + p.a + '·방어 ' + p.d + '로는 싸움이 어렵단다. 사탕 ' + p.ev + '개를 모아 다음 단계로 넘기면 값어치가 달라진단다.'
+      ];
+      return { tag: '진화', text: evt[v] + (p.ev >= 100 ? ' 이 종은 진화 사탕이 ' + p.ev + '개라 마음이 급해진단다.' : '') };
+    }
+    if (p.d + p.s >= 400) {
+      var tank = [
+        '방어 ' + p.d + '·체력 ' + p.s + '라 맞으면서 버티는 힘이 좋단다. 배틀리그 뒤쪽 자리나 체육관 방어에서 쓸 만하단다.',
+        '공격은 ' + p.a + '로 낮은 대신 방어 ' + p.d + '·체력 ' + p.s + '란다. 때리는 쪽보다 버티는 쪽에 어울리는 종이란다.'
+      ];
+      return { tag: '육성', text: tank[v % 2] };
+    }
+    if (p.a >= 200) {
+      return {
+        tag: '레이드',
+        text: '공격 ' + p.a + '이라 화력은 있는 편이란다. 다만 방어 ' + p.d + '라 오래 서 있지는 못하니 딜러 자리에만 넣으렴.'
+      };
+    }
+    var tails = [
+      '도감을 채우는 수집용이란다. 레이드와 배틀리그 1군은 아니라서, 사탕과 모래는 다른 녀석에게 먼저 쓰렴.',
+      '성능보다 도감 번호를 채우는 쪽이란다. 파트너로 데리고 다니면 사탕이 ' + (p.bd || 3) + 'km마다 모인단다.',
+      '야생에서 흔히 만나는 수집용이란다. 한 마리 잡아 도감을 채우고, 이로치는 색이 다를 때만 챙기렴.'
+    ];
+    return { tag: '수집', text: tails[v] };
+  }
+
+  function dexNoteHTML(p) {
+    var cur = DEX_NOTES[String(p.id)];
+    var note = (cur && cur.text) ? { tag: cur.tag || '한마디', text: cur.text, links: cur.links || [] } : dexAutoNote(p);
+    if (!note) return '';
+    var links = (note.links || []).map(function (l) {
+      return '<a class="dex-note-link" href="' + l.h + '">' + uiIco('book') + l.t + '<span aria-hidden="true">→</span></a>';
+    }).join('');
+    return '<section class="dex-note" aria-label="오박사의 한마디">' +
+      '<p class="dn-head">' + uiIco('ball') + '<span class="dn-title">오박사의 한마디</span>' +
+        '<span class="dn-tag">' + note.tag + '</span></p>' +
+      '<p class="dn-text">' + note.text + '</p>' +
+      (links ? '<div class="dn-links">' + links + '</div>' : '') +
+    '</section>';
+  }
+
   function renderDexSheet() {
     var p = dexSheet.list[dexSheet.idx];
     if (!p) return;
@@ -5113,6 +5261,7 @@
           '</div>' +
         '</div>' +
       '</div>' +
+      dexNoteHTML(p) +
       formSwitchHTML(p) +
       gradSectionHTML(p) +
       '<h4 class="dex-h">100% 개체값 CP <span class="dex-h-sub">15/15/15 · 이 숫자면 완벽 개체</span></h4>' +

@@ -1194,6 +1194,26 @@ main{
 .dex-cp-note{margin:0 0 2px;font-size:11px;font-weight:600;color:var(--muted);}
 .dex-cp-note b{font-weight:800;color:#0F172A;}
 
+/* ── 도감 상세 · 오박사의 한마디 (data/dex-notes.js + app.js 자동 한 줄) ── */
+.dex-note{
+  margin:15px 0 3px;padding:12px 14px;border-radius:16px;
+  background:linear-gradient(135deg,#F0FDF9 0%,#F1F8FF 100%);
+  border:1px solid #BBEAD8;
+}
+.dn-head{display:flex;align-items:center;gap:5px;margin:0 0 6px;font-size:11.5px;font-weight:900;color:#047857;letter-spacing:.02em;}
+.dn-head .ui-ico{width:15px;height:15px;color:#0F9D6B;flex:0 0 auto;}
+.dn-tag{margin-left:auto;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #A7F3D0;color:#047857;font-size:10.5px;font-weight:800;letter-spacing:0;}
+.dn-text{margin:0;font-size:13.5px;line-height:1.72;color:#134E4A;}
+.dn-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.dex-note-link{
+  display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:11px;
+  background:#fff;border:1px solid #CFEDE2;color:#065F46;
+  font-size:12px;font-weight:800;text-decoration:none;line-height:1.35;
+}
+.dex-note-link:hover{border-color:#0F9D6B;color:#047857;}
+.dex-note-link .ui-ico{width:14px;height:14px;flex:0 0 auto;color:#0F9D6B;}
+@media(max-width:359px){ .dn-text{font-size:13px;} }
+
 /* ── 도감 상세 · CP → 개체값 역산 ── */
 .dex-iv{margin:0;}
 .ivx-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
