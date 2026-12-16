@@ -53,7 +53,8 @@ SITE = 'https://pogo-obaksa.github.io'
 SITE_NAME = '오박사의 포켓몬 백과사전'
 GA_ID = 'G-HXJPTGF30R'
 ADSENSE_ID = 'pub-2879207392914466'
-STYLES_V = '20261204f'
+STYLES_V = '20261216a'
+SEARCH_V = '20261216a'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
 KST = timezone(timedelta(hours=9))
 
 # 레이드 페이지만의 작은 보정 — 보스 칩(.boss-chip)은 허브에서 한 줄 말줄임으로 쓰지만,
@@ -645,7 +646,10 @@ def site_header(back_href, back_label):
         <span>포켓몬고 허브 · 한국 시간 기준</span>
       </span>
     </a>
-    <a class="home-link" href="{back_href}">{back_label}</a>
+    <div class="header-actions">
+      <a class="home-link" href="{back_href}">{back_label}</a>
+      <button class="site-search-btn" type="button" data-site-search-open aria-label="사이트 통합 검색" title="사이트 통합 검색 (Ctrl+K / Cmd+K)"><svg class="ss-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="M15.4 15.4 20 20"/></svg><span class="ss-btn-txt">검색</span><span class="ss-btn-key" aria-hidden="true">Ctrl K</span></button>
+    </div>
   </div>
 </header>'''
 
@@ -1141,6 +1145,7 @@ def build_boss_page(data, boss, now, build_date, neighbors, same_period=True):
 </main>
 
 {site_footer()}
+<script src="../assets/site-search.js?v={SEARCH_V}" defer></script>
 </body>
 </html>
 '''
@@ -1223,6 +1228,7 @@ def build_index_page(data, now, build_date):
 </main>
 
 {site_footer()}
+<script src="../assets/site-search.js?v={SEARCH_V}" defer></script>
 </body>
 </html>
 '''

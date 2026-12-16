@@ -33,6 +33,7 @@ web/pokemongo-hub/
 │   ├── pvp-tier.js       # 배틀리그 슈퍼 1500 · 하이퍼 2500 TOP 30 (PvPoke 랭킹 기준)
 │   ├── purify.js         # 그림자 정화 판독기·교환 계산기 보조 데이터 (빠른 선택 · 메가 보유 종 · 대표 그림자 딜러 · 교환 별의모래 표)
 │   ├── sprites.js        # 티어·카운터 한글 이름 → 도감번호 (아이콘 스프라이트 매핑)
+│   ├── search-index.js   # 통합 검색 인덱스 (자동 생성 — tools/build_search_index.py)
 │   └── guides.js         # 가이드 12편 본문(섹션·표·체크리스트·내부 이동 버튼)
 ├── assets/
 │   ├── og-card-v3.png    # 링크 공유 대표 카드(og:image · 1200×630 PNG) — 네이버 카페 모바일 좌우 크롭 대비 안전 여백판
@@ -42,6 +43,7 @@ web/pokemongo-hub/
 │   ├── og-card-v2.png    # 이전 카드(보존용) — 왼쪽 여백이 좁아 네이버 카페 앱에서 잘림, og 태그에서는 뺌
 │   ├── og-card.png       # 이전 파일명 카드(보존용) — og 태그에서는 뺌
 │   ├── og-obaksa.jpg     # 예전 썸네일(1024×1024 JPEG) — 보존용, og 태그에서는 뺌
+│   ├── site-search.js    # 상단 돋보기 통합 검색 — 모든 페이지 공용(모달·키보드·검색은 이 파일 하나)
 │   └── events/           # 시즌·메인 이벤트·GO패스 카드용 공식 배너 썸네일 160×160 JPEG (파일명 = 이벤트 id)
 ├── tools/build_pokedex.py # 도감 데이터 생성 스크립트 (pogoapi.net + PokeAPI → data/pokedex.js)
 ├── tools/build_dex_forms.py # 도감 폼 데이터 생성 스크립트 (pogoapi.net + trade-forms.js → data/pokedex-forms.js)
@@ -51,6 +53,8 @@ web/pokemongo-hub/
 ├── tools/build_event_pages.py # data/events.js → events/*.html(허브·월간·이벤트별) + 사이트맵 이벤트 항목 생성 스크립트
 ├── tools/check_events_hub.py  # /events/ 첫 화면 검사 — 로컬 서버로 PC 1280·모바일 390 스크린샷, 콘솔 에러·가로 넘침·내부 링크
 ├── tools/check_hero_dates.py  # /events/ 히어로 카드가 날짜가 지나며 다음 일정으로 갈리는지 가짜 시계로 검사
+├── tools/build_search_index.py # 통합 검색 인덱스 생성 (공략·도구·일정·레이드·도감 → data/search-index.js)
+├── tools/patch_site_search.py  # 상단 돋보기 단추·스크립트를 모든 페이지에 넣기(두 번 돌려도 같음)
 ├── tools/jsdata.py       # data/*.js 의 리터럴을 Node 없이 읽는 작은 파서 (빌드 도구 공용)
 ├── tests/verify.py       # headless chromium 자동 검증(로직 + 폰트·테마 + 도감 + 제휴 배너 + 스크린샷)
 ├── preview_mobile.png    # 390×844 미리보기
@@ -72,6 +76,7 @@ web/pokemongo-hub/
 
 하단 푸터에 **개인정보처리방침 · 이용약관 · 문의 · 면책조항 · 소개** 모달이 들어 있습니다.
 상단 헤더의 **「오박사의 포켓몬 백과사전」** 은 어느 탭·공략 글에서든 일정 탭 맨 위로 돌아가는 홈 버튼입니다(`#brand-home`).
+상단 헤더 오른쪽 **돋보기(검색)** 는 모든 페이지에서 같은 통합 검색을 엽니다 — `Ctrl/⌘+K`·`/` 로도 열리고, 공략 21편·도구/계산기·레이드 보스 34종·이벤트 일정·한글 도감 1,124종을 한 입력창에서 찾습니다(초성 `ㅁㄹ`·도감번호 `150` 도 됨). 목록은 `data/search-index.js` 이고, 데이터가 바뀌면 `python3 tools/build_search_index.py` 로 다시 만듭니다.
 링크 공유 카드는 `og:image` / `twitter:image` = `https://pogo-obaksa.github.io/assets/og-card-v3.png`(1200×630 PNG · `twitter:card=summary_large_image`)입니다. 홈·친구추가·공략 12편이 같은 카드를 씁니다. 이름을 바꾼 이유는 네이버 카페·카카오톡이 예전 `og-card.png`를 캐시해 두는 문제를 피하기 위해서입니다(카드를 다시 만들 때는 파일명을 `-v4`처럼 올려 주세요).
 
 `og-card-v3.png`는 `tools/make_og_card.py`로 다시 뽑을 수 있습니다(`python3 tools/make_og_card.py assets/og-card-v3.png`). 네이버 카페 모바일 앱이 이 카드를 좌우·아래로 잘라 보여 주기 때문에(2026-11-30 사용자 스크린샷 대조 실측: 원본 1200×630 기준 x≈151~1197, y≈2~552만 보임) 모든 글자·로고는 **x 155~1045, y 30~540** 안전 영역 안에 두고(실제 배치는 왼쪽 시작 x=172, 글자 y 38~526), 오른쪽 오박사 일러스트도 끝이 x 1065를 넘지 않게 배치했습니다. 카드를 고칠 때는 이 안전 영역을 유지하세요.

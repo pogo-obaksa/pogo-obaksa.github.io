@@ -47,7 +47,7 @@ SITE = R.SITE
 SITE_NAME = R.SITE_NAME
 GA_ID = R.GA_ID
 ADSENSE_ID = R.ADSENSE_ID
-STYLES_V = '20261212b'
+STYLES_V = R.STYLES_V
 EVENT_SHARE_V = '20261212a'
 KST = R.KST
 esc = R.esc
@@ -324,6 +324,7 @@ def shell(head_html, crumb_html, article_html, current=None, back_href='/#events
 
 {R.site_footer()}
 <script src="/js/event-share.js?v={EVENT_SHARE_V}"></script>
+<script src="../assets/site-search.js?v={R.SEARCH_V}" defer></script>
 </body>
 </html>
 '''

@@ -7730,8 +7730,41 @@
     if (!el || !el.closest) return;
     var hostCalc = el.closest('[data-calc]');
     if (hostCalc) showCalc(hostCalc.getAttribute('data-calc'), { track: false });
+    /* 티어 탭은 두 겹이다 — 종류(PvP·레이드) 안에 보기(순위·내 파티)가 있다.
+       안쪽(보기)부터 켜야 바깥(종류)을 켤 때 그 보기가 살아 있다. */
     var hostTier = el.closest('#tab-tier [data-tier-view]');
     if (hostTier && hostTier.tagName === 'ARTICLE') showTierView(hostTier.getAttribute('data-tier-view'), { track: false });
+    var hostKind = el.closest('#tab-tier [data-tier-kind-panel]');
+    if (hostKind) showTierKind(hostKind.getAttribute('data-tier-kind-panel'), { track: false });
+  }
+
+  /* ─────────────── 상단 돋보기 검색이 남긴 주소 받기 (assets/site-search.js) ───────────────
+     ?tab=<탭>&anchor=<id>   그 탭으로 가서 그 자리(접힌 카드·계산기)를 펴고 스크롤한다
+     ?tab=pokedex&dex=<번호>  도감 탭을 켜 둔 채 그 포켓몬 상세 시트를 바로 연다
+     주소를 받아 쓰기만 하고 주소창은 건드리지 않는다 — 뒤로가기가 그대로 살아 있다. */
+  function initSearchLanding() {
+    var qp;
+    try { qp = new URLSearchParams(location.search); } catch (e) { return; }
+    var anchor = qp.get('anchor');
+    var dexId = parseInt(qp.get('dex'), 10) || 0;
+
+    if (anchor) {
+      var el = document.getElementById(anchor);
+      if (el) {
+        if (el.tagName === 'DETAILS') el.open = true;
+        revealContaining(el);
+        setTimeout(function () {
+          if (el.scrollIntoView) {
+            try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { window.scrollTo(0, 0); }
+          }
+        }, 60);
+      }
+    }
+
+    if (dexId) {
+      switchTab('pokedex', { silent: true });
+      setTimeout(function () { openDex(dexId); }, 80);
+    }
   }
 
   function initCalcSwitch() {
@@ -7926,6 +7959,10 @@
     } else if (!routeFromLocation()) {
       switchTab('events', { silent: true });
     }
+
+    /* 상단 돋보기 검색 결과로 들어온 주소(?anchor= · ?dex=)는 탭을 고른 뒤에 편다 */
+    initSearchLanding();
+
     renderEvents();
 
     setInterval(function () {
