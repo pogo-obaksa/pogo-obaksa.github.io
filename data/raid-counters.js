@@ -240,5 +240,13 @@ window.HUB_RAID_TOP = {
     {n:'메가레쿠쟈', tag:'메가', t:['드래곤', '비행'], f:'에어슬래시', fEn:'Air Slash', c:'폭풍', cEn:'Hurricane', fe:0, ce:1, dps:36.3, eff:1.60, score:75},
     {n:'그림자 루기아', tag:'그림자', t:['에스퍼', '비행'], f:'신통력', fEn:'Extrasensory', c:'에어로블라스트', cEn:'Aeroblast', fe:0, ce:1, dps:33.0, eff:1.60, score:72},
     {n:'러브로스', tag:'일반', t:['페어리', '비행'], f:'요정의바람', fEn:'Fairy Wind', c:'공중날기', cEn:'Fly', fe:0, ce:0, dps:33.8, eff:1.60, score:62}
+  ],
+  'mega-froslass': [
+    {n:'메가리자몽 Y', tag:'메가', t:['불꽃', '비행'], f:'회오리불꽃', fEn:'Fire Spin', c:'블라스트번', cEn:'Blast Burn', fe:0, ce:1, dps:42.8, eff:1.60, score:100},
+    {n:'메가메타그로스', tag:'메가', t:['강철', '에스퍼'], f:'불릿펀치', fEn:'Bullet Punch', c:'코멧펀치', cEn:'Meteor Mash', fe:0, ce:1, dps:39.1, eff:1.60, score:99},
+    {n:'그림자 칠색조', tag:'그림자', t:['불꽃', '비행'], f:'불태우기', fEn:'Incinerate', c:'성스러운불꽃', cEn:'Sacred Fire', fe:0, ce:1, dps:38.7, eff:1.60, score:92},
+    {n:'그림자 메타그로스', tag:'그림자', t:['강철', '에스퍼'], f:'불릿펀치', fEn:'Bullet Punch', c:'코멧펀치', cEn:'Meteor Mash', fe:0, ce:1, dps:39.7, eff:1.60, score:90},
+    {n:'레시라무', tag:'일반', t:['드래곤', '불꽃'], f:'불꽃엄니', fEn:'Fire Fang', c:'크로스플레임', cEn:'Fusion Flare', fe:0, ce:1, dps:37.4, eff:1.60, score:89},
+    {n:'메가리자몽 X', tag:'메가', t:['불꽃', '드래곤'], f:'회오리불꽃', fEn:'Fire Spin', c:'블라스트번', cEn:'Blast Burn', fe:0, ce:1, dps:36.6, eff:1.60, score:86}
   ]
 };
