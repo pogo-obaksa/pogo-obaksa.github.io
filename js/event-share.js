@@ -547,21 +547,30 @@
     ]);
   }
 
-  /* canvas → PNG Blob (오염된 캔버스면 null) */
-  function toPng(canvas, cb) {
+  /* canvas → PNG. 오염된 캔버스면 blob 은 null.
+     wantDataUrl 이면 모바일 웹뷰 '꾹 눌러 저장'에 안정적인 dataURL 도 같이 돌려준다. */
+  function toPng(canvas, wantDataUrl, cb) {
     var done = false;
-    var finish = function (blob) { if (done) return; done = true; cb(blob); };
+    var dataUrl = '';
+    if (wantDataUrl) {
+      try { dataUrl = canvas.toDataURL('image/png') || ''; } catch (e0) { dataUrl = ''; }
+    }
+    var finish = function (blob) { if (done) return; done = true; cb(blob || null, dataUrl); };
     try {
       if (canvas.toBlob) {
         canvas.toBlob(function (blob) { finish(blob || null); }, 'image/png');
         return;
       }
-      var data = canvas.toDataURL('image/png');
-      var bin = atob(data.split(',')[1]);
-      var arr = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      finish(new Blob([arr], { type: 'image/png' }));
-    } catch (e) { finish(null); }
+      if (!dataUrl) dataUrl = canvas.toDataURL('image/png') || '';
+      if (dataUrl) {
+        var bin = atob(dataUrl.split(',')[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        finish(new Blob([arr], { type: 'image/png' }));
+        return;
+      }
+    } catch (e) { /* 아래 finish(null) */ }
+    finish(null);
   }
 
   /* 그리다가 오류가 나도 PNG 는 나오게 하는 최소 카드(제목·기간·푸터) */
@@ -616,16 +625,21 @@
     });
   }
 
-  function cardBlob(p, done) {
+  /* done(blob, dataUrl) — wantDataUrl 이 false 면 dataUrl 은 빈 문자열 */
+  function cardPng(p, wantDataUrl, done) {
     buildCard(p, { images: true }, function (canvas) {
-      toPng(canvas, function (blob) {
-        if (blob) { done(blob); return; }
+      toPng(canvas, wantDataUrl, function (blob, dataUrl) {
+        if (blob || dataUrl) { done(blob, dataUrl); return; }
         /* 그림 때문에 캔버스가 오염됐으면 그림 없이 한 번 더 — 저장 자체는 막히지 않게 */
         buildCard(p, { images: false }, function (canvas2) {
-          toPng(canvas2, function (blob2) { done(blob2 || null); });
+          toPng(canvas2, wantDataUrl, function (blob2, dataUrl2) { done(blob2 || null, dataUrl2 || ''); });
         });
       });
     });
+  }
+
+  function cardBlob(p, done) {
+    cardPng(p, false, function (blob) { if (done) done(blob || null); });
   }
 
   function fileName(p) {
@@ -634,6 +648,7 @@
   }
 
   function saveBlob(blob, name) {
+    if (!blob) return false;
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
@@ -646,15 +661,145 @@
       if (a.parentNode) a.parentNode.removeChild(a);
       try { URL.revokeObjectURL(url); } catch (e) { /* 이미 해제됨 */ }
     }, 10000);
+    return true;
+  }
+
+  /* ─────────────── 모바일·인앱 카드 미리보기(꾹 눌러 저장) ───────────────
+     안드로이드 웹뷰·카카오톡·네이버 앱은 <a download> 를 눌러도 파일이 저장되지 않고
+     조용히 무시된다. 그래서 모바일에서는 카드 PNG 를 화면에 띄워 길게 눌러 저장하거나
+     Web Share 로 넘기게 한다. 데스크톱은 예전처럼 즉시 다운로드한다. */
+  var cardModal = null;
+
+  function isMobileBrowser() {
+    return /Android|iPhone|iPad|iPod|Mobile|wv|KAKAOTALK|NAVER/i.test(navigator.userAgent || '');
+  }
+
+  function closeCardModal() {
+    if (!cardModal) return;
+    var m = cardModal;
+    cardModal = null;
+    document.removeEventListener('keydown', m.onKey, true);
+    if (m.prevOverflow !== undefined) document.body.style.overflow = m.prevOverflow;
+    if (m.objectUrl) { try { URL.revokeObjectURL(m.objectUrl); } catch (e) { /* 이미 해제됨 */ } }
+    if (m.el && m.el.parentNode) m.el.parentNode.removeChild(m.el);
+  }
+
+  function showCardModal(p, blob, dataUrl, hooks) {
+    hooks = hooks || {};
+    var say = hooks.toast || toast;
+    closeCardModal();
+    var name = fileName(p);
+    var src = dataUrl || '';
+    var objectUrl = '';
+    if (!src && blob) { objectUrl = URL.createObjectURL(blob); src = objectUrl; }
+
+    var overlay = document.createElement('div');
+    overlay.id = 'ev-card-modal';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', '이벤트 카드 미리보기');
+    overlay.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:300;background:rgba(15,23,42,.84);display:flex;' +
+      'align-items:center;justify-content:center;padding:16px;box-sizing:border-box;';
+
+    var panel = document.createElement('div');
+    panel.style.cssText = 'width:92vw;max-width:520px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;' +
+      'background:#FFFFFF;border-radius:20px;padding:14px 14px 16px;box-sizing:border-box;' +
+      'box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px;align-items:stretch;' +
+      'font-family:' + CARD_FONT + ';';
+
+    var img = document.createElement('img');
+    img.src = src;
+    img.alt = (p.title || '이벤트') + ' 카드 이미지';
+    img.style.cssText = 'display:block;width:auto;max-width:100%;max-height:70vh;border-radius:16px;' +
+      'margin:0 auto;background:#EDF4FC;';
+
+    var guide = document.createElement('p');
+    guide.textContent = '📱 이미지를 길게(꾹) 눌러 저장하거나 아래 버튼으로 공유·저장하렴';
+    guide.style.cssText = 'margin:0;text-align:center;font-size:13.5px;line-height:1.55;font-weight:700;' +
+      'color:#3F4E63;word-break:keep-all;';
+
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;align-items:stretch;';
+    var btnBase = 'flex:1 1 0;min-width:0;padding:12px 8px;border-radius:12px;border:0;font-size:14px;' +
+      'font-weight:800;line-height:1.2;cursor:pointer;font-family:inherit;white-space:nowrap;';
+
+    var dlBtn = document.createElement('button');
+    dlBtn.type = 'button';
+    dlBtn.textContent = '다운로드';
+    dlBtn.style.cssText = btnBase + 'background:#0284C7;color:#FFFFFF;';
+    dlBtn.addEventListener('click', function () {
+      try { if (blob) saveBlob(blob, name); } catch (e) { /* 저장 시도만 */ }
+      say('다운로드를 시도했단다. 안 되면 이미지를 길게(꾹) 눌러 저장해 보렴');
+    });
+
+    var shareBtn = document.createElement('button');
+    shareBtn.type = 'button';
+    shareBtn.textContent = '공유 / 저장';
+    shareBtn.style.cssText = btnBase + 'background:#047857;color:#FFFFFF;';
+    shareBtn.addEventListener('click', function () {
+      var file = null;
+      try {
+        if (typeof File !== 'undefined' && blob) file = new File([blob], name, { type: 'image/png' });
+      } catch (e) { file = null; }
+      if (file && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        navigator.share({ files: [file], title: p.title || '오박사 이벤트 카드' }).then(function () {
+          say('카드를 공유했단다!');
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          say('공유가 막혔구나. 이미지를 길게(꾹) 눌러 저장해 보렴');
+        });
+      } else {
+        say('이 브라우저는 공유 기능을 지원하지 않구나. 이미지를 길게 꾹 눌러 저장해 보렴');
+      }
+    });
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.textContent = '닫기';
+    closeBtn.style.cssText = btnBase + 'background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;';
+    closeBtn.addEventListener('click', closeCardModal);
+
+    row.appendChild(dlBtn);
+    row.appendChild(shareBtn);
+    row.appendChild(closeBtn);
+    panel.appendChild(img);
+    panel.appendChild(guide);
+    panel.appendChild(row);
+    overlay.appendChild(panel);
+
+    var onKey = function (e) {
+      if (e.key === 'Escape' || e.keyCode === 27) {
+        e.stopPropagation();
+        if (e.preventDefault) e.preventDefault();
+        closeCardModal();
+      }
+    };
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeCardModal(); });
+    document.addEventListener('keydown', onKey, true);
+
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.body.appendChild(overlay);
+    cardModal = { el: overlay, onKey: onKey, prevOverflow: prevOverflow, objectUrl: objectUrl };
+    try { closeBtn.focus(); } catch (e) { /* 포커스 실패해도 모달은 뜬다 */ }
   }
 
   function saveCard(p, btn, hooks) {
     hooks = hooks || {};
     var say = hooks.toast || toast;
     if (btn && btn.getAttribute('aria-busy') === 'true') return;
+    var mobile = isMobileBrowser();
     var reset = btnBusy(btn, '카드 그리는 중…');
-    cardBlob(p, function (blob) {
+    cardPng(p, mobile, function (blob, dataUrl) {
       reset();
+      if (!blob && !dataUrl) { say('이미지를 만들지 못했구나. 잠시 뒤 다시 눌러 보렴'); return; }
+      if (mobile) {
+        showCardModal(p, blob, dataUrl, hooks);
+        btnFlash(btn, '✓ 카드 준비 완료', 'is-done');
+        say('이미지를 꾹 눌러 저장하거나 공유해 보렴');
+        if (hooks.track) hooks.track('event_card_save', { event_id: p.id || '', category: p.category || '' });
+        return;
+      }
       if (!blob) { say('이미지를 만들지 못했구나. 잠시 뒤 다시 눌러 보렴'); return; }
       saveBlob(blob, fileName(p));
       btnFlash(btn, '✓ 저장했단다', 'is-done');
