@@ -1171,7 +1171,7 @@ def page_winter(data, events):
         rows.append([mon_cell(data, m.get('dex'), m.get('name')), esc(m.get('role', '')),
                      '이로치 O' if m.get('shiny') else '—'])
     near = []
-    for eid in ('lugia', 'mega-glalie', 'lugia-raid-hour', 'delibird-spotlight', 'hatch-day-dec26', 'new-years-2027'):
+    for eid in ('lugia', 'mega-glalie', 'lugia-raid-hour', 'gbl-dec-w4', 'delibird-spotlight', 'hatch-day-dec26', 'new-years-2027'):
         e = events.get(eid)
         if e:
             near.append([f'{mdw(dt(e["start"]))}', esc(e['title']), esc(e.get('badge') or '')])
@@ -1197,6 +1197,10 @@ def page_winter(data, events):
                 para('연말 이벤트의 핵심은 <strong>겨울 의상</strong>이란다. 덩쿠리 계열과 팔데아 우파, 토오가 '
                      '새 옷을 입고 나오니, 이로치까지 노린다면 이번 주가 기회란다.')
                 + table('윈터 홀리데이 신규·주요 등장', ['포켓몬', '등장', '이로치'], rows)
+                + para('겨울 의상 덩쿠림보와 토오는 3성 레이드 보스로 나온단다. 약점과 추천 카운터 TOP 6는 '
+                       '<a href="../raid/winter-tangrowth.html">겨울 의상 덩쿠림보 공략</a>·'
+                       '<a href="../raid/winter-clodsire.html">겨울 의상 토오 공략</a>에서 '
+                       '한 장으로 정리했으니, 레이드 방을 열기 전에 보고 가렴.')
                 + tip('탄동 이로치는 이번이 처음',
                       '탄동은 1성 레이드에서 나오고 이로치가 이번에 처음 풀렸단다. 1성이라 혼자서도 빠르게 돌 수 있으니, '
                       '레이드를 도는 김에 한 번씩 확인해 보렴.'))
@@ -1214,7 +1218,10 @@ def page_winter(data, events):
     body += sec('ev-week', '같은 주에 겹치는 일정',
                 para('윈터 홀리데이 기간(12/22~28)과 앞뒤로 맞물리는 일정이란다. 아래 표를 보고 '
                      '한 번에 동선을 짜 두면 좋단다.')
-                + table('윈터 홀리데이 전후 일정', ['날짜', '일정', '구분'], near))
+                + table('윈터 홀리데이 전후 일정', ['날짜', '일정', '구분'], near)
+                + para('이 기간에는 배틀리그도 <strong>마스터리그 메가 에디션 + 홀리데이컵</strong>(12/23 06:00 ~ 12/30 06:00)이 '
+                       '이어져서, 레이드 사이에 배틀리그를 돌 계획이면 '
+                       '<a href="/#tier">배틀리그 티어 · IV</a>에서 상위 개체와 약점을 같이 확인하렴.'))
 
     body += sec('ev-plan', '연말에 챙길 것',
                 check([
@@ -1227,8 +1234,12 @@ def page_winter(data, events):
     body += '</div>'
 
     body += tools_block('연말 이벤트와 함께 쓰는 도구', [
+        ('../raid/winter-tangrowth.html', '겨울 의상 덩쿠림보 카운터', '3성 레이드 약점·포획 CP·추천 카운터 TOP 6'),
+        ('../raid/winter-clodsire.html', '겨울 의상 토오 카운터', '3성 레이드 약점·포획 CP·추천 카운터 TOP 6'),
         ('../raid/mega-glalie.html', '메가얼음귀신 공략', '약점·포획 CP·추천 카운터'),
         ('../raid/lugia.html', '루기아 공략', '같은 주 5성 레이드'),
+        ('../raid/', '레이드 보스 전체 카운터', f'지금·곧 시작 보스 {len(data.bosses)}종 한눈에'),
+        ('/#tier', '배틀리그 티어 · IV', '마스터리그·홀리데이컵 대비'),
         ('2026-12.html', '12월 이벤트 총정리', '연말 일정 전체'),
     ])
     body += fineprint()

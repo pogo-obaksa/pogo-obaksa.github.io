@@ -60,8 +60,8 @@ SITE = 'https://pogo-obaksa.github.io'
 SITE_NAME = '오박사의 포켓몬 백과사전'
 GA_ID = 'G-HXJPTGF30R'
 ADSENSE_ID = 'pub-2879207392914466'
-STYLES_V = '20261216b'
-SEARCH_V = '20261216b'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
+STYLES_V = '20261221a'
+SEARCH_V = '20261221a'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
 KST = timezone(timedelta(hours=9))
 
 # 레이드 페이지만의 작은 보정 — 보스 칩(.boss-chip)은 허브에서 한 줄 말줄임으로 쓰지만,
@@ -98,7 +98,7 @@ REGION_PREFIX = {
     'Paldean ': 'Paldean',
 }
 
-STRIP_PREFIX = ('Mega ', 'Shadow ', 'Gigantamax ', 'Dynamax ', 'Primal ')
+STRIP_PREFIX = ('Mega ', 'Shadow ', 'Gigantamax ', 'Dynamax ', 'Primal ', 'Winter Attire ', 'Holiday ')
 
 FORM_SUFFIX = ('Normal', 'Attack', 'Defense', 'Speed', 'Therian', 'Incarnate', 'Origin', 'Altered')
 
@@ -720,6 +720,50 @@ def related_guides(data, slugs):
             f'<a class="guide-hub-back" href="/#raids">← 레이드 카운터로 돌아가기</a></section>')
 
 
+WINTER_EVENT = {
+    'id': 'winter-holiday',
+    'title': '윈터 홀리데이 2026',
+    'start': '2026-12-22T10:00:00+09:00',
+    'end': '2026-12-28T20:00:00+09:00',
+    'when': '12/22 10:00 ~ 12/28 20:00',
+    'desc': '겨울 의상 4종 첫 등장 · 탄동 이로치 · 메가얼음귀신 슈퍼 맥스 · 3성 레이드 카운터',
+    'href': '/events/winter-holiday.html',
+}
+
+
+def pinned_event_html(now, prefix=''):
+    """레이드 목록 맨 위에 고정하는 진행 중·예정 메인 이벤트 배너.
+
+    기간이 지나면 빌드할 때 사라진다(포켓몬고허브는 매일 새벽 4시에 다시 빌드한다).
+    아이콘·색·배치는 styles.css 의 .winter-pin 이 맡는다.
+    """
+    start, end = parse_iso(WINTER_EVENT['start']), parse_iso(WINTER_EVENT['end'])
+    if now >= end:
+        return ''
+    pre = prefix
+    return (
+        f'<div class="winter-pin" data-pin-until="{WINTER_EVENT["end"]}">'
+        f'<a class="winter-pin-main" href="{pre}{WINTER_EVENT["href"].lstrip("/")}">'
+        '<span class="winter-pin-ico" aria-hidden="true">🎁</span>'
+        '<span class="winter-pin-text">'
+        f'<span class="winter-pin-kicker">메인 이벤트 · {esc(WINTER_EVENT["when"])} (KST)</span>'
+        f'<strong class="winter-pin-title">{esc(WINTER_EVENT["title"])} 공략</strong>'
+        f'<span class="winter-pin-desc">{esc(WINTER_EVENT["desc"])}</span>'
+        '</span>'
+        '<span class="winter-pin-go" aria-hidden="true">→</span>'
+        '</a>'
+        '<div class="winter-pin-links">'
+        f'<a href="{pre}{WINTER_EVENT["href"].lstrip("/")}">이벤트 공략</a>'
+        f'<a href="{pre}raid/winter-tangrowth.html">겨울 의상 덩쿠림보 카운터</a>'
+        f'<a href="{pre}raid/winter-clodsire.html">겨울 의상 토오 카운터</a>'
+        f'<a href="{pre}raid/lugia.html">루기아 카운터</a>'
+        f'<a href="{pre}raid/mega-glalie.html">메가얼음귀신 카운터</a>'
+        f'<a href="{pre}#tier">배틀리그 티어 · IV</a>'
+        '</div>'
+        '</div>'
+    )
+
+
 def quick_nav():
     """글 상단 상시 도구 칩 — 2026-12-15 빌드에 맞춰 템플릿으로 편입."""
     return ('<nav class="guide-quick" aria-label="상시 도구 바로가기">'
@@ -1033,6 +1077,14 @@ def build_boss_page(data, boss, now, build_date, neighbors, same_period=True):
     note_html = ''
     if boss.get('note'):
         note_html = f'<div class="boss-note">{esc(boss["note"])}</div>'
+    ev = boss.get('event')
+    ev_tools = []
+    if ev:
+        note_html += ('<div class="gtip"><strong>' + esc(ev.get('label', '이벤트')) + ' — 같은 기간 이벤트</strong>'
+                      '<p>' + esc(ev.get('desc', '')) + '. 이벤트 전체 일정과 보너스는 '
+                      f'<a href="{esc(ev["href"])}">{esc(ev.get("label", "이벤트"))} 공략</a>에서 한눈에 보렴.</p></div>')
+        ev_tools = [(ev['href'], esc(ev.get('label', '이벤트')) + ' 공략', esc(ev.get('desc', '같은 기간 메인 이벤트'))),
+                    ('/#tier', '배틀리그 티어 · IV', '시즌 배틀리그·컵 대비')]
     if '슈퍼 메가' in boss['tier']:
         note_html += ('<div class="gtip"><strong>슈퍼 메가 레이드 안내</strong>'
                       '<p>방패를 쓰는 슈퍼 메가 레이드라, 참가자마다 메가진화 포켓몬을 1마리 데려와 방패를 깨야 한단다. '
@@ -1051,7 +1103,7 @@ def build_boss_page(data, boss, now, build_date, neighbors, same_period=True):
         ('/guide/buddy-best-buddy.html', '최고의 파트너 CP 부스트 활용법', '딜러를 버디로 두면 한 레벨분 더 세진단다'),
         ('/#pokedex', '도감에서 종족값 보기', '체력·방어로 난이도 판단'),
         ('/guide/raid-catch-party.html', '레이드 파티·포획 요령', '프리미어볼 더 받고 잡는 순서'),
-    ])
+    ] + ev_tools)
 
     crumb = [('홈', SITE + '/'), (raid_total_text(), SITE + '/raid/'), (kr, f'{SITE}/raid/{boss["id"]}.html')]
     # 끝난 보스는 색인에서만 뺀다 (noindex, follow) — 허브·검색 이동은 그대로
@@ -1213,6 +1265,8 @@ def build_index_page(data, now, build_date):
   <nav class="policy-crumb" aria-label="위치">
     <a href="/">홈</a><span aria-hidden="true">›</span><span>레이드 보스 {total}종</span>
   </nav>
+
+{pinned_event_html(now, prefix='../')}
 
   <article class="panel prose guide-article">
 <header class="guide-head"><p class="guide-eyebrow">RAID BOSS INDEX</p><h1 class="guide-title" tabindex="-1">레이드 보스 {total}종 — 약점·카운터·포획 CP</h1><p class="guide-kicker">지금 열린 레이드부터 다음 로테이션까지</p><p class="guide-summary">보스마다 약점 배율·날씨 부스트·포획 CP·추천 카운터 TOP 6을 한 장에 정리했단다.

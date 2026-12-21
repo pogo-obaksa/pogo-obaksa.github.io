@@ -665,6 +665,7 @@
         '메가얼음귀신 슈퍼 맥스 메가 레벨 · 냉동빔+ 첫 개방',
         '12/26~28 · GO 포인트 일일 획득 한도 없음'
       ],
+      tabLink: { href: 'raid/winter-tangrowth.html', label: '겨울 의상 덩쿠림보 카운터' },
       page: 'events/winter-holiday.html'
     }),
     E('holiday-gift-timed-research', '홀리데이 기프트 시간 제한 리서치', '2026-12-25T00:00:00+09:00', '2026-12-28T20:00:00+09:00', 'event', {

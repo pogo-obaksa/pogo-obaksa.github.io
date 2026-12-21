@@ -248,5 +248,21 @@ window.HUB_RAID_TOP = {
     {n:'그림자 메타그로스', tag:'그림자', t:['강철', '에스퍼'], f:'불릿펀치', fEn:'Bullet Punch', c:'코멧펀치', cEn:'Meteor Mash', fe:0, ce:1, dps:39.7, eff:1.60, score:90},
     {n:'레시라무', tag:'일반', t:['드래곤', '불꽃'], f:'불꽃엄니', fEn:'Fire Fang', c:'크로스플레임', cEn:'Fusion Flare', fe:0, ce:1, dps:37.4, eff:1.60, score:89},
     {n:'메가리자몽 X', tag:'메가', t:['불꽃', '드래곤'], f:'회오리불꽃', fEn:'Fire Spin', c:'블라스트번', cEn:'Blast Burn', fe:0, ce:1, dps:36.6, eff:1.60, score:86}
+  ],
+  'winter-tangrowth': [
+    {n:'메가레쿠쟈', tag:'메가', t:['드래곤', '비행'], f:'에어슬래시', fEn:'Air Slash', c:'폭풍', cEn:'Hurricane', fe:0, ce:1, dps:33.5, eff:1.60, score:100},
+    {n:'메가리자몽 Y', tag:'메가', t:['불꽃', '비행'], f:'회오리불꽃', fEn:'Fire Spin', c:'블라스트번', cEn:'Blast Burn', fe:0, ce:1, dps:34.9, eff:1.60, score:100},
+    {n:'무한다이노', tag:'일반', t:['독', '드래곤'], f:'독찌르기', fEn:'Poison Jab', c:'다이맥스포', cEn:'Dynamax Cannon', fe:0, ce:1, dps:31.3, eff:1.00, score:95},
+    {n:'그림자 칠색조', tag:'그림자', t:['불꽃', '비행'], f:'불태우기', fEn:'Incinerate', c:'성스러운불꽃', cEn:'Sacred Fire', fe:0, ce:1, dps:31.5, eff:1.60, score:91},
+    {n:'그림자 보만다', tag:'그림자', t:['드래곤', '비행'], f:'불꽃엄니', fEn:'Fire Fang', c:'공중날기', cEn:'Fly', fe:0, ce:0, dps:33.9, eff:1.60, score:89},
+    {n:'레시라무', tag:'일반', t:['드래곤', '불꽃'], f:'불꽃엄니', fEn:'Fire Fang', c:'크로스플레임', cEn:'Fusion Flare', fe:0, ce:1, dps:30.6, eff:1.60, score:89}
+  ],
+  'winter-clodsire': [
+    {n:'메가뮤츠 Y', tag:'메가', t:['에스퍼'], f:'염동력', fEn:'Confusion', c:'사이코브레이크', cEn:'Psystrike', fe:0, ce:1, dps:52.9, eff:1.60, score:100},
+    {n:'메가뮤츠 X', tag:'메가', t:['에스퍼', '격투'], f:'염동력', fEn:'Confusion', c:'사이코브레이크', cEn:'Psystrike', fe:0, ce:1, dps:51.4, eff:1.60, score:96},
+    {n:'원시가이오가', tag:'원시', t:['물'], f:'폭포오르기', fEn:'Waterfall', c:'근원의파동', cEn:'Origin Pulse', fe:0, ce:1, dps:43.6, eff:1.60, score:85},
+    {n:'그림자 뮤츠', tag:'그림자', t:['에스퍼'], f:'염동력', fEn:'Confusion', c:'사이코브레이크', cEn:'Psystrike', fe:0, ce:1, dps:46.4, eff:1.60, score:77},
+    {n:'그림자 라티오스', tag:'그림자', t:['드래곤', '에스퍼'], f:'사념의박치기', fEn:'Zen Headbutt', c:'사이코키네시스', cEn:'Psychic', fe:0, ce:0, dps:37.0, eff:1.60, score:62},
+    {n:'가이오가', tag:'일반', t:['물'], f:'폭포오르기', fEn:'Waterfall', c:'근원의파동', cEn:'Origin Pulse', fe:0, ce:1, dps:33.4, eff:1.60, score:62}
   ]
 };
