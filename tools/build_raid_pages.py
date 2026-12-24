@@ -60,8 +60,8 @@ SITE = 'https://pogo-obaksa.github.io'
 SITE_NAME = '오박사의 포켓몬 백과사전'
 GA_ID = 'G-HXJPTGF30R'
 ADSENSE_ID = 'pub-2879207392914466'
-STYLES_V = '20261221a'
-SEARCH_V = '20261221a'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
+STYLES_V = '20261224a'
+SEARCH_V = '20261224a'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
 KST = timezone(timedelta(hours=9))
 
 # 레이드 페이지만의 작은 보정 — 보스 칩(.boss-chip)은 허브에서 한 줄 말줄임으로 쓰지만,
@@ -720,6 +720,18 @@ def related_guides(data, slugs):
             f'<a class="guide-hub-back" href="/#raids">← 레이드 카운터로 돌아가기</a></section>')
 
 
+# 보스별 검색 제목·설명·검색어 — <title> 60자, description 155자 이내로 실제 검색어를 넣는다 (2026-12-24)
+# 여기 없는 보스는 위 기본 템플릿을 그대로 쓴다.
+SEO_OVERRIDES = {
+    'mega-glalie': {
+        'title': '포켓몬고 메가얼음귀신 약점·카운터 TOP 6·100% CP | ' + SITE_NAME,
+        'desc': '포켓몬고 메가얼음귀신 메가 레이드 약점은 강철·격투·바위·불꽃. 포획 100% CP는 Lv.20 1,203(눈 날씨 Lv.25 1,504)이고 '
+                '최저 CP는 Lv.20 1,138이란다. 추천 카운터 TOP 6의 졸업 기술·DPS와 레이드 팁까지 한 장에 정리했단다.',
+        'keywords': '포켓몬고 메가얼음귀신, 메가얼음귀신 약점, 메가얼음귀신 카운터, 메가얼음귀신 100% CP, '
+                    '메가얼음귀신 레이드, Mega Glalie, 포켓몬고 레이드 보스',
+    },
+}
+
 WINTER_EVENT = {
     'id': 'winter-holiday',
     'title': '윈터 홀리데이 2026',
@@ -754,10 +766,10 @@ def pinned_event_html(now, prefix=''):
         '</a>'
         '<div class="winter-pin-links">'
         f'<a href="{pre}{WINTER_EVENT["href"].lstrip("/")}">이벤트 공략</a>'
+        f'<a class="is-hot" href="{pre}raid/mega-glalie.html">메가얼음귀신 카운터</a>'
         f'<a href="{pre}raid/winter-tangrowth.html">겨울 의상 덩쿠림보 카운터</a>'
         f'<a href="{pre}raid/winter-clodsire.html">겨울 의상 토오 카운터</a>'
         f'<a href="{pre}raid/lugia.html">루기아 카운터</a>'
-        f'<a href="{pre}raid/mega-glalie.html">메가얼음귀신 카운터</a>'
         f'<a href="{pre}#tier">배틀리그 티어 · IV</a>'
         '</div>'
         '</div>'
@@ -946,6 +958,12 @@ def build_boss_page(data, boss, now, build_date, neighbors, same_period=True):
         desc = f'{kr} {boss["tier"]} 약점은 {weak_short}. 날씨 부스트와 포획 CP, 추천 카운터 TOP 6를 정리했단다.'
     keywords = ', '.join([f'포켓몬고 {kr}', f'{kr} 약점', f'{kr} 카운터', f'{kr} 레이드',
                           f'{kr} CP', boss['en'], '포켓몬고 레이드 보스'])
+    seo = SEO_OVERRIDES.get(boss['id'])
+    if seo:
+        # 보스별로 검색 유입을 노려 직접 다듬은 제목·설명·검색어 (60자/155자 이내)
+        title = seo['title']
+        desc = seo['desc']
+        keywords = seo['keywords']
     summary = (f'{kr}의 약점·포획 날씨 부스트·포획 CP·추천 카운터 TOP 6을 한 장에 모았단다.\n'
                f'카운터 타입과 기술만 맞춰 가면 {boss["tier"]}도 훨씬 수월하단다.')
 
