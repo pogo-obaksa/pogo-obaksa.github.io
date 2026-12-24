@@ -163,7 +163,7 @@ def meta_desc(src):
     return strip_tags(m.group(1)) if m else ''
 
 
-# ────────────────────────────── 공략 21편 ──────────────────────────────
+# ────────────────────────────── 공략 22편 ──────────────────────────────
 def build_guides():
     items = []
     for name in sorted(os.listdir(GUIDE_DIR)):
@@ -191,7 +191,7 @@ def build_guides():
                           d=cut(kicker or summary, 90), k=k))
     # 공략 목록 페이지
     idx = read_page(os.path.join(GUIDE_DIR, 'index.html'))
-    items.append(dict(t='공략 21편 전체 보기', u='guide/',
+    items.append(dict(t='공략 22편 전체 보기', u='guide/',
                       c='guide', d=cut(meta_desc(idx) or page_title(idx), 90),
                       k=uniq_words('공략 목록 전체 모음 가이드 초보 복귀 ' + meta_desc(idx))))
     return items

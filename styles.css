@@ -945,9 +945,6 @@ main{
 }
 .footer-badges a:hover{border-color:#7DD3FC;background:#F8FCFF;color:var(--sky-deep);}
 .footer-badges a:active{transform:translateY(1px);}
-.footer-badges a.is-pick{border-color:#CDEBDC;background:#FAFDFB;color:#0F6B52;}
-.footer-badges a.is-pick::before{background:#5FCBA0;}
-.footer-badges a.is-pick:hover{border-color:#9FDCBF;background:#F1FBF6;color:#0B6B4F;}
 @media(max-width:470px){
   .footer-badges{gap:5px;margin:10px 0 6px;}
   .footer-badges a{font-size:11px;padding:3px 8px;gap:4px;}
