@@ -165,7 +165,9 @@ def phase_of(boss, now):
 
 
 def mult_label(m, none=0):
-    if none:
+    # 면역이 걸렸어도 배율이 0.39·0.24일 때만 '무효'다.
+    # 면역 + 약점 조합(예: 전기/비행의 땅)은 1.6 x 0.390625 = 0.625로 반감과 같은 배율이다.
+    if none and m <= 0.4:
         return '무효'
     if m > 2.5:
         return '이중 약점'
@@ -548,7 +550,8 @@ def sprite(dex_id, alt, cls='', size=40, lazy=True):
 def weak_chip(data, row):
     cls = 'weak-chip is-double' if row['mult'] > 2.5 else 'weak-chip'
     # 면역은 배율 대신 '무효'로 적는다 (반감 두 번으로 나온 0.391과 헷갈리지 않게)
-    val = '무효' if row.get('none') and row['mult'] >= 0.39 else f'×{row["mult"]:g}'
+    # 단 면역 + 약점으로 0.625가 된 조합은 반감과 같은 배율이라 ×0.625로 적는다
+    val = '무효' if row.get('none') and row['mult'] <= 0.4 else f'×{row["mult"]:g}'
     return f'<span class="{cls}">{type_chip(data, row["type"])}<b>{val}</b></span>'
 
 
@@ -816,7 +819,7 @@ def weakness_sentence(data, boss, weak, resist):
         lowest = sorted(resist, key=lambda r: r['mult'])[:3]
         by_key = {}
         for r in lowest:
-            key = 'none' if (r.get('none') and r['mult'] >= 0.39) else f'×{r["mult"]:g}'
+            key = 'none' if (r.get('none') and r['mult'] <= 0.4) else f'×{r["mult"]:g}'
             by_key.setdefault(key, []).append(data.type_ko(r['type']))
         segs = []
         for key in sorted(by_key):

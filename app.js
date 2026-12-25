@@ -3267,8 +3267,8 @@
     }).join('');
 
     var weak = table.filter(function (r) { return r.mult > 1.001; });
-    var resist = table.filter(function (r) { return r.mult < 0.99 && !r.none; });
-    var immune = table.filter(function (r) { return !!r.none; });
+    var immune = table.filter(function (r) { return !!r.none && r.mult <= 0.4; });
+    var resist = table.filter(function (r) { return r.mult < 0.99 && !(r.none && r.mult <= 0.4); });
     var summary = '방어 타입 <strong>' + PGO.typeKoList(defs).join(' · ') + '</strong> — 약점 ' + weak.length + '개' +
       (weak.length ? ' (최고 ' + weak[0].ko + ' ×' + weak[0].mult.toFixed(2) + ')' : '') +
       ', 반감 ' + resist.length + '개' + (immune.length ? ', 무효 ' + immune.length + '개' : '') + '.';
@@ -5240,8 +5240,9 @@
     }).join('') : '<p class="dex-none">약점이 없단다.</p>';
 
     var resistHTML = resist.length ? resist.map(function (w) {
-      /* 면역은 라벨로, 그 밖의 반감은 배율로 보여 준다 */
-      var val = w.none && w.mult >= 0.39 ? '무효' : '×' + multText(w.mult);
+      /* 면역은 라벨로, 그 밖의 반감은 배율로 보여 준다.
+         면역과 약점이 겹쳐 0.625배가 된 조합(예: 전기/비행의 땅)은 반감과 같은 배율이라 ×0.625로 적는다 */
+      var val = w.none && w.mult <= 0.4 ? '무효' : '×' + multText(w.mult);
       return '<span class="weak-chip">' +
         '<span class="type-chip" style="background:' + w.color + ';color:' + PGO.typeText(w.type) + '">' + w.ko + '</span>' +
         '<b>' + val + '</b></span>';
