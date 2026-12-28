@@ -61,7 +61,7 @@ SITE_NAME = '오박사의 포켓몬 백과사전'
 GA_ID = 'G-HXJPTGF30R'
 ADSENSE_ID = 'pub-2879207392914466'
 STYLES_V = '20261228d'
-SEARCH_V = '20261228b'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
+SEARCH_V = '20261229a'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
 KST = timezone(timedelta(hours=9))
 
 # 레이드 페이지만의 작은 보정 — 보스 칩(.boss-chip)은 허브에서 한 줄 말줄임으로 쓰지만,
@@ -1267,9 +1267,9 @@ def build_index_page(data, now, build_date):
     url = SITE + '/raid/'
     crumb = [('홈', SITE + '/'), (raid_total_text(), url)]
     head = build_head(title, desc, keywords, url, crumb, build_date,
-                     og_title='레이드 보스 카운터 총정리 — 약점·졸업 기술·포획 CP 38종 한눈에',
+                     og_title=f'레이드 보스 카운터 총정리 — 약점·졸업 기술·포획 CP {total}종 한눈에',
                      og_image='assets/og-raid-20261228.jpg',
-                     og_alt='레이드 보스 카운터 총정리 — 약점·졸업 기술·포획 CP 38종 한눈에')
+                     og_alt=f'레이드 보스 카운터 총정리 — 약점·졸업 기술·포획 CP {total}종 한눈에')
 
     item_list = {
         '@context': 'https://schema.org',

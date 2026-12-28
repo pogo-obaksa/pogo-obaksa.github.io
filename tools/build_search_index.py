@@ -28,7 +28,7 @@ from jsdata import read_literal  # noqa: E402
 
 OUT = os.path.join(ROOT, 'data', 'search-index.js')
 KST = timezone(timedelta(hours=9))
-VERSION = '20261228b'
+VERSION = '20261229a'
 
 GUIDE_DIR = os.path.join(ROOT, 'guide')
 RAID_DIR = os.path.join(ROOT, 'raid')

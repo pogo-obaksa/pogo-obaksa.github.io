@@ -1,6 +1,6 @@
 /* =========================================================
    오박사의 포켓몬 백과사전 — 일정 데이터 (한국 시간 KST 기준)
-   기준 확인일: 2026-12-28 (leekduck.com/events/ · pokemongohub.net 및 각 이벤트 상세 페이지·공식 공지 대조)
+   기준 확인일: 2026-12-29 (leekduck.com/events/ · pokemongohub.net 및 각 이벤트 상세 페이지·공식 공지 대조)
    - 모든 시각은 한국 표준시(+09:00) 고정값입니다. 기기 시간대와 무관하게 동작합니다.
    - desc·tip 은 사이트 말투와 같이 태초마을 오박사 말투(~단다·~란다·~구나·~하렴·~보렴·~자꾸나)로 쓴다.
      일반 반말(~야·~어·~나와·~사라져·~올라가·~열려)과 존댓말·'~다네'는 쓰지 않는다.
@@ -930,18 +930,18 @@
       page: 'events/winter-marathon-2027.html'
     }),
     E('shadow-palkia-jan2027', '그림자 펄기아 그림자 레이드', '2027-01-06T06:00:00+09:00', '2027-02-02T22:00:00+09:00', 'raid', {
-      badge: '그림자 5성', pokemonId: 484, priority: 68, boss: 'palkia',
+      badge: '그림자 5성', pokemonId: 484, priority: 68, boss: 'shadow-palkia',
       tags: ['물·드래곤', '정화 크리스탈'],
       desc: '1/6 06:00 ~ 2/2 22:00, 그림자 펄기아가 5성 그림자 레이드에 나온단다.\n물·드래곤이라 드래곤과 페어리가 1.6배 약점이구나.',
       tip: '그림자 레이드 보스는 체력이 깎이면 폭주하니 정화 크리스탈을 챙겨 가렴.\n이번 기간 공지에는 이로치 표기가 아직 없구나.',
       featuredMons: [
         { dex: 484, name: '펄기아 (그림자)', role: '5성 그림자 레이드 보스' }
       ],
-      tabLink: { href: 'raid/palkia.html', label: '펄기아 보스 공략' },
+      tabLink: { href: 'raid/shadow-palkia.html', label: '그림자 펄기아 보스 공략' },
       source: 'https://leekduck.com/events/shadow-palkia-in-shadow-raids-january-2027/'
     }),
     E('mega-latios-jan2027', '메가라티오스 메가 레이드', '2027-01-06T06:00:00+09:00', '2027-01-12T22:00:00+09:00', 'raid', {
-      badge: '메가 레이드', pokemonId: 10063, priority: 52, boss: 'latios',
+      badge: '메가 레이드', pokemonId: 10063, priority: 52, boss: 'mega-latios',
       desc: '메가라티오스가 1/6 06:00 ~ 1/12 22:00 메가 레이드에 나온단다.\n드래곤·에스퍼 조합이라 얼음·드래곤·고스트·악·페어리·벌레가 약점이구나.',
       tip: '1/6 18:00~19:00에는 메가라티오스 레이드 아워도 열린단다.\n메가 전설 레이드라 난도가 높으니 인원을 넉넉히 모아 들어가렴.',
       featuredMons: [
@@ -949,17 +949,17 @@
         { dex: 381, name: '라티오스', shiny: true, role: '레이드 포획 · 이로치 가능' }
       ],
       bonuses: ['1/6 18:00~19:00 · 메가라티오스 레이드 아워'],
-      tabLink: { href: 'raid/latios.html', label: '라티오스 보스 공략' },
+      tabLink: { href: 'raid/mega-latios.html', label: '메가라티오스 보스 공략' },
       source: 'https://leekduck.com/events/mega-latios-in-mega-raids-january-2027/'
     }),
     E('mega-latios-raid-hour', '메가라티오스 레이드 아워', '2027-01-06T18:00:00+09:00', '2027-01-06T19:00:00+09:00', 'raid', {
-      badge: '레이드 아워', pokemonId: 10063, priority: 72, boss: 'latios',
+      badge: '레이드 아워', pokemonId: 10063, priority: 72, boss: 'mega-latios',
       desc: '1/6 18:00~19:00 체육관마다 메가라티오스가 몰려온단다.\n메가 에너지를 한 번에 모으기 좋은 시간이구나.',
       tip: '일반 메가 레이드보다 단단하니 화력 좋은 드래곤·얼음·악 딜러를 앞세우렴.',
       featuredMons: [
         { dex: 10063, name: '메가라티오스', shiny: true, role: '레이드 아워 보스' }
       ],
-      tabLink: { href: 'raid/latios.html', label: '라티오스 보스 공략' },
+      tabLink: { href: 'raid/mega-latios.html', label: '메가라티오스 보스 공략' },
       source: 'https://leekduck.com/events/raidhour20270106/'
     }),
     E('machop-spotlight-jan07', '알통몬 스포트라이트 아워 (박사 전송 사탕 2배)', '2027-01-07T18:00:00+09:00', '2027-01-07T19:00:00+09:00', 'spotlight', {
@@ -1008,7 +1008,7 @@
       source: 'https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-12/'
     }),
     E('mega-latias-jan2027', '메가라티아스 메가 레이드', '2027-01-13T06:00:00+09:00', '2027-01-19T22:00:00+09:00', 'raid', {
-      badge: '메가 레이드', pokemonId: 10062, priority: 52, boss: 'latias',
+      badge: '메가 레이드', pokemonId: 10062, priority: 52, boss: 'mega-latias',
       desc: '메가라티아스가 1/13 06:00 ~ 1/19 22:00 메가 레이드에 나온단다.\n방어가 단단한 드래곤·에스퍼 보스라 인원을 넉넉히 모아 도전하렴.',
       tip: '1/13 18:00~19:00에는 메가라티아스 레이드 아워도 열린단다.\n라티오스보다 체력이 오래 버티니 파티를 꽉 채워 들어가렴.',
       featuredMons: [
@@ -1016,17 +1016,17 @@
         { dex: 380, name: '라티아스', shiny: true, role: '레이드 포획 · 이로치 가능' }
       ],
       bonuses: ['1/13 18:00~19:00 · 메가라티아스 레이드 아워'],
-      tabLink: { href: 'raid/latias.html', label: '라티아스 보스 공략' },
+      tabLink: { href: 'raid/mega-latias.html', label: '메가라티아스 보스 공략' },
       source: 'https://leekduck.com/events/mega-latias-in-mega-raids-january-2027/'
     }),
     E('mega-latias-raid-hour', '메가라티아스 레이드 아워', '2027-01-13T18:00:00+09:00', '2027-01-13T19:00:00+09:00', 'raid', {
-      badge: '레이드 아워', pokemonId: 10062, priority: 72, boss: 'latias',
+      badge: '레이드 아워', pokemonId: 10062, priority: 72, boss: 'mega-latias',
       desc: '1/13 18:00~19:00 체육관마다 메가라티아스가 몰려온단다.\n방어력이 높으니 인원이 모이는 번화가 체육관을 노려 보렴.',
       tip: '드래곤·얼음·악·고스트 딜러를 미리 편성해 두렴.',
       featuredMons: [
         { dex: 10062, name: '메가라티아스', shiny: true, role: '레이드 아워 보스' }
       ],
-      tabLink: { href: 'raid/latias.html', label: '라티아스 보스 공략' },
+      tabLink: { href: 'raid/mega-latias.html', label: '메가라티아스 보스 공략' },
       source: 'https://leekduck.com/events/raidhour20270113/'
     }),
     E('shroomish-spotlight-jan14', '버섯꼬 스포트라이트 아워 (별의모래 2배)', '2027-01-14T18:00:00+09:00', '2027-01-14T19:00:00+09:00', 'spotlight', {
@@ -1132,7 +1132,7 @@
       ]
     }),
     E('raikou-entei-suicune-jan2027', '라이코·앤테이·스이쿤 5성 레이드', '2027-01-20T06:00:00+09:00', '2027-01-26T22:00:00+09:00', 'raid', {
-      badge: '5성 레이드', pokemonId: 243, priority: 64,
+      badge: '5성 레이드', pokemonId: 243, priority: 64, boss: 'raikou',
       tags: ['성도 전설 3종', '이로치 가능'],
       desc: '1/20 06:00 ~ 1/26 22:00, 성도 지방의 전설 라이코·앤테이·스이쿤이 5성 레이드에 나온단다.\n전기(땅 약점)·불꽃(물·땅·바위 약점)·물(전기·풀 약점) 세 마리가 번갈아 뜨는구나.',
       tip: '1/20 18:00~19:00에는 세 마리 레이드 아워도 열린단다.\n원하는 보스 알을 확인하고 파티를 골라 들어가렴.',
@@ -1142,20 +1142,22 @@
         { dex: 245, name: '스이쿤', shiny: true, role: '5성 레이드 보스' }
       ],
       bonuses: ['세 마리 모두 이로치 등장 가능', '1/20 18:00~19:00 · 라이코·앤테이·스이쿤 레이드 아워'],
+      tabLink: { href: 'raid/raikou.html', label: '라이코 보스 공략' },
       source: 'https://leekduck.com/events/raikou-entei-suicune-in-5-star-raid-battles-january-2027/'
     }),
     E('mega-mawile-jan2027', '메가입치트 메가 레이드', '2027-01-20T06:00:00+09:00', '2027-01-26T22:00:00+09:00', 'raid', {
-      badge: '메가 레이드', pokemonId: 10052, priority: 44,
+      badge: '메가 레이드', pokemonId: 10052, priority: 44, boss: 'mega-mawile',
       desc: '메가입치트가 1/20 06:00 ~ 1/26 22:00 메가 레이드에 나온단다.\n강철·페어리 조합이라 불꽃과 땅이 1.6배 약점이구나.',
       tip: '잡을 때는 일반 입치트로 나오고 이로치도 열려 있단다.\n불꽃·땅 딜러를 데려가면 편하게 끊을 수 있구나.',
       featuredMons: [
         { dex: 10052, name: '메가입치트', shiny: true, role: '메가 레이드 보스' },
         { dex: 303, name: '입치트', shiny: true, role: '레이드 포획 · 이로치 가능' }
       ],
+      tabLink: { href: 'raid/mega-mawile.html', label: '메가입치트 보스 공략' },
       source: 'https://leekduck.com/events/mega-mawile-in-mega-raids-january-2027/'
     }),
     E('raikou-entei-suicune-raid-hour', '라이코·앤테이·스이쿤 레이드 아워', '2027-01-20T18:00:00+09:00', '2027-01-20T19:00:00+09:00', 'raid', {
-      badge: '레이드 아워', pokemonId: 243, priority: 72,
+      badge: '레이드 아워', pokemonId: 243, priority: 72, boss: 'raikou',
       desc: '1/20 18:00~19:00 라이코·앤테이·스이쿤이 체육관마다 몰려온단다.\n체육관마다 뜨는 전설이 다르니 가까운 곳부터 확인해 보렴.',
       tip: '라이코는 땅, 앤테이는 물·땅·바위, 스이쿤은 전기·풀로 찌르면 된단다.',
       featuredMons: [
@@ -1163,6 +1165,7 @@
         { dex: 244, name: '앤테이', shiny: true, role: '레이드 아워 보스' },
         { dex: 245, name: '스이쿤', shiny: true, role: '레이드 아워 보스' }
       ],
+      tabLink: { href: 'raid/raikou.html', label: '라이코 보스 공략' },
       source: 'https://leekduck.com/events/raidhour20270120/'
     }),
     E('goldeen-remoraid-finneon-spotlight-jan21', '콘치·총어·형광어 스포트라이트 (진화 XP 2배)', '2027-01-21T18:00:00+09:00', '2027-01-21T19:00:00+09:00', 'spotlight', {
@@ -1214,7 +1217,7 @@
       source: 'https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-26/'
     }),
     E('reshiram-jan2027', '레시라무 5성 레이드', '2027-01-27T06:00:00+09:00', '2027-02-02T22:00:00+09:00', 'raid', {
-      badge: '5성 레이드', pokemonId: 643, priority: 70,
+      badge: '5성 레이드', pokemonId: 643, priority: 70, boss: 'reshiram',
       tags: ['드래곤·불꽃', '이로치 가능'],
       desc: '1/27 06:00 ~ 2/2 22:00, 레시라무가 5성 레이드에 돌아온단다.\n드래곤·불꽃 조합이라 땅·바위·드래곤이 1.6배 약점이구나.',
       tip: '불꽃 레이드 1티어 딜러라 사탕·고개체 파밍 가치가 높단다.\n1/27 18:00~19:00 레이드 아워도 놓치지 마렴.',
@@ -1222,25 +1225,28 @@
         { dex: 643, name: '레시라무', shiny: true, role: '5성 레이드 보스' }
       ],
       bonuses: ['이로치 등장 가능', '1/27 18:00~19:00 · 레시라무 레이드 아워'],
+      tabLink: { href: 'raid/reshiram.html', label: '레시라무 보스 공략' },
       source: 'https://leekduck.com/events/reshiram-in-5-star-raid-battles-january-2027/'
     }),
     E('mega-steelix-jan2027', '메가강철톤 메가 레이드', '2027-01-27T06:00:00+09:00', '2027-02-02T22:00:00+09:00', 'raid', {
-      badge: '메가 레이드', pokemonId: 10072, priority: 44,
+      badge: '메가 레이드', pokemonId: 10072, priority: 44, boss: 'mega-steelix',
       desc: '메가강철톤이 1/27 06:00 ~ 2/2 22:00 메가 레이드에 나온단다.\n강철·땅 조합이라 불꽃·물·격투·땅이 1.6배 약점이구나.',
       tip: '방어력이 매우 높은 보스니 화력이 좋은 불꽃·물·격투 딜러로 들어가렴.\n잡을 때는 강철톤으로 나오고 이로치도 가능하단다.',
       featuredMons: [
         { dex: 10072, name: '메가강철톤', shiny: true, role: '메가 레이드 보스' },
         { dex: 208, name: '강철톤', shiny: true, role: '레이드 포획 · 이로치 가능' }
       ],
+      tabLink: { href: 'raid/mega-steelix.html', label: '메가강철톤 보스 공략' },
       source: 'https://leekduck.com/events/mega-steelix-in-mega-raids-january-2027/'
     }),
     E('reshiram-raid-hour', '레시라무 레이드 아워', '2027-01-27T18:00:00+09:00', '2027-01-27T19:00:00+09:00', 'raid', {
-      badge: '레이드 아워', pokemonId: 643, priority: 74,
+      badge: '레이드 아워', pokemonId: 643, priority: 74, boss: 'reshiram',
       desc: '1/27 18:00~19:00 체육관마다 레시라무가 몰려온단다.\n땅·바위·드래곤 파티로 빠르게 돌려 보렴.',
       tip: '원시그란돈이나 메가한카리아스·레쿠쟈를 세워 두면 화력과 사탕을 함께 챙길 수 있구나.',
       featuredMons: [
         { dex: 643, name: '레시라무', shiny: true, role: '레이드 아워 보스' }
       ],
+      tabLink: { href: 'raid/reshiram.html', label: '레시라무 보스 공략' },
       source: 'https://leekduck.com/events/raidhour20270127/'
     }),
     E('stunky-spotlight-jan28', '스컹뿡 스포트라이트 아워 (포획 XP 2배)', '2027-01-28T18:00:00+09:00', '2027-01-28T19:00:00+09:00', 'spotlight', {
@@ -1418,7 +1424,7 @@
   global.HUB_EVENTS = EVENTS;
 
   global.HUB_META = {
-    verifiedAt: '2026-12-28',
+    verifiedAt: '2026-12-29',
     verifiedFrom: 'leekduck.com/events/ · GO 배틀리그 시즌 공지 (한국 시간 기준으로 변환)',
     disclaimer: '일정은 해외 공지 기반을 한국 시간으로 정리한 값이란다. 게임 내 공지와 다르면 게임이 우선이니, 게임 안 공지를 믿으렴.'
   };

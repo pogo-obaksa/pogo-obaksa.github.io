@@ -264,5 +264,77 @@ window.HUB_RAID_TOP = {
     {n:'그림자 뮤츠', tag:'그림자', t:['에스퍼'], f:'염동력', fEn:'Confusion', c:'사이코브레이크', cEn:'Psystrike', fe:0, ce:1, dps:46.4, eff:1.60, score:77},
     {n:'그림자 라티오스', tag:'그림자', t:['드래곤', '에스퍼'], f:'사념의박치기', fEn:'Zen Headbutt', c:'사이코키네시스', cEn:'Psychic', fe:0, ce:0, dps:37.0, eff:1.60, score:62},
     {n:'가이오가', tag:'일반', t:['물'], f:'폭포오르기', fEn:'Waterfall', c:'근원의파동', cEn:'Origin Pulse', fe:0, ce:1, dps:33.4, eff:1.60, score:62}
+  ],
+  'shadow-palkia': [
+    {n:'무한다이노', tag:'일반', t:['독', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'다이맥스포', cEn:'Dynamax Cannon', fe:0, ce:1, dps:34.6, eff:1.60, score:100},
+    {n:'메가레쿠쟈', tag:'메가', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'와이드브레이커', cEn:'Breaking Swipe', fe:0, ce:1, dps:32.7, eff:1.60, score:93},
+    {n:'메가한카리아스', tag:'메가', t:['드래곤', '땅'], f:'드래곤테일', fEn:'Dragon Tail', c:'와이드브레이커', cEn:'Breaking Swipe', fe:0, ce:0, dps:29.8, eff:1.60, score:87},
+    {n:'그림자 보만다', tag:'그림자', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:0, dps:30.1, eff:1.60, score:75},
+    {n:'그림자 망나뇽', tag:'그림자', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:1, dps:28.6, eff:1.60, score:74},
+    {n:'펄기아', tag:'일반', t:['물', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:0, dps:25.6, eff:1.60, score:70}
+  ],
+  'mega-latios': [
+    {n:'무한다이노', tag:'일반', t:['독', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'다이맥스포', cEn:'Dynamax Cannon', fe:0, ce:1, dps:34.8, eff:1.60, score:100},
+    {n:'메가레쿠쟈', tag:'메가', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'와이드브레이커', cEn:'Breaking Swipe', fe:0, ce:1, dps:32.8, eff:1.60, score:92},
+    {n:'메가한카리아스', tag:'메가', t:['드래곤', '땅'], f:'드래곤테일', fEn:'Dragon Tail', c:'와이드브레이커', cEn:'Breaking Swipe', fe:0, ce:0, dps:30.0, eff:1.60, score:87},
+    {n:'그림자 보만다', tag:'그림자', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:0, dps:31.0, eff:1.60, score:77},
+    {n:'그림자 망나뇽', tag:'그림자', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:1, dps:29.6, eff:1.60, score:76},
+    {n:'펄기아', tag:'일반', t:['물', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:0, dps:25.8, eff:1.60, score:70}
+  ],
+  'mega-latias': [
+    {n:'무한다이노', tag:'일반', t:['독', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'다이맥스포', cEn:'Dynamax Cannon', fe:0, ce:1, dps:30.5, eff:1.60, score:100},
+    {n:'메가레쿠쟈', tag:'메가', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'와이드브레이커', cEn:'Breaking Swipe', fe:0, ce:1, dps:28.7, eff:1.60, score:92},
+    {n:'메가한카리아스', tag:'메가', t:['드래곤', '땅'], f:'드래곤테일', fEn:'Dragon Tail', c:'와이드브레이커', cEn:'Breaking Swipe', fe:0, ce:0, dps:25.8, eff:1.60, score:85},
+    {n:'그림자 보만다', tag:'그림자', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:0, dps:26.8, eff:1.60, score:76},
+    {n:'그림자 망나뇽', tag:'그림자', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:1, dps:25.4, eff:1.60, score:75},
+    {n:'펄기아', tag:'일반', t:['물', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:0, dps:22.5, eff:1.60, score:70}
+  ],
+  'raikou': [
+    {n:'원시그란돈', tag:'원시', t:['땅', '불꽃'], f:'머드샷', fEn:'Mud Shot', c:'단애의칼', cEn:'Precipice Blades', fe:0, ce:1, dps:32.8, eff:1.60, score:100},
+    {n:'메가한카리아스', tag:'메가', t:['드래곤', '땅'], f:'머드샷', fEn:'Mud Shot', c:'지진', cEn:'Earthquake', fe:0, ce:0, dps:29.4, eff:1.60, score:88},
+    {n:'그란돈', tag:'일반', t:['땅'], f:'머드샷', fEn:'Mud Shot', c:'단애의칼', cEn:'Precipice Blades', fe:0, ce:1, dps:26.2, eff:1.60, score:76},
+    {n:'무한다이노', tag:'일반', t:['독', '드래곤'], f:'독찌르기', fEn:'Poison Jab', c:'다이맥스포', cEn:'Dynamax Cannon', fe:0, ce:1, dps:24.3, eff:1.00, score:72},
+    {n:'그림자 맘모꾸리', tag:'그림자', t:['얼음', '땅'], f:'진흙뿌리기', fEn:'Mud Slap', c:'10만마력', cEn:'High Horsepower', fe:0, ce:0, dps:28.0, eff:1.60, score:71},
+    {n:'한카리아스', tag:'일반', t:['드래곤', '땅'], f:'머드샷', fEn:'Mud Shot', c:'지진', cEn:'Earthquake', fe:0, ce:0, dps:23.5, eff:1.60, score:68}
+  ],
+  'entei': [
+    {n:'원시가이오가', tag:'원시', t:['물'], f:'폭포오르기', fEn:'Waterfall', c:'근원의파동', cEn:'Origin Pulse', fe:0, ce:1, dps:38.1, eff:1.60, score:100},
+    {n:'원시그란돈', tag:'원시', t:['땅', '불꽃'], f:'머드샷', fEn:'Mud Shot', c:'단애의칼', cEn:'Precipice Blades', fe:0, ce:1, dps:37.4, eff:1.60, score:98},
+    {n:'그란돈', tag:'일반', t:['땅'], f:'머드샷', fEn:'Mud Shot', c:'단애의칼', cEn:'Precipice Blades', fe:0, ce:1, dps:30.1, eff:1.60, score:75},
+    {n:'가이오가', tag:'일반', t:['물'], f:'폭포오르기', fEn:'Waterfall', c:'근원의파동', cEn:'Origin Pulse', fe:0, ce:1, dps:29.2, eff:1.60, score:73},
+    {n:'그림자 맘모꾸리', tag:'그림자', t:['얼음', '땅'], f:'진흙뿌리기', fEn:'Mud Slap', c:'10만마력', cEn:'High Horsepower', fe:0, ce:0, dps:31.9, eff:1.60, score:70},
+    {n:'돌핀맨', tag:'일반', t:['물'], f:'폭포오르기', fEn:'Waterfall', c:'물의파동', cEn:'Water Pulse', fe:0, ce:0, dps:28.2, eff:1.60, score:69}
+  ],
+  'suicune': [
+    {n:'레지에레키', tag:'일반', t:['전기'], f:'록온', fEn:'Lock On', c:'썬더프리즌', cEn:'Thunder Cage', fe:0, ce:1, dps:29.5, eff:1.60, score:100},
+    {n:'메가뮤츠 Y', tag:'메가', t:['에스퍼'], f:'사이코커터', fEn:'Psycho Cut', c:'10만볼트', cEn:'Thunderbolt', fe:0, ce:0, dps:23.5, eff:1.60, score:96},
+    {n:'메가나무킹', tag:'메가', t:['풀', '드래곤'], f:'씨기관총', fEn:'Bullet Seed', c:'하드플랜트', cEn:'Frenzy Plant', fe:0, ce:1, dps:26.3, eff:1.60, score:96},
+    {n:'메가뮤츠 X', tag:'메가', t:['에스퍼', '격투'], f:'사이코커터', fEn:'Psycho Cut', c:'10만볼트', cEn:'Thunderbolt', fe:0, ce:0, dps:22.9, eff:1.60, score:93},
+    {n:'제크로무', tag:'일반', t:['드래곤', '전기'], f:'차지빔', fEn:'Charge Beam', c:'크로스썬더', cEn:'Fusion Bolt', fe:0, ce:1, dps:22.2, eff:1.60, score:87},
+    {n:'종이신도', tag:'일반', t:['풀', '강철'], f:'잎날가르기', fEn:'Razor Leaf', c:'리프블레이드', cEn:'Leaf Blade', fe:0, ce:0, dps:24.4, eff:1.60, score:84}
+  ],
+  'mega-mawile': [
+    {n:'원시그란돈', tag:'원시', t:['땅', '불꽃'], f:'머드샷', fEn:'Mud Shot', c:'단애의칼', cEn:'Precipice Blades', fe:0, ce:1, dps:45.9, eff:1.60, score:100},
+    {n:'메가리자몽 Y', tag:'메가', t:['불꽃', '비행'], f:'회오리불꽃', fEn:'Fire Spin', c:'블라스트번', cEn:'Blast Burn', fe:0, ce:1, dps:45.8, eff:1.60, score:90},
+    {n:'그림자 칠색조', tag:'그림자', t:['불꽃', '비행'], f:'불태우기', fEn:'Incinerate', c:'성스러운불꽃', cEn:'Sacred Fire', fe:0, ce:1, dps:41.2, eff:1.60, score:83},
+    {n:'레시라무', tag:'일반', t:['드래곤', '불꽃'], f:'불꽃엄니', fEn:'Fire Fang', c:'크로스플레임', cEn:'Fusion Flare', fe:0, ce:1, dps:40.2, eff:1.60, score:81},
+    {n:'메가리자몽 X', tag:'메가', t:['불꽃', '드래곤'], f:'회오리불꽃', fEn:'Fire Spin', c:'블라스트번', cEn:'Blast Burn', fe:0, ce:1, dps:39.4, eff:1.60, score:78},
+    {n:'그림자 파이어', tag:'그림자', t:['불꽃', '비행'], f:'회오리불꽃', fEn:'Fire Spin', c:'오버히트', cEn:'Overheat', fe:0, ce:0, dps:40.8, eff:1.60, score:75}
+  ],
+  'reshiram': [
+    {n:'무한다이노', tag:'일반', t:['독', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'다이맥스포', cEn:'Dynamax Cannon', fe:0, ce:1, dps:34.9, eff:1.60, score:100},
+    {n:'메가레쿠쟈', tag:'메가', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'와이드브레이커', cEn:'Breaking Swipe', fe:0, ce:1, dps:33.8, eff:1.60, score:95},
+    {n:'원시그란돈', tag:'원시', t:['땅', '불꽃'], f:'머드샷', fEn:'Mud Shot', c:'단애의칼', cEn:'Precipice Blades', fe:0, ce:1, dps:31.2, eff:1.60, score:92},
+    {n:'그림자 보만다', tag:'그림자', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:0, dps:31.1, eff:1.60, score:77},
+    {n:'그림자 망나뇽', tag:'그림자', t:['드래곤', '비행'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:1, dps:29.6, eff:1.60, score:76},
+    {n:'펄기아', tag:'일반', t:['물', '드래곤'], f:'드래곤테일', fEn:'Dragon Tail', c:'용성군', cEn:'Draco Meteor', fe:0, ce:0, dps:25.8, eff:1.60, score:70}
+  ],
+  'mega-steelix': [
+    {n:'메가뮤츠 X', tag:'메가', t:['에스퍼', '격투'], f:'카운터', fEn:'Counter', c:'기합구슬', cEn:'Focus Blast', fe:1, ce:0, dps:27.5, eff:1.60, score:100},
+    {n:'원시가이오가', tag:'원시', t:['물'], f:'폭포오르기', fEn:'Waterfall', c:'근원의파동', cEn:'Origin Pulse', fe:0, ce:1, dps:24.5, eff:1.60, score:93},
+    {n:'그림자 칠색조', tag:'그림자', t:['불꽃', '비행'], f:'불태우기', fEn:'Incinerate', c:'성스러운불꽃', cEn:'Sacred Fire', fe:0, ce:1, dps:21.5, eff:1.60, score:75},
+    {n:'레시라무', tag:'일반', t:['드래곤', '불꽃'], f:'불꽃엄니', fEn:'Fire Fang', c:'크로스플레임', cEn:'Fusion Flare', fe:0, ce:1, dps:20.9, eff:1.60, score:74},
+    {n:'메가뮤츠 Y', tag:'메가', t:['에스퍼'], f:'사이코커터', fEn:'Psycho Cut', c:'기합구슬', cEn:'Focus Blast', fe:0, ce:0, dps:19.6, eff:1.60, score:72},
+    {n:'그림자 파이어', tag:'그림자', t:['불꽃', '비행'], f:'회오리불꽃', fEn:'Fire Spin', c:'오버히트', cEn:'Overheat', fe:0, ce:0, dps:21.2, eff:1.60, score:68}
   ]
 };
