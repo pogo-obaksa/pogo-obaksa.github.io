@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""공략 18~21편을 허브(/guide/)와 첫 화면(index.html)에 붙인다."""
+"""공략 18~21편을 허브(/guide/)와 첫 화면(index.html)에 붙인다.
+
+[일회용 기록 — 재실행 금지] 2026-12-12 공략 18~21편 추가 당시 한 번 돌린 패치 스크립트다.
+지금의 index.html 은 22편 + #home-guides <details> 요약 배너 구조라 이 스크립트를 다시 돌리면
+assert 에서 멈춘다. #home-guides 를 다시 만들지 않으니 평소 빌드·배포와 무관하다.
+(첫 화면 .guide-grid 를 읽어 가이드 탭에 복사하는 쪽은 tools/build_static_fallbacks.py 의
+ guide_list_from_home() 이다.)
+"""
 import re
 
 ROOT = 'guide/index.html'

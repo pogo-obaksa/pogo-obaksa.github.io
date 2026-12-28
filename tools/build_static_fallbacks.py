@@ -384,7 +384,12 @@ def fill(index_html, blocks):
 
 
 def guide_list_from_home(index_html):
-    """첫 화면의 정적 공략 카드 목록(#home-guides .guide-grid)을 그대로 꺼내 온다."""
+    """첫 화면의 정적 공략 카드 목록(#home-guides .guide-grid)을 그대로 꺼내 온다.
+
+    2026-12-28 부터 #home-guides 는 <details> 요약 배너 안에 .guide-grid 를 접어 둔다.
+    details 가 접혀 있어도 DOM 안의 .guide-grid 를 그대로 복사하므로 그대로 동작한다
+    (banner 와 grid 사이의 들여쓰기·줄바꿈이 달라져도 찾도록 정규식으로 닫는 자리를 찾는다).
+    """
     pos = index_html.find('<section class="home-guides"')
     if pos < 0:
         return ''
@@ -392,9 +397,10 @@ def guide_list_from_home(index_html):
     if start_tag < 0:
         return ''
     inner_start = start_tag + len('<div class="guide-grid">')
-    end = index_html.find('</div>\n      <p class="home-guides-more"', inner_start)
-    if end < 0:
+    m = re.search(r'</div>\s*<p class="home-guides-more"', index_html[inner_start:])
+    if not m:
         return ''
+    end = inner_start + m.start()
     return index_html[inner_start:end].strip('\n')
 
 

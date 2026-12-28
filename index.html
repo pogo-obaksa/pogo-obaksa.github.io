@@ -47,7 +47,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f5f7ff' stroke='%230b1020' stroke-width='8'/%3E%3Cpath d='M6 50h88' stroke='%230b1020' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%230b1020'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23f5f7ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="styles.css?v=20261224a">
+<link rel="stylesheet" href="styles.css?v=20261228b">
 </head>
 <body>
 
@@ -390,8 +390,28 @@ GO 패스 보상은 12/30 20:00에 사라지니 그 전에 받으렴.</p></div><
     <!-- 첫 화면 정적 공략 목록 — 자바스크립트 없이도 읽히는 에디토리얼 블록.
          app.js 는 이 블록을 건드리지 않는다(가이드 탭의 #guide-list 와 별개). -->
     <section class="home-guides" id="home-guides" aria-labelledby="home-guides-title">
-      <h3 class="section-title" id="home-guides-title"><svg class="ui-ico sec-ico" aria-hidden="true"><use href="#ico-compass"></use></svg> 공략 22편 — 순서대로 읽으면 빈틈이 적어진단다</h3>
-      <p class="guide-lead">일정·도감·계산기는 오늘 쓰는 도구고, 공략은 다음 달에도 남는 글이란다. 모래를 어디에 쓸지, 그림자를 정화할지, 레이드 파티를 어떻게 짤지처럼 매번 다시 찾게 되는 판단을 22편에 나눠 정리했단다. 하루 루틴 쪽은 리서치와 로켓단까지, 레이드 쪽은 리모트와 날씨 부스트까지 넣었단다. 처음 시작했거나 오랜만에 복귀했다면 09 → 01 → 10 순서로, 레이드를 뛰기 시작했다면 05 → 11 → 03 순서로 읽으면 된단다.</p>
+      <!-- 접힌 요약 배너 + 펼치기(details). 접힌 상태에서도 22편 <a href="/guide/..."> 가 DOM에 그대로 있어 크롤러가 따라간다.
+           가이드 탭(#tab-guide)의 #guide-list 는 이 블록과 별개다.
+           tools/build_static_fallbacks.py 의 guide_list_from_home() 이 아래 .guide-grid 를 꺼내 가이드 탭에 복사하므로
+           .guide-grid 시작 태그와 바로 뒤 home-guides-more 줄의 모양을 바꾸지 말 것. -->
+      <details class="hg-details" id="home-guides-details">
+        <summary class="hg-summary">
+          <span class="hg-head">
+            <span class="hg-ico" aria-hidden="true"><svg class="ui-ico"><use href="#ico-compass"></use></svg></span>
+            <h3 class="hg-title" id="home-guides-title">공략 22편 모음<span class="hg-sub">복귀·별의모래·레이드·PvP까지 두고 보는 글 22편</span></h3>
+          </span>
+          <span class="hg-quick" aria-label="많이 찾는 공략 바로가기">
+            <a class="hg-q" href="/guide/returning-trainer-week1.html"><span class="hg-q-num">09</span>복귀 1주차</a>
+            <a class="hg-q" href="/guide/stardust-priority.html"><span class="hg-q-num">01</span>별의모래</a>
+            <a class="hg-q" href="/guide/type-tier-top10.html"><span class="hg-q-num">05</span>레이드 티어</a>
+            <a class="hg-q" href="/guide/gbl-pvp-beginner.html"><span class="hg-q-num">06</span>PvP 입문</a>
+          </span>
+          <span class="hg-actions">
+            <a class="hg-btn hg-btn-primary" href="/guide/">전체 22편 보기 →</a>
+            <span class="hg-btn hg-btn-toggle"><span class="hg-tog-open">여기서 펼치기 ▾</span><span class="hg-tog-close">접기 ▴</span></span>
+          </span>
+        </summary>
+        <p class="guide-lead hg-lead">일정·도감·계산기는 오늘 쓰는 도구고, 공략은 다음 달에도 남는 글이란다. 모래를 어디에 쓸지, 그림자를 정화할지, 레이드 파티를 어떻게 짤지처럼 매번 다시 찾게 되는 판단을 22편에 나눠 정리했단다. 하루 루틴 쪽은 리서치와 로켓단까지, 레이드 쪽은 리모트와 날씨 부스트까지 넣었단다. 처음 시작했거나 오랜만에 복귀했다면 09 → 01 → 10 순서로, 레이드를 뛰기 시작했다면 05 → 11 → 03 순서로 읽으면 된단다.</p>
       <div class="guide-grid">
         <a class="guide-card" href="/guide/returning-trainer-week1.html">
           <span class="guide-card-top"><span class="guide-num">09</span><span class="guide-card-emoji" aria-hidden="true">🧳</span><span class="guide-read">11분</span></span>
@@ -549,6 +569,7 @@ GO 패스 보상은 12/30 20:00에 사라지니 그 전에 받으렴.</p></div><
         </a>
       </div>
       <p class="home-guides-more"><a class="solo-btn" href="/guide/">공략 허브에서 22편 전체 보기 →</a></p>
+      </details>
     </section>
 
     <p class="fineprint" id="events-fineprint"><!--fb:events-fineprint-->일정 최종 확인: 2026-12-23 · 출처: leekduck.com/events/ · GO 배틀리그 시즌 공지 (한국 시간 기준으로 변환). 일정은 해외 공지 기반을 한국 시간으로 정리한 값이란다. 게임 내 공지와 다르면 게임이 우선이니, 게임 안 공지를 믿으렴.<!--/fb:events-fineprint--></p>
