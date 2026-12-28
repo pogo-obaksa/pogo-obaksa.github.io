@@ -61,7 +61,7 @@ SITE_NAME = '오박사의 포켓몬 백과사전'
 GA_ID = 'G-HXJPTGF30R'
 ADSENSE_ID = 'pub-2879207392914466'
 STYLES_V = '20261224a'
-SEARCH_V = '20261224a'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
+SEARCH_V = '20261228b'   # assets/site-search.js 판 (상단 돋보기 통합 검색)
 KST = timezone(timedelta(hours=9))
 
 # 레이드 페이지만의 작은 보정 — 보스 칩(.boss-chip)은 허브에서 한 줄 말줄임으로 쓰지만,
@@ -571,7 +571,14 @@ def boss_chip(data, boss, now):
         f'<span class="bc-top1">{esc(top)}</span></span></a>')
 
 
-def build_head(title, desc, keywords, url, crumb_items, modified, robots='index, follow'):
+def build_head(title, desc, keywords, url, crumb_items, modified, robots='index, follow',
+               og_title=None, og_image=None, og_alt=None):
+    # 4270136 에서 목록 페이지에 붙인 전용 OG 썸네일은 그 값을 그대로 다시 낸다.
+    og_title = og_title or title
+    og_src = f'{SITE}/{og_image}' if og_image else f'{SITE}/assets/og-card-v3.png'
+    og_type = 'image/jpeg' if (og_image or '').lower().endswith(('.jpg', '.jpeg')) else 'image/png'
+    og_alt = og_alt or '오박사의 포켓몬 백과사전 — 레이드 보스 약점·카운터·포획 CP'
+    tw_alt = og_alt if og_image else '오박사의 포켓몬 백과사전 — 레이드 보스 약점·카운터'
     ld = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -618,21 +625,21 @@ def build_head(title, desc, keywords, url, crumb_items, modified, robots='index,
 <meta name="theme-color" content="#F4F7FA">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{SITE_NAME}">
-<meta property="og:title" content="{esc(title)}">
+<meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/og-card-v3.png">
-<meta property="og:image:secure_url" content="{SITE}/assets/og-card-v3.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="{og_src}">
+<meta property="og:image:secure_url" content="{og_src}">
+<meta property="og:image:type" content="{og_type}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="오박사의 포켓몬 백과사전 — 레이드 보스 약점·카운터·포획 CP">
+<meta property="og:image:alt" content="{esc(og_alt)}">
 <meta property="article:modified_time" content="{modified}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:title" content="{esc(og_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/assets/og-card-v3.png">
-<meta name="twitter:image:alt" content="오박사의 포켓몬 백과사전 — 레이드 보스 약점·카운터">
+<meta name="twitter:image" content="{og_src}">
+<meta name="twitter:image:alt" content="{esc(tw_alt)}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f5f7ff' stroke='%230b1020' stroke-width='8'/%3E%3Cpath d='M6 50h88' stroke='%230b1020' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%230b1020'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23f5f7ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1259,7 +1266,10 @@ def build_index_page(data, now, build_date):
                 '전설 레이드 보스 목록, 메가 레이드, 그림자 레이드, 다이맥스 맥스배틀')
     url = SITE + '/raid/'
     crumb = [('홈', SITE + '/'), (raid_total_text(), url)]
-    head = build_head(title, desc, keywords, url, crumb, build_date)
+    head = build_head(title, desc, keywords, url, crumb, build_date,
+                     og_title='레이드 보스 카운터 총정리 — 약점·졸업 기술·포획 CP 38종 한눈에',
+                     og_image='assets/og-raid-20261228.jpg',
+                     og_alt='레이드 보스 카운터 총정리 — 약점·졸업 기술·포획 CP 38종 한눈에')
 
     item_list = {
         '@context': 'https://schema.org',

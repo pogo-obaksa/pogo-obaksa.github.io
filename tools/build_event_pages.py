@@ -218,7 +218,13 @@ def link(href, label):
 
 # ────────────────────────────── 페이지 뼈대 ──────────────────────────────
 
-def head(title, desc, keywords, url, crumbs, mod=BUILD_DATE, og_alt='오박사의 포켓몬 백과사전 — 포켓몬고 이벤트 일정'):
+def head(title, desc, keywords, url, crumbs, mod=BUILD_DATE, og_alt='오박사의 포켓몬 백과사전 — 포켓몬고 이벤트 일정',
+         og_title=None, og_image=None):
+    # 4270136 에서 페이지별 전용 OG 썸네일을 붙인 허브는 그 값을 그대로 다시 낸다.
+    #   og_image: 사이트 루트 기준 경로('assets/og-events-20261228.jpg') — 없으면 og-card-v3.png
+    og_title = og_title or title
+    og_src = f'{SITE}/{og_image}' if og_image else f'{SITE}/assets/og-card-v3.png'
+    og_type = 'image/jpeg' if (og_image or '').lower().endswith(('.jpg', '.jpeg')) else 'image/png'
     ld = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -265,20 +271,20 @@ def head(title, desc, keywords, url, crumbs, mod=BUILD_DATE, og_alt='오박사�
 <meta name="theme-color" content="#F4F7FA">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{SITE_NAME}">
-<meta property="og:title" content="{esc(title)}">
+<meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/og-card-v3.png">
-<meta property="og:image:secure_url" content="{SITE}/assets/og-card-v3.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="{og_src}">
+<meta property="og:image:secure_url" content="{og_src}">
+<meta property="og:image:type" content="{og_type}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(og_alt)}">
 <meta property="article:modified_time" content="{mod}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:title" content="{esc(og_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}/assets/og-card-v3.png">
+<meta name="twitter:image" content="{og_src}">
 <meta name="twitter:image:alt" content="{esc(og_alt)}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f5f7ff' stroke='%230b1020' stroke-width='8'/%3E%3Cpath d='M6 50h88' stroke='%230b1020' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%230b1020'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23f5f7ff'/%3E%3C/svg%3E">
@@ -1253,7 +1259,438 @@ def page_winter(data, events):
     return body
 
 
+# ────────────────────────────── 2027년 1월 이벤트 상세 페이지 ──────────────────────────────
+
+def _near_rows(events, ids):
+    rows = []
+    for eid in ids:
+        e = events.get(eid)
+        if not e:
+            continue
+        s, en = dt(e['start']), dt(e['end'])
+        when = mdw(s) if s is not None and s.date() == en.date() else span(e)
+        rows.append([when, esc(e['title']), esc(e.get('badge') or '')])
+    return rows
+
+
+def page_new_years(data, events):
+    ev = events['new-years-2027']
+    mons = ev.get('featuredMons') or []
+    rows = [[mon_cell(data, m.get('dex'), m.get('name')), esc(m.get('role', '')),
+             '이로치 O' if m.get('shiny') else '—'] for m in mons]
+    near = _near_rows(events, ('trio-therian', 'mega-falinks', 'trio-raid-hour', 'plusle-minun-spotlight',
+                               'jan-cd-classic-2027', 'max-monday-roggenrola', 'go-pass-jan',
+                               'winter-marathon-2027'))
+
+    body = article_head(
+        'EVENT · 메인 이벤트',
+        '새해 2027 — 3갈래 리서치·2km 알·확정 반짝 55회',
+        f'{period(ev)} (KST)',
+        '12/29 10:00부터 1/4 20:00까지 새해 이벤트가 이어진단다.\n'
+        '커브볼·포켓스톱·열매 중 하나를 고르는 3갈래 타임드 리서치와 1성 레이드, 2km 알 18종, '
+        '확정 반짝임 교환 55회가 핵심이구나.',
+        ['🎆 3갈래 리서치', STATE_KO[state_of(ev)], f'최종 확인 {BUILD_DATE}'],
+    )
+    body = body.replace('</header>', quick_nav([
+        ('#ev-path', '🧭', '3갈래 리서치'),
+        ('#ev-mons', '🎁', '1성 레이드·2km 알'),
+        ('#ev-lucky', '🍀', '확정 반짝 55회'),
+        ('/#events', '📅', '일정 탭'),
+    ]) + '</header>', 1)
+    body += keybox('새해 2027 한눈에 보기', [
+        f'<strong>기간</strong> — {period(ev)} (KST)',
+        '<strong>3갈래 타임드 리서치</strong> — 커브볼(캐이시·가라르 마임맨) · 포켓스톱(에이팜·가디안) · 열매(맘모꾸리·누리공)',
+        '<strong>이로치 확률 업</strong> — 캐이시 · 에이팜 · 누리공 (필드·타임드 리서치)',
+        '<strong>1성 레이드</strong> — 파티 모자 피카츄 · 리본 푸린 · 새해 복장 부우부',
+        '<strong>2km 알</strong> — 피츄·리오르·일레즌 등 베이비 18종',
+        '<strong>확정 반짝임 교환</strong> — 45회 → 55회 (12/30 03:00 KST부터 · 2021년 이하)',
+    ])
+
+    body += '<div class="guide-body">'
+    body += sec('ev-path', '3갈래 타임드 리서치 — 하나만 고른단다',
+                para('새해 이벤트의 핵심은 <strong>세 갈래 중 하나를 고르는 타임드 리서치</strong>란다. '
+                     '고른 갈래에 따라 과제와 만나는 포켓몬이 달라지니, 이로치를 노리는 개체가 있는 갈래를 고르렴.')
+                + table('새해 2027 타임드 리서치 3갈래', ['갈래', '만나는 포켓몬', '이로치 확률 업'], [
+                    ['커브볼 던지기', '캐이시 · 가라르 마임맨', '캐이시'],
+                    ['포켓스톱 돌리기', '에이팜 · 가디안', '에이팜'],
+                    ['열매로 포획', '맘모꾸리 · 누리공', '누리공'],
+                ])
+                + tip('보상도 갈래와 상관없이 챙기렴',
+                      '어느 갈래든 XP·별의모래·이상한사탕·이상한사탕XL이 함께 들어온단다. '
+                      '과제를 깨고 보상까지 <strong>1/4 20:00</strong> 전에 다 받아야 하니, 깨는 대로 바로바로 받으렴.')
+                + para('필드 리서치를 돌면 <strong>별의모래 2,027</strong>이나 캐이시·에이팜·누리공 조우가 나온단다. '
+                       '타임드 리서치에서 한 갈래를 골라도, 필드 리서치로 나머지 이로치를 함께 노릴 수 있구나.'))
+
+    body += sec('ev-mons', '1성 레이드와 2km 알',
+                table('새해 2027 등장 포켓몬', ['포켓몬', '등장', '이로치'], rows)
+                + para('2km 알에서는 피츄·삐·푸푸린·토게피·배루키·뽀뽀라·에레키드·마그비·루리리·마자·꼬몽울·랑딸랑·'
+                       '꼬지지·핑복·먹고자·리오르·타만타·일레즌 18종이 나온단다. '
+                       '1성 레이드에는 파티 모자 피카츄·리본 푸린·새해 복장 부우부가 나오니, 레이드 패스로 한 마리씩 노려 보렴.')
+                + para('이벤트 기간에는 하늘에 <strong>불꽃놀이 장식</strong>이 걸리고, 상점에서 '
+                       '<strong>새해 2027 정장 상의·재킷 상의</strong>를 무료로 받을 수 있단다.'))
+
+    body += sec('ev-lucky', '확정 반짝임 교환 — 45회에서 55회로',
+                para('태평양 표준시 12/29 10:00, 한국 시간으로는 <strong>12/30 03:00</strong>부터 확정 반짝임 교환 상한이 '
+                     '<strong>45회에서 55회</strong>로 올라간단다. 2021년 이하(2021년 12월 31일 이전)에 잡아 둔 포켓몬을 교환하면 '
+                     '확정 반짝이가 되니, 묵혀 둔 개체를 이때 정리하렴.')
+                + table('확정 반짝임 교환 조건', ['항목', '내용'], [
+                    ['적용 시각', '12/30 03:00 (KST)'],
+                    ['상한', '45회 → 55회'],
+                    ['대상', '2021년 이하에 잡아 보관 중인 포켓몬'],
+                    ['교환 비용', '친구 단계와 도감 등록 여부에 따라 별의모래가 달라진단다'],
+                ])
+                + tip('교환 별의모래는 미리 계산하렴',
+                      '교환할 상대와 친구 단계가 낮으면 별의모래가 훨씬 많이 든단다. '
+                      '<a href="/trade-cost.html">교환 별의모래 계산기</a>로 미리 확인하고, '
+                      '오래된 개체를 반짝이로 교환한 뒤에 강화하면 모래를 아낄 수 있구나.'))
+
+    body += sec('ev-week', '새해 2027과 겹치는 일정',
+                para('새해 이벤트 기간(12/29~1/4)과 앞뒤로 맞물리는 일정이란다. 아래 표를 보고 한 번에 동선을 짜 두면 좋단다.')
+                + table('새해 2027 전후 일정', ['날짜', '일정', '구분'], near))
+
+    body += sec('ev-plan', '새해 이벤트 준비',
+                check([
+                    '<strong>3갈래 중 하나만</strong> — 이로치를 노리는 개체가 있는 갈래를 고르렴.',
+                    '<strong>보상 수령 마감 1/4 20:00</strong> — 타임드 리서치 과제와 보상을 그 전에 다 챙기렴.',
+                    '<strong>2km 알 비우기</strong> — 베이비 18종이 나오니 빈 알 슬롯을 만들어 두렴.',
+                    '<strong>2021년 이하 개체 모으기</strong> — 12/30 03:00부터 확정 반짝 55회가 열린단다.',
+                    '<strong>1성 레이드 3종</strong> — 파티 모자 피카츄·리본 푸린·새해 복장 부우부를 하나씩.',
+                ]))
+    body += '</div>'
+
+    body += tools_block('새해 이벤트와 함께 쓰는 도구', [
+        ('/trade-cost.html', '교환 별의모래 계산기', '확정 반짝이 교환에 드는 모래 확인'),
+        ('../guide/box-search-filters.html', '박스 정리 검색식', '이벤트 뒤 0~2성 개체 정리'),
+        ('../guide/shiny-trade-iv.html', '반짝반짝 교환 & IV', '교환 전에 손해 보지 않는 기준'),
+        ('2027-01.html', '2027년 1월 이벤트 총정리', '1월 일정 날짜별 전체'),
+        ('/#events', '일정 탭 열기', '진행 중·곧 시작 일정을 실시간 카운트다운으로'),
+    ])
+    body += fineprint()
+    body += source_line([ev])
+
+    body += related_block('함께 보면 좋은 페이지', [
+        ('2027-01.html', '월간', '🗓', '2027년 1월 포켓몬 GO 이벤트 일정 총정리', '1월 전체 일정을 날짜별로'),
+        ('jan-cd-classic-2027.html', 'J2', '🌿', '나무지기 커뮤니티 데이 클래식', '1/2 · 새해 이벤트 마지막 주말'),
+        ('winter-marathon-2027.html', 'J3', '🏃', '윈터 마라톤: 워밍업', '1/5부터 이어지는 새해 첫 이벤트'),
+        guide_card_tuple('box-search-filters'),
+    ])
+    return body
+
+
+def page_jan_cd_classic(data, events):
+    ev = events['jan-cd-classic-2027']
+    mons = ev.get('featuredMons') or []
+    rows = [[mon_cell(data, m.get('dex'), m.get('name')), '이로치 O' if m.get('shiny') else '—',
+             esc(m.get('role', ''))] for m in mons]
+
+    body = article_head(
+        'EVENT · 커뮤니티 데이 클래식',
+        '나무지기 커뮤니티 데이 클래식 — 하드플랜트 진화 창까지',
+        f'{period(ev)} (KST)',
+        '1/2 14:00~17:00, 새해 첫 커뮤니티 데이 클래식에 나무지기가 돌아온단다.\n'
+        '세 시간 동안 나무지기가 대량으로 나오고, 21:00까지 나무킹으로 진화하면 하드플랜트를 배운단다.',
+        ['🌿 커뮤니티 데이 클래식', STATE_KO[state_of(ev)], f'최종 확인 {BUILD_DATE}'],
+    )
+    body = body.replace('</header>', quick_nav([
+        ('#ev-time', '🕑', '시간표'),
+        ('#ev-evolve', '🌳', '하드플랜트 진화 창'),
+        ('#ev-bonus', '🎁', '보너스'),
+        ('/#events', '📅', '일정 탭'),
+    ]) + '</header>', 1)
+    body += keybox('나무지기 커뮤니티 데이 클래식 한눈에 보기', [
+        f'<strong>기간</strong> — {period(ev)} (KST)',
+        '<strong>주인공</strong> — 나무지기 (이로치·스페셜 배경 가능)',
+        '<strong>전용기</strong> — 21:00까지 나무킹으로 진화하면 풀 타입 하드플랜트',
+        '<strong>보너스</strong> — 포획 XP 3배 · 향로 3시간 · 루어 1시간',
+        '<strong>루어</strong> — 14:00~21:00 일반 루어모듈 포켓스톱에서 나무지기 대량 출현',
+    ])
+
+    body += '<div class="guide-body">'
+    body += sec('ev-time', '시간표 — 14:00~17:00',
+                table('나무지기 커뮤니티 데이 클래식 시간표', ['구간', '시간 (KST)', '내용'], [
+                    ['본 이벤트', '1/2(토) 14:00 ~ 17:00', '야생·필드 리서치·향로에서 나무지기 대량 출현'],
+                    ['루어·전용기', '1/2(토) 14:00 ~ 21:00', '일반 루어모듈 나무지기 대량 출현 · 진화 시 하드플랜트'],
+                ])
+                + table('등장 포켓몬', ['포켓몬', '이로치', '등장'], rows)
+                + para('나무지기는 야생에 대량으로 나타나고, 이로치와 스페셜 배경 개체가 붙을 수 있단다. '
+                       '본 이벤트는 14:00~17:00 세 시간이고, 루어모듈에 꾀는 나무지기는 21:00까지 이어진단다.'))
+
+    body += sec('ev-evolve', '하드플랜트 — 21:00까지 나무킹으로',
+                para('나무돌이를 <strong>1/2 21:00까지</strong> 나무킹으로 진화시키면 풀 타입 스페셜 어택 '
+                     '<strong>하드플랜트</strong>를 배운단다. 진화 창이 이벤트보다 네 시간 더 길게 열리니, '
+                     '잡은 개체를 바로 진화시켜 두렴.')
+                + table('전용기 진화', ['진화', '배우는 기술', '마감'], [
+                    ['나무돌이 → 나무킹', '하드플랜트 (풀 · 스페셜 어택)', '1/2 21:00 (KST)'],
+                ])
+                + warn('진화 창을 놓치면 다시 못 배운단다',
+                       '전용 기술은 이 진화 창에만 붙는단다. 풀 타입 메가진화(메가나무킹 등)를 미리 켜 두면 사탕이 더 모인단다.'))
+
+    body += sec('ev-bonus', '보너스',
+                table('나무지기 커뮤니티 데이 클래식 보너스', ['항목', '내용'], [
+                    ['포획 XP', '3배'],
+                    ['향로', '3시간 지속 (산책향로 제외)'],
+                    ['루어모듈', '1시간 지속 · 14:00~21:00 나무지기 대량 출현'],
+                    ['전용기', '21:00까지 나무킹 진화 시 하드플랜트'],
+                    ['기타', 'GO 스냅샷 서프라이즈 · 한정 필드 리서치'],
+                ])
+                + tip('XP 3배는 행복의알과 겹쳐 쓰렴',
+                      '포획 XP가 3배라 향로를 켜고 몰아 잡으면 XP가 빠르게 쌓인단다. '
+                      '행복의알과 별의조각을 이벤트 시작 전에 켜 두렴.'))
+
+    body += sec('ev-week', '새해 2027과 겹치는 날',
+                para('나무지기 커뮤니티 데이 클래식은 <strong>새해 2027</strong> 기간(12/29 10:00 ~ 1/4 20:00) 안에 열린단다. '
+                     '같은 날 1성 레이드와 2km 알도 함께 돌 수 있으니, 커뮤니티 데이를 마친 뒤 남은 시간에 챙기렴.')
+                + tip('1월 첫 주 마지막 주말이란다',
+                      '1/4(월)부터는 다이맥스 단굴 맥스 먼데이, 1/5(화)부터 GO 패스: 1월과 윈터 마라톤: 워밍업이 시작된단다. '
+                      '자세한 1월 일정은 <a href="2027-01.html">2027년 1월 이벤트 총정리</a>에서 보렴.'))
+
+    body += sec('ev-plan', '커뮤니티 데이 클래식 준비',
+                check([
+                    '<strong>향로 3시간</strong> — 한 번 켜면 본 이벤트가 끝까지 덮인단다.',
+                    '<strong>루어모듈</strong> — 14:00~21:00 일반 루어에 나무지기가 몰린단다.',
+                    '<strong>행복의알</strong> — 포획 XP 3배와 겹쳐 쓰렴.',
+                    '<strong>사탕 모으기</strong> — 풀 타입 메가진화를 켜 두면 사탕이 더 들어온단다.',
+                    '<strong>진화 창 21:00</strong> — 고개체는 꼭 남겨 두고 그 전에 나무킹으로 진화하렴.',
+                    '<strong>박스 정리</strong> — 잡은 개체가 많으니 0~1성 검색식으로 정리하렴.',
+                ]))
+    body += '</div>'
+
+    body += tools_block('커뮤니티 데이 클래식과 함께 쓰는 도구', [
+        ('../guide/box-search-filters.html', '커뮤니티 데이 뒤 박스 정리 검색식', '오늘 잡은 0~1성만 골라 내는 조합'),
+        ('/#powerup', '1시간 파밍 계산기', 'XP·모래·사탕이 얼마나 쌓일까'),
+        ('../guide/type-tier-top10.html', '타입별 레이드 티어 TOP 10', '나무킹을 어디에 쓸지'),
+        ('2027-01.html', '2027년 1월 이벤트 총정리', '1월 일정 날짜별 전체'),
+    ])
+    body += fineprint()
+    body += source_line([ev])
+
+    body += related_block('함께 보면 좋은 페이지', [
+        ('new-years-2027.html', 'J1', '🎆', '새해 2027', '같은 기간 열리는 3갈래 리서치'),
+        ('jan-community-day-2027.html', 'J4', '🔥', '카르본 커뮤니티 데이', '1/16 · 1월 두 번째 커뮤니티 데이'),
+        ('2027-01.html', '월간', '🗓', '2027년 1월 포켓몬 GO 이벤트 일정 총정리', '1월 전체 일정을 날짜별로'),
+        guide_card_tuple('box-search-filters'),
+    ])
+    return body
+
+
+def page_winter_marathon(data, events):
+    ev = events['winter-marathon-2027']
+    mons = ev.get('featuredMons') or []
+    rows = []
+    cur_group = ''
+    for m in mons:
+        if m.get('group'):
+            cur_group = m['group']
+        rows.append([mon_cell(data, m.get('dex'), m.get('name')), esc(cur_group),
+                     esc(m.get('role', '')), '이로치 O' if m.get('shiny') else '—'])
+
+    body = article_head(
+        'EVENT · 메인 이벤트',
+        '윈터 마라톤: 워밍업 — 때때무노 이로치 첫 등장',
+        f'{period(ev)} (KST)',
+        '1/5 10:00 ~ 1/11 20:00, 새해 첫 주를 여는 「윈터 마라톤: 워밍업」이 열린단다.\n'
+        '때때무노가 이로치로 처음 등장하고, 5km 알과 필드 리서치, GO 패스 조우에서 만날 수 있구나.',
+        ['🏃 이로치 첫 등장', STATE_KO[state_of(ev)], f'최종 확인 {BUILD_DATE}'],
+    )
+    body = body.replace('</header>', quick_nav([
+        ('#ev-mons', '🥊', '등장 포켓몬'),
+        ('#ev-bonus', '🎁', 'GO 패스·보너스'),
+        ('#ev-plan', '✅', '준비 체크'),
+        ('/#events', '📅', '일정 탭'),
+    ]) + '</header>', 1)
+    body += keybox('윈터 마라톤: 워밍업 한눈에 보기', [
+        f'<strong>기간</strong> — {period(ev)} (KST)',
+        '<strong>이로치 첫 등장</strong> — 때때무노 (5km 알·필드 리서치·GO 패스 조우)',
+        '<strong>이로치 확률 업</strong> — 알통몬 · 곤율랭',
+        '<strong>5km 알</strong> — 가라르 파오리 · 배루키 · 리오르 · 때때무노',
+        '<strong>무료 타임드 리서치</strong> — 마라톤 바이저 피카츄 · XP·별의모래 12,600 · 이상한사탕 20·XL 10',
+        '<strong>GO 패스</strong> — 랭크 10 포켓스톱 XP 2배 · 랭크 20 알 부화 거리 1/2',
+    ])
+
+    body += '<div class="guide-body">'
+    body += sec('ev-mons', '등장 포켓몬 — 때때무노 이로치 첫 등장',
+                para('이번 이벤트의 주인공은 <strong>때때무노</strong>란다. 이로치가 처음 등장하고, 5km 알·필드 리서치·'
+                     'GO 패스 조우에서 만날 수 있구나. 야생에는 망키·알통몬·마크탕·곤율랭이 몰려오고, '
+                     '알통몬과 곤율랭은 이로치 확률이 올라간단다.')
+                + table('윈터 마라톤 등장 포켓몬', ['포켓몬', '등장', '비고', '이로치'], rows)
+                + tip('5km 알을 비워 두렴',
+                      '이벤트 5km 알에서 가라르 파오리·배루키·리오르·때때무노가 나온단다. '
+                      '이벤트 시작 전에 알 슬롯을 비워 두면 때때무노를 알에서 먼저 볼 수 있구나.'))
+
+    body += sec('ev-bonus', '보너스와 GO 패스',
+                table('윈터 마라톤 보너스', ['항목', '내용'], [
+                    ['이로치 확률 업', '알통몬 · 곤율랭'],
+                    ['GO 패스 랭크 10', '포켓스톱 XP 2배 (디럭스 3배)'],
+                    ['GO 패스 랭크 20', '알 부화 거리 1/2 (디럭스 1/4)'],
+                    ['1/9 10:00 ~ 1/11 20:00', 'GO 포인트 일일 한도 없음'],
+                    ['무료 타임드 리서치', 'XP·별의모래 12,600 · 이상한사탕 20·XL 10 · 마라톤 바이저 피카츄'],
+                ])
+                + para('무료 GO 패스는 이벤트 시작과 함께 자동으로 받아진단다. '
+                       '타임드 리서치 보상은 1/11 20:00까지, GO 패스 보상은 1/13 20:00까지 받을 수 있으니 '
+                       '마감을 넘기지 말게 하렴.')
+                + tip('1/8 10:00부터 추가 필드 리서치',
+                      '1/8 10:00부터는 메가 요가램·메가 이어롭 메가 에너지가 걸린 추가 필드 리서치도 열린단다. '
+                      '메가 에너지가 모자랐다면 이때 챙기렴.'))
+
+    body += sec('ev-week', '같은 주에 겹치는 일정',
+                para('윈터 마라톤 기간(1/5~1/11)에는 다른 일정도 여럿 열린단다. 아래 표를 보고 한 번에 동선을 짜 두면 좋단다.')
+                + table('윈터 마라톤 전후 일정', ['날짜', '일정', '구분'], _near_rows(events, (
+                    'go-pass-jan', 'shadow-palkia-jan2027', 'mega-latios-jan2027', 'mega-latios-raid-hour',
+                    'machop-spotlight-jan07', 'super-mega-raid-day-jan09', 'max-monday-slowpoke'))))
+
+    body += sec('ev-plan', '윈터 마라톤 준비',
+                check([
+                    '<strong>알 슬롯 비우기</strong> — 5km 알에서 때때무노를 노릴 수 있단다.',
+                    '<strong>1/9 10:00 이후 GO 포인트 몰기</strong> — 1/11 20:00까지 일일 한도가 없어진단다.',
+                    '<strong>1/8 추가 필드 리서치</strong> — 메가 요가램·메가 이어롭 메가 에너지.',
+                    '<strong>보상 마감</strong> — 타임드 리서치 1/11 20:00 · GO 패스 1/13 20:00.',
+                    '<strong>랭크 20 알 부화 1/2</strong> — 이벤트가 끝나기 전에 알을 몰아 돌리렴.',
+                ]))
+    body += '</div>'
+
+    body += tools_block('윈터 마라톤과 함께 쓰는 도구', [
+        ('../guide/eggs-adventure-sync.html', '알 슬롯·부화 거리 관리', '이벤트 전에 알 칸 비우기'),
+        ('../guide/go-pass-guide.html', 'GO 패스 활용법', '랭크 보상과 만료일 관리'),
+        ('../guide/box-search-filters.html', '박스 정리 검색식', '이벤트 뒤 0~2성 개체 정리'),
+        ('2027-01.html', '2027년 1월 이벤트 총정리', '1월 일정 날짜별 전체'),
+    ])
+    body += fineprint()
+    body += source_line([ev])
+
+    body += related_block('함께 보면 좋은 페이지', [
+        ('new-years-2027.html', 'J1', '🎆', '새해 2027', '1/4까지 이어지는 앞 이벤트'),
+        ('jan-community-day-2027.html', 'J4', '🔥', '카르본 커뮤니티 데이', '1/16 · 1월 커뮤니티 데이'),
+        ('2027-01.html', '월간', '🗓', '2027년 1월 포켓몬 GO 이벤트 일정 총정리', '1월 전체 일정을 날짜별로'),
+        guide_card_tuple('eggs-adventure-sync'),
+    ])
+    return body
+
+
+def page_jan_cd(data, events):
+    ev = events['jan-community-day-2027']
+    mons = ev.get('featuredMons') or []
+    rows = [[mon_cell(data, m.get('dex'), m.get('name')), '이로치 O' if m.get('shiny') else '—',
+             esc(m.get('role', ''))] for m in mons]
+
+    body = article_head(
+        'EVENT · 커뮤니티 데이',
+        '카르본 커뮤니티 데이 — 아머캐논·원념의칼 진화 창',
+        f'{period(ev)} (KST)',
+        '1/16 14:00~17:00, 2027년 1월 커뮤니티 데이 주인공으로 카르본이 찾아온단다.\n'
+        '14:00~21:00에 진화시키면 카디나르마는 아머캐논, 파라블레이즈는 원념의칼을 배운단다.',
+        ['🔥 커뮤니티 데이', STATE_KO[state_of(ev)], f'최종 확인 {BUILD_DATE}'],
+    )
+    body = body.replace('</header>', quick_nav([
+        ('#ev-time', '🕑', '시간표'),
+        ('#ev-evolve', '🔥', '진화 창·전용기'),
+        ('#ev-bonus', '🎁', '보너스'),
+        ('/#events', '📅', '일정 탭'),
+    ]) + '</header>', 1)
+    body += keybox('카르본 커뮤니티 데이 한눈에 보기', [
+        f'<strong>기간</strong> — {period(ev)} (KST)',
+        '<strong>주인공</strong> — 카르본 (이로치·스페셜 배경 가능)',
+        '<strong>진화</strong> — 카디나르마(아머캐논) · 파라블레이즈(원념의칼), 21:00까지',
+        '<strong>진화 조건 완화</strong> — 14:00~21:00, 파트너로 에스퍼(고스트) 3마리만 이기면 된단다',
+        '<strong>보너스</strong> — 포획 별의모래 3배 · 사탕 2배 · 사탕XL 확률 2배',
+    ])
+
+    body += '<div class="guide-body">'
+    body += sec('ev-time', '시간표 — 14:00~17:00',
+                table('카르본 커뮤니티 데이 시간표', ['구간', '시간 (KST)', '내용'], [
+                    ['본 이벤트', '1/16(토) 14:00 ~ 17:00', '야생·필드 리서치·향로에서 카르본 대량 출현'],
+                    ['진화·루어·교환', '1/16(토) 14:00 ~ 21:00', '진화 조건 완화·전용기 · 일반 루어 카르본 대량 출현 · 특별 교환 2회'],
+                ])
+                + table('등장 포켓몬', ['포켓몬', '이로치', '등장'], rows)
+                + para('카르본은 야생에 대량으로 나타나고, 이로치와 스페셜 배경 개체가 붙을 수 있단다. '
+                       '14:00~21:00에는 일반 루어모듈을 켠 포켓스톱에서도 카르본이 많이 나오니, '
+                       '본 이벤트가 끝난 뒤에도 루어를 돌려 보렴.'))
+
+    body += sec('ev-evolve', '진화 창 — 카디나르마와 파라블레이즈',
+                para('카르본은 진화 방향에 따라 전용 기술이 달라진단다. <strong>1/16 21:00까지</strong> 진화시키면 '
+                     '<strong>카디나르마</strong>는 <strong>아머캐논</strong>, <strong>파라블레이즈</strong>는 '
+                     '<strong>원념의칼</strong>을 배운단다.')
+                + table('전용기 진화', ['최종 진화', '진화 조건 (21:00까지)', '배우는 기술'], [
+                    ['카디나르마', '카르본을 파트너로 두고 에스퍼 타입 3마리 쓰러뜨리기', '아머캐논'],
+                    ['파라블레이즈', '카르본을 파트너로 두고 고스트 타입 3마리 쓰러뜨리기', '원념의칼'],
+                ])
+                + table('전용기 성능', ['기술', '트레이너 배틀', '체육관·레이드'], [
+                    ['아머캐논', '위력 90 · 사용자 방어 2단계 하락', '위력 160'],
+                    ['원념의칼', '위력 60 · 사용자 방어 1단계 상승', '위력 75'],
+                ])
+                + warn('평소 진화 조건은 타입 30마리란다',
+                       '평소에는 각 타입 30마리를 이겨야 진화하지만, 이벤트 기간에는 21:00까지 단 3마리로 줄어든단다. '
+                       '이날을 놓치면 진화가 훨씬 오래 걸리니 꼭 이때 진화시키렴.'))
+
+    body += sec('ev-bonus', '보너스',
+                table('카르본 커뮤니티 데이 보너스', ['항목', '내용'], [
+                    ['포획 별의모래', '3배'],
+                    ['포획 사탕', '2배 · 31레벨 이상은 사탕XL 확률 2배'],
+                    ['향로 · 루어', '향로 3시간 · 루어 1시간 (14:00~21:00 일반 루어 카르본 대량 출현)'],
+                    ['교환', '14:00~21:00 특별 교환 +1회(최대 2회) · 교환 별의모래 50% 할인'],
+                    ['기타', 'GO 스냅샷 서프라이즈 · 한정 필드 리서치'],
+                ])
+                + tip('별의모래 3배에 별의조각까지',
+                      '잡기 별의모래가 3배라 별의조각(+50%)까지 켜면 모래가 크게 불어난단다. '
+                      '파인열매를 챙기고 사탕 2배까지 겹쳐 두렴.')
+                + tip('유료 스페셜 리서치는 선택이란다',
+                      '유료 스페셜 리서치(US$1.99)에는 스페셜 배경 카르본 3회 조우·프리미엄 배틀패스·이상한사탕XL이 들어 있단다. '
+                      '사지 않아도 보너스와 전용기는 누구나 받는단다.'))
+
+    body += sec('ev-week', '같은 주에 겹치는 일정',
+                para('카르본 커뮤니티 데이 전후로는 이런 일정이 이어진단다. 아래 표를 보고 한 번에 동선을 짜 두면 좋단다.')
+                + table('카르본 커뮤니티 데이 전후 일정', ['날짜', '일정', '구분'], _near_rows(events, (
+                    'shroomish-spotlight-jan14', 'gmax-inteleon-makeup', 'max-monday-mareanie',
+                    'gone-fishing-2027', 'raikou-entei-suicune-jan2027'))))
+
+    body += sec('ev-plan', '카르본 커뮤니티 데이 준비',
+                check([
+                    '<strong>진화 창 21:00</strong> — 고개체 카르본을 남겨 두고 그 전에 진화하렴.',
+                    '<strong>별의조각·파인열매</strong> — 별의모래 3배·사탕 2배와 겹쳐 쓰렴.',
+                    '<strong>향로 3시간·루어 1시간</strong> — 14:00 직전에 켜 두렴.',
+                    '<strong>특별 교환 2회</strong> — 교환 별의모래 50% 할인은 14:00~21:00에만 붙는단다.',
+                    '<strong>박스 정리</strong> — 잡은 개체가 많으니 0~1성 검색식으로 정리하렴.',
+                ]))
+    body += '</div>'
+
+    body += tools_block('커뮤니티 데이와 함께 쓰는 도구', [
+        ('/#powerup', '1시간 파밍 계산기', '모래·사탕·XL이 얼마나 쌓일까'),
+        ('../guide/box-search-filters.html', '커뮤니티 데이 뒤 박스 정리 검색식', '오늘 잡은 0~1성만 골라 내는 조합'),
+        ('../guide/stardust-candy-farming.html', '별의모래·사탕 파밍', '이벤트별로 몰아 모으는 루트'),
+        ('2027-01.html', '2027년 1월 이벤트 총정리', '1월 일정 날짜별 전체'),
+    ])
+    body += fineprint()
+    body += source_line([ev])
+
+    body += related_block('함께 보면 좋은 페이지', [
+        ('jan-cd-classic-2027.html', 'J2', '🌿', '나무지기 커뮤니티 데이 클래식', '1/2 · 1월 첫 커뮤니티 데이'),
+        ('winter-marathon-2027.html', 'J3', '🏃', '윈터 마라톤: 워밍업', '1/5~1/11 · 때때무노 이로치 첫 등장'),
+        ('2027-01.html', '월간', '🗓', '2027년 1월 포켓몬 GO 이벤트 일정 총정리', '1월 전체 일정을 날짜별로'),
+        guide_card_tuple('stardust-candy-farming'),
+    ])
+    return body
+
+
 PAGE_BUILDERS = {
+    'new-years-2027': ('새해 2027 — 3갈래 리서치·2km 알·확정 반짝 55회 | ' + SITE_NAME,
+                       '포켓몬고 새해 2027 이벤트(12/29~1/4) 정리. 커브볼·포켓스톱·열매 3갈래 타임드 리서치와 '
+                       '1성 레이드 3종, 2km 알 18종, 확정 반짝임 교환 55회를 한 장에 모았단다.',
+                       '포켓몬고 새해 2027, 새해 이벤트, 포켓몬고 1월 이벤트, 확정 반짝임 55회, 포켓몬고 2km 알, 포켓몬고 캐이시 이로치',
+                       page_new_years),
+    'jan-cd-classic-2027': ('나무지기 커뮤니티 데이 클래식 — 하드플랜트 진화 창 | ' + SITE_NAME,
+                            '포켓몬고 나무지기 커뮤니티 데이 클래식(1/2 14:00~17:00) 정리. 이로치 나무지기와 '
+                            '포획 XP 3배, 21:00까지 나무킹으로 진화해 배우는 하드플랜트까지 한 장에 모았단다.',
+                            '포켓몬고 커뮤니티 데이 클래식, 나무지기 커뮤니티 데이, 포켓몬고 나무지기, 하드플랜트, 포켓몬고 1월 이벤트',
+                            page_jan_cd_classic),
+    'winter-marathon-2027': ('윈터 마라톤: 워밍업 — 때때무노 이로치 첫 등장 | ' + SITE_NAME,
+                             '포켓몬고 윈터 마라톤: 워밍업(1/5~1/11) 정리. 때때무노 이로치 첫 등장과 5km 알, '
+                             'GO 패스·무료 타임드 리서치, 1/8 추가 필드 리서치까지 한 장에 모았단다.',
+                             '포켓몬고 윈터 마라톤, 때때무노 이로치, 포켓몬고 1월 이벤트, 포켓몬고 5km 알, GO 패스 겨울',
+                             page_winter_marathon),
+    'jan-community-day-2027': ('카르본 커뮤니티 데이 — 아머캐논·원념의칼 진화 창 | ' + SITE_NAME,
+                               '포켓몬고 카르본 커뮤니티 데이(1/16 14:00~17:00) 정리. 별의모래 3배와 사탕 2배, '
+                               '21:00까지 진화 조건 완화로 배우는 아머캐논·원념의칼까지 한 장에 모았단다.',
+                               '포켓몬고 카르본 커뮤니티 데이, 카르본, 카디나르마, 파라블레이즈, 아머캐논, 원념의칼, 포켓몬고 1월 커뮤니티 데이',
+                               page_jan_cd),
     'champions-celebration': ('포켓몬 챔피언스 기념 이벤트 — 야생·레이드·GO패스 정리 | ' + SITE_NAME,
                               '포켓몬 챔피언스 기념 이벤트(12/08~12/14) 정리. 켈리몬 포켓스톱, 야생 파이리·찌르꼬·흥나숭, '
                               '1·3·5성 레이드와 GO패스 랭크 보너스, 12/09 레이드 아워까지 한 장에 모았단다.',
@@ -1313,9 +1750,14 @@ PAGE_META = {
     'starly-spotlight': ('E7', '✨', '찌르꼬 스포트라이트 아워', '12/10 18~19시 · 별의모래 2배'),
     'raid-day-dec19': ('E8', '🎯', '아머드 뮤츠 스페셜 레이드 데이', '12/19 · 복제 포켓몬과 무료 패스 6장'),
     'winter-holiday': ('E9', '🎁', '윈터 홀리데이 2026', '12/22~12/28 · 겨울 의상과 탄동 이로치'),
+    'new-years-2027': ('J1', '🎆', '새해 2027', '12/29~1/4 · 3갈래 리서치·확정 반짝 55회'),
+    'jan-cd-classic-2027': ('J2', '🌿', '나무지기 커뮤니티 데이 클래식', '1/2 · 하드플랜트 진화 창'),
+    'winter-marathon-2027': ('J3', '🏃', '윈터 마라톤: 워밍업', '1/5~1/11 · 때때무노 이로치 첫 등장'),
+    'jan-community-day-2027': ('J4', '🔥', '카르본 커뮤니티 데이', '1/16 · 아머캐논·원념의칼'),
 }
 
-PAGE_ORDER = ['champions-celebration', 'champions-5star', 'daydream-destinations', 'go-pass-dec',
+PAGE_ORDER = ['new-years-2027', 'jan-cd-classic-2027', 'winter-marathon-2027', 'jan-community-day-2027',
+              'champions-celebration', 'champions-5star', 'daydream-destinations', 'go-pass-dec',
               'dec-community-day', 'minior-geminids', 'starly-spotlight', 'raid-day-dec19', 'winter-holiday']
 
 # 히어로 카드 아이콘 — 이모지 대신 쓰는 48×48 둥근 썸네일.
@@ -1333,6 +1775,10 @@ HERO_THUMBS = {
     'starly-spotlight': ('mon', 396),           # 찌르꼬
     'raid-day-dec19': ('mon', 150),             # 뮤츠(아머드 뮤츠는 PokeAPI 폼 그림이 없어 기본 뮤츠)
     'winter-holiday': ('mon', 837),             # 탄동 — 이번 겨울 첫 이로치
+    'new-years-2027': ('mon', 63),              # 캐이시 — 리서치 이로치 확률 업
+    'jan-cd-classic-2027': ('mon', 252),        # 나무지기
+    'winter-marathon-2027': ('mon', 852),       # 때때무노 — 이로치 첫 등장
+    'jan-community-day-2027': ('mon', 935),     # 카르본
 }
 HERO_MON_DIR = 'assets/events/hero'      # 저장소 기준 경로(페이지에서는 ../ 를 붙인다)
 
@@ -1542,6 +1988,15 @@ def hero_block(events, now, live_count):
             f'</section>')
 
 
+def page_order_for_hub(by_id, now=None):
+    """허브 상세 페이지 카드 순서 — 진행 중·곧 시작 페이지를 먼저, 지난 페이지는 뒤로."""
+    live, past = [], []
+    for pid in PAGE_ORDER:
+        ev = by_id.get(pid)
+        (past if ev is not None and state_of(ev, now) == 'past' else live).append(pid)
+    return live + past
+
+
 # ────────────────────────────── 이벤트 허브 ──────────────────────────────
 
 def build_hub(data, events, by_id):
@@ -1556,7 +2011,7 @@ def build_hub(data, events, by_id):
 
     title = f'포켓몬고 이벤트 일정 — 진행 중·곧 시작 총정리 | {SITE_NAME}'
     desc = (f'{mdw(now)} 기준 포켓몬고 이벤트 일정. 진행 중인 {len(live)}개 일정과 이번 주·곧 시작 일정, '
-            '12월 이벤트 총정리와 이벤트별 상세 페이지를 한 곳에 모았단다.')
+            '1월 이벤트 총정리와 이벤트별 상세 페이지를 한 곳에 모았단다.')
     url = f'{SITE}/events/'
 
     body = article_head(
@@ -1601,13 +2056,16 @@ def build_hub(data, events, by_id):
         f'<span class="gr-state is-{state_of(by_id[pid])}">{STATE_KO[state_of(by_id[pid])]}</span></span>'
         f'<span class="gr-desc">{esc(PAGE_META[pid][3])}</span>'
         f'<span class="gr-go">자세히 보기 <span aria-hidden="true">→</span></span></a>'
-        for pid in PAGE_ORDER)
+        for pid in page_order_for_hub(by_id))
     body += (f'<section class="guide-related" aria-labelledby="ev-pages"><h2 id="ev-pages">이벤트별 상세 페이지</h2>'
-             f'<p class="gr-lead">지금 진행 중이거나 곧 시작하는 주요 이벤트를 한 장씩 정리했단다.</p>'
+             f'<p class="gr-lead">진행 중·곧 시작하는 이벤트부터 먼저 보여 주고, 지난 달 페이지는 아래에 남겨 둔단다.</p>'
              f'<div class="gr-grid">{cards}</div></section>')
 
     body += ('<section class="guide-tools" aria-labelledby="ev-hub-tools"><h2 id="ev-hub-tools">월별·전체 일정</h2>'
              '<div class="guide-tool-grid">'
+             f'<a class="guide-tool" href="2027-01.html"><span class="guide-tool-label">2027년 1월 총정리</span>'
+             '<span class="guide-tool-desc">새해 2027·나무지기 CD 클래식·카르본 CD·눈여아 레이드 데이</span>'
+             '<span class="guide-tool-go">바로 가기 <span aria-hidden="true">→</span></span></a>'
              f'<a class="guide-tool" href="2026-12.html"><span class="guide-tool-label">2026년 12월 총정리</span>'
              '<span class="guide-tool-desc">날짜별 일정·레이드 로테이션·연말 이벤트</span>'
              '<span class="guide-tool-go">바로 가기 <span aria-hidden="true">→</span></span></a>'
@@ -1622,52 +2080,88 @@ def build_hub(data, events, by_id):
     body += HERO_SCRIPT
 
     crumb = ('<a href="/">홈</a><span aria-hidden="true">›</span><span>이벤트 일정</span>')
-    head_html = head(title, desc, '포켓몬고 이벤트, 포켓몬고 일정, 포켓몬고 12월 이벤트, 포켓몬고 진행 중 이벤트, 포켓몬고 커뮤니티 데이, 포켓몬고 스포트라이트',
-                     url, [('홈', SITE + '/'), ('이벤트 일정', url)])
+    head_html = head(title, desc, '포켓몬고 이벤트, 포켓몬고 일정, 포켓몬고 1월 이벤트, 포켓몬고 진행 중 이벤트, 포켓몬고 커뮤니티 데이, 포켓몬고 스포트라이트',
+                     url, [('홈', SITE + '/'), ('이벤트 일정', url)],
+                     og_title='포켓몬고 한국 시간 일정 — 이번 주 이벤트·레이드·스포트라이트 아워',
+                     og_image='assets/og-events-20261228.jpg',
+                     og_alt='포켓몬고 한국 시간 일정 — 이번 주 이벤트·레이드·스포트라이트 아워')
     head_html += HERO_STYLE
     return shell(head_html, crumb, body, current='eventhub', back_href='/#events', back_label='← 일정 탭으로')
 
 
 # ────────────────────────────── 2026년 12월 총정리 ──────────────────────────────
 
+MONTH_COPY = {
+    (2026, 12): dict(
+        desc_tail=('레이드 로테이션, 스포트라이트 아워, 맥스 먼데이, 커뮤니티 데이와 연말 이벤트까지 '
+                   '한국 시간 기준으로 한 장에 모았단다.'),
+        intro=('12월에 열리는 포켓몬고 일정을 날짜별로 모았단다.\n'
+               '스포트라이트·레이드 아워 같은 한 시간짜리 일정부터 연말 메인 이벤트까지, 놓치면 아쉬운 것만 골라 정리했단다.'),
+        key_title='12월 한눈에 보기',
+        key_items=[
+            '<strong>연말 메인 이벤트</strong> — 윈터 홀리데이(12/22~28), 새해 2027(12/29~1/4)',
+            '<strong>이달의 큰 날</strong> — 12월 커뮤니티 데이(12/12~13), 아머드 뮤츠 레이드 데이(12/19)',
+            '<strong>매주 반복</strong> — 스포트라이트 아워(목 18~19시), 레이드 아워, 맥스 먼데이(월)',
+            '<strong>레이드 로테이션</strong> — 챔피언스 5성 8종(12/9~15) → 칠색조·메가무장조(12/16~22) → 루기아·메가얼음귀신(12/23~29)',
+        ],
+        tools_title='12월 일정과 함께 쓰는 도구',
+        powerup_desc='연말에 모은 모래로 강화 계획',
+        keywords=('포켓몬고 12월 이벤트, 포켓몬고 12월 일정, 포켓몬고 이벤트 일정, 포켓몬고 커뮤니티 데이, '
+                  '포켓몬고 스포트라이트 아워, 포켓몬고 레이드 일정'),
+        next_line='연말에 패스와 별의모래를 어떻게 쓸지 정할 때 같이 보렴.',
+    ),
+    (2027, 1): dict(
+        desc_tail=('새해 2027, 나무지기 커뮤니티 데이 클래식, 윈터 마라톤: 워밍업, 카르본 커뮤니티 데이와 '
+                   '레이드 로테이션을 한국 시간 기준으로 한 장에 모았단다.'),
+        intro=('1월에 열리는 포켓몬고 일정을 날짜별로 모았단다.\n'
+               '새해 이벤트와 나무지기 커뮤니티 데이 클래식으로 시작해, 카르본 커뮤니티 데이와 맥스배틀 데이까지 한 장에 정리했단다.'),
+        key_title='1월 한눈에 보기',
+        key_items=[
+            '<strong>새해·메인 이벤트</strong> — 새해 2027(12/29~1/4), 윈터 마라톤: 워밍업(1/5~11), Gone Fishing(1/19~25)',
+            '<strong>이달의 큰 날</strong> — 나무지기 커뮤니티 데이 클래식(1/2), 눈여아 슈퍼 메가 레이드 데이(1/9), '
+            '카르본 커뮤니티 데이(1/16), 거다이맥스 인텔리레온 재개최(1/17), 거다이맥스 스트린더 맥스배틀 데이(1/23)',
+            '<strong>매주 반복</strong> — 스포트라이트 아워(목 18~19시), 레이드 아워(수 18~19시), 맥스 먼데이(월)',
+            '<strong>레이드 로테이션</strong> — 메가라티오스(1/6~12) → 메가라티아스(1/13~19) → '
+            '라이코·앤테이·스이쿤·메가입치트(1/20~26) → 레시라무·메가강철톤(1/27~2/2)',
+            '<strong>그림자 레이드</strong> — 그림자 펄기아(1/6~2/2)',
+        ],
+        tools_title='1월 일정과 함께 쓰는 도구',
+        powerup_desc='이번 달에 모은 모래로 강화 계획',
+        keywords=('포켓몬고 1월 이벤트, 포켓몬고 1월 일정, 포켓몬고 새해 2027, 포켓몬고 커뮤니티 데이, '
+                  '포켓몬고 카르본, 포켓몬고 레이드 일정'),
+        next_line='이번 달에 이어지는 다음 달 일정을 미리 봐 두렴.',
+        raid_title=True,
+    ),
+}
+
+
 def build_month(data, events, by_id, year=2026, month=12):
     key = f'{year}-{month:02d}'
+    copy = MONTH_COPY.get((year, month)) or MONTH_COPY[(2026, 12)]
     in_month = [e for e in events if overlaps_month(e, year, month)]
     day_events = sorted(in_month, key=lambda e: (dt(e['start']) or dt(e['end'])))
     days = days_of_month(year, month)
 
     title = f'{year}년 {month}월 포켓몬 GO 이벤트 일정 총정리 | {SITE_NAME}'
-    desc = (f'{year}년 {month}월 포켓몬고 일정을 날짜별로 정리했단다. 레이드 로테이션, 스포트라이트 아워, '
-            '맥스 먼데이, 커뮤니티 데이와 연말 이벤트까지 한국 시간 기준으로 한 장에 모았단다.')
+    desc = f'{year}년 {month}월 포켓몬고 일정을 날짜별로 정리했단다. ' + copy['desc_tail']
     url = f'{SITE}/events/{key}.html'
 
     body = article_head(
         'EVENT CALENDAR · 월간 일정',
         f'{year}년 {month}월 포켓몬 GO 이벤트 일정 총정리',
-        f'{year}/{month:02d}/01 ~ {year}/{month:02d}/31 (KST)',
-        f'{month}월에 열리는 포켓몬고 일정을 날짜별로 모았단다.\n'
-        '스포트라이트·레이드 아워 같은 한 시간짜리 일정부터 연말 메인 이벤트까지, 놓치면 아쉬운 것만 골라 정리했단다.',
+        f'{year}/{month:02d}/01 ~ {year}/{month:02d}/{len(days):02d} (KST)',
+        copy['intro'],
         [f'🗓 {BUILD_DATE} 기준', f'일정 {len(in_month)}개', '한국 시간(KST)'],
     )
 
     # 1) 이번 달 요약
-    holiday = by_id.get('winter-holiday')
-    cd = by_id.get('dec-community-day')
-    body += ('<div class="gkey"><p class="gkey-title">12월 한눈에 보기</p><ul>'
-             '<li><strong>연말 메인 이벤트</strong> — 윈터 홀리데이(12/22~28), 새해 2027(12/29~1/4)</li>'
-             '<li><strong>이달의 큰 날</strong> — 12월 커뮤니티 데이(12/12~13), 아머드 뮤츠 레이드 데이(12/19)</li>'
-             '<li><strong>매주 반복</strong> — 스포트라이트 아워(목 18~19시), 레이드 아워, 맥스 먼데이(월)</li>'
-             '<li><strong>레이드 로테이션</strong> — 챔피언스 5성 8종(12/9~15) → 칠색조·메가무장조(12/16~22) → 루기아·메가얼음귀신(12/23~29)</li>'
-             '</ul></div>')
+    body += ('<div class="gkey"><p class="gkey-title">' + copy['key_title'] + '</p><ul>'
+             + ''.join(f'<li>{t}</li>' for t in copy['key_items']) + '</ul></div>')
 
     # 2) 날짜별 표 — 그날 시작하거나 하루짜리인 일정
     rows = []
     for d in days:
         items = []
-        for e in day_events:
-            s = dt(e['start']) or dt(e['end'])
-            same_day = s.date() == d.date()
-            single = dt(e['start']) and dt(e['start']).date() == dt(e['end']).date()
         for e in day_events:
             s = dt(e['start']) or dt(e['end'])
             same_day = s.date() == d.date()
@@ -1694,9 +2188,17 @@ def build_month(data, events, by_id, year=2026, month=12):
             continue  # 레이드 아워·레이드 데이는 '한 시간·하루 일정' 표에서 다룬다
         b = boss_of(data, e['boss']) if e.get('boss') else None
         if b:
+            if copy.get('raid_title'):
+                # 1월처럼 보스 이름과 일정 제목이 다를 때(영물 트리오·메가·그림자)는 일정 제목을 보여 준다.
+                # 보스 공략 페이지가 다른 로테이션(메가·그림자)을 다루는 경우에는 링크를 달지 않는다.
+                label = esc(e['title'])
+                link_ok = not ((e['title'].startswith('메가') and not b['kr'].startswith('메가')) or
+                               ('그림자' in e['title'] and '그림자' not in b['kr']))
+                name_html = f'<a href="../raid/{b["id"]}.html">{label}</a>' if link_ok else label
+            else:
+                name_html = f'<a href="../raid/{b["id"]}.html">{esc(b["kr"])}</a>'
             rows.append([span(e),
-                         f'<a href="../raid/{b["id"]}.html">{esc(b["kr"])}</a>'
-                         f'<span class="gsub">{esc(e.get("badge") or b["tier"])}</span>',
+                         name_html + f'<span class="gsub">{esc(e.get("badge") or b["tier"])}</span>',
                          f'{boss_weak_txt(data, b)}'
                          f'<span class="gsub">Lv.20 CP {boss_cp(data, b)}</span>'])
         elif e['id'] in PAGE_META:
@@ -1704,7 +2206,10 @@ def build_month(data, events, by_id, year=2026, month=12):
                          f'<a href="{e["id"]}.html">{esc(e["title"])}</a>',
                          f'<span class="gsub">보스별 상이 · 상세 페이지에서 확인</span>'])
         else:
-            rows.append([span(e), esc(e['title']), '—'])
+            # 보스 공략 페이지가 아직 없는 레이드 — 일정 설명의 둘째 줄(약점 안내)을 그대로 적는다
+            lines = (e.get('desc') or '').split('\n')
+            note = f'<span class="gsub">{esc(lines[1])}</span>' if len(lines) > 1 and lines[1] else '—'
+            rows.append([span(e), esc(e['title']), note])
     body += sec('ev-raids', f'{month}월 레이드 로테이션',
                 para('5성·메가·그림자 레이드만 모았단다. 표의 약점과 포획 CP는 Lv.20 기준 최저(개체값 10/10/10)~100%(15/15/15) 범위이니, '
                      '보스 이름을 누르면 카운터 TOP 6까지 볼 수 있단다.')
@@ -1721,7 +2226,8 @@ def build_month(data, events, by_id, year=2026, month=12):
         bonus = ' · '.join(e.get('bonuses') or [])
         if not bonus:
             if e['category'] == 'raid':
-                bonus = '모든 체육관이 그 보스로 교체'
+                bonus = ('모든 체육관이 그 보스로 교체' if e.get('boss')
+                         else '보스와 세부 내용은 아직 공개되지 않았단다')
             else:
                 first_tip = (e.get('tip') or '').split('\n')[0]
                 bonus = esc(first_tip) if first_tip else '—'
@@ -1761,47 +2267,49 @@ def build_month(data, events, by_id, year=2026, month=12):
                        '<a href="/#tier">배틀리그 TOP 30 · 내 파티 진단</a>을 써 보렴.'))
 
     # 7) 다음 달 미리보기
-    jan_start = [e for e in events if e['category'] != 'gbl' and e['start'] and
-                 dt(e['start']).year == year + 1 and dt(e['start']).month == 1]
-    jan_start.sort(key=lambda e: dt(e['start']))
-    rows = [[f'{mdw(dt(e["start"]))}', esc(e['title']), esc(e['badge'] or '')] for e in jan_start]
-    carried = [e for e in events if e['category'] != 'gbl' and overlaps_month(e, year + 1, 1) and
-               (e['start'] is None or dt(e['start']).month == month) and dt(e['end']) > datetime(year + 1, 1, 1, tzinfo=KST)]
+    ny, nm = (year + 1, 1) if month == 12 else (year, month + 1)
+    next_events = [e for e in events if e['category'] != 'gbl' and e['start'] and
+                   dt(e['start']).year == ny and dt(e['start']).month == nm]
+    next_events.sort(key=lambda e: dt(e['start']))
+    rows = [[f'{mdw(dt(e["start"]))}', esc(e['title']), esc(e.get('badge') or '')] for e in next_events]
+    carried = [e for e in events if e['category'] != 'gbl' and overlaps_month(e, ny, nm) and
+               (e['start'] is None or (dt(e['start']).year, dt(e['start']).month) == (year, month))
+               and dt(e['end']) >= datetime(ny, nm, 1, tzinfo=KST)]
     carried.sort(key=lambda e: dt(e['end']))
     carried_txt = ', '.join(f'{esc(e["title"])}(~{md(dt(e["end"]))})' for e in carried)
-    body += sec('ev-next', '다음 달(2027년 1월) 미리보기',
-                para('12월 말에 이어지는 1월 일정이란다. 연말에 패스와 별의모래를 어떻게 쓸지 정할 때 같이 보렴.')
-                + table('2027년 1월에 시작하는 일정', ['시작', '일정', '구분'], rows)
-                + (para('12월에 시작해 1월까지 이어지는 일정도 있단다 — ' + carried_txt + '. '
-                        '연말 계획을 세울 때 같이 놓고 보렴.') if carried_txt else '')
+    body += sec('ev-next', f'다음 달({ny}년 {nm}월) 미리보기',
+                para(f'{month}월 말에 이어지는 {nm}월 일정이란다. ' + copy['next_line'])
+                + table(f'{ny}년 {nm}월에 시작하는 일정', ['시작', '일정', '구분'], rows)
+                + (para(f'{month}월에 시작해 {nm}월까지 이어지는 일정도 있단다 — ' + carried_txt + '. '
+                        '계획을 세울 때 같이 놓고 보렴.') if carried_txt else '')
                 + warn('예정 일정은 바뀔 수 있단다',
-                       '1월 이후 일정은 공지 기준이란다. 확정되면 홈 일정 탭에 먼저 올라오니, 날짜가 가까워지면 다시 확인하렴.'))
+                       f'{nm}월 이후 일정은 공지 기준이란다. 확정되면 홈 일정 탭에 먼저 올라오니, 날짜가 가까워지면 다시 확인하렴.'))
 
     # 8) 상세 페이지
+    month_pids = [pid for pid in PAGE_ORDER if pid in by_id and overlaps_month(by_id[pid], year, month)]
     cards = ''.join(
         f'<a class="gr-card" href="{pid}.html"><span class="gr-top"><span class="gr-no">{PAGE_META[pid][0]}</span>'
         f'<span class="gr-emoji" aria-hidden="true">{PAGE_META[pid][1]}</span>'
         f'<span class="gr-title">{esc(PAGE_META[pid][2])}</span></span>'
         f'<span class="gr-desc">{esc(PAGE_META[pid][3])}</span>'
         f'<span class="gr-go">자세히 보기 <span aria-hidden="true">→</span></span></a>'
-        for pid in PAGE_ORDER)
+        for pid in month_pids)
     body += (f'<section class="guide-related" aria-labelledby="ev-pages"><h2 id="ev-pages">이달의 이벤트 상세 페이지</h2>'
              f'<p class="gr-lead">표만으로는 부족한 보너스·준비물은 이벤트별 페이지에 따로 정리했단다.</p>'
              f'<div class="gr-grid">{cards}</div></section>')
 
-    body += tools_block('12월 일정과 함께 쓰는 도구', [
+    body += tools_block(copy['tools_title'], [
         ('/#events', '실시간 일정 카운트다운', '다음 일정까지 남은 시간을 초 단위로'),
         ('/#raids', '레이드 카운터 열기', '이번 주 보스 약점과 추천 딜러'),
-        ('/#powerup', '육성 계산기 열기', '연말에 모은 모래로 강화 계획'),
+        ('/#powerup', '육성 계산기 열기', copy['powerup_desc']),
     ])
     body += fineprint(' 일정 원문은 LeekDuck 캘린더를 대조했단다.')
     body += source_line([e for e in day_events if e.get('source')][:6])
 
     crumb = ('<a href="/">홈</a><span aria-hidden="true">›</span><a href="/events/">이벤트 일정</a>'
-             '<span aria-hidden="true">›</span><span>2026년 12월</span>')
-    head_html = head(title, desc,
-                     '포켓몬고 12월 이벤트, 포켓몬고 12월 일정, 포켓몬고 이벤트 일정, 포켓몬고 커뮤니티 데이, 포켓몬고 스포트라이트 아워, 포켓몬고 레이드 일정',
-                     url, [('홈', SITE + '/'), ('이벤트 일정', SITE + '/events/'), ('2026년 12월', url)])
+             f'<span aria-hidden="true">›</span><span>{year}년 {month}월</span>')
+    head_html = head(title, desc, copy['keywords'], url,
+                     [('홈', SITE + '/'), ('이벤트 일정', SITE + '/events/'), (f'{year}년 {month}월', url)])
     return shell(head_html, crumb, body, current='eventhub', back_href='/events/', back_label='← 이벤트 일정으로')
 
 
@@ -1845,6 +2353,7 @@ def update_sitemap(path, url_rows):
 
 def sitemap_rows():
     rows = [(f'{SITE}/events/', BUILD_DATE, 'daily', '0.9'),
+            (f'{SITE}/events/2027-01.html', BUILD_DATE, 'daily', '0.9'),
             (f'{SITE}/events/{MONTH_KEY}.html', BUILD_DATE, 'daily', '0.9')]
     for pid in PAGE_ORDER:
         rows.append((f'{SITE}/events/{pid}.html', BUILD_DATE, 'weekly', '0.7'))
@@ -1912,8 +2421,9 @@ def check_all(pages, sitemap_xml):
     for pid in PAGE_ORDER:
         if f'{SITE}/events/{pid}.html' not in locs:
             problems.append(f'sitemap.xml: 이벤트 URL 누락 {pid}')
-    if f'{SITE}/events/{MONTH_KEY}.html' not in locs:
-        problems.append('sitemap.xml: 월간 페이지 URL 누락')
+    for mkey in (MONTH_KEY, '2027-01'):
+        if f'{SITE}/events/{mkey}.html' not in locs:
+            problems.append(f'sitemap.xml: 월간 페이지 URL 누락 {mkey}')
     return problems
 
 
@@ -1951,6 +2461,7 @@ def main(argv=None):
 
     pages['events/index.html'] = build_hub(data, events_list, by_id)
     pages[f'events/{MONTH_KEY}.html'] = build_month(data, events_list, by_id)
+    pages['events/2027-01.html'] = build_month(data, events_list, by_id, 2027, 1)
 
     sitemap_path = os.path.join(ROOT, 'sitemap.xml')
     sitemap_xml = update_sitemap(sitemap_path, sitemap_rows())

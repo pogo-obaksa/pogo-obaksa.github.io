@@ -1,6 +1,6 @@
 /* =========================================================
    오박사의 포켓몬 백과사전 — 일정 데이터 (한국 시간 KST 기준)
-   기준 확인일: 2026-12-23 (leekduck.com/events/ 및 각 이벤트 상세 페이지·공식 공지 대조)
+   기준 확인일: 2026-12-28 (leekduck.com/events/ · pokemongohub.net 및 각 이벤트 상세 페이지·공식 공지 대조)
    - 모든 시각은 한국 표준시(+09:00) 고정값입니다. 기기 시간대와 무관하게 동작합니다.
    - desc·tip 은 사이트 말투와 같이 태초마을 오박사 말투(~단다·~란다·~구나·~하렴·~보렴·~자꾸나)로 쓴다.
      일반 반말(~야·~어·~나와·~사라져·~올라가·~열려)과 존댓말·'~다네'는 쓰지 않는다.
@@ -788,7 +788,8 @@
         '2km 알 · 피츄·리오르·일레즌·랑딸랑 등 베이비 18종 부화',
         '3갈래 타임드 리서치 (커브볼 / 포켓스톱 / 열매) 및 무료 상점 의상 2종'
       ],
-      tags: ['리서치 이로치 3종', '1성 레이드 3종', '2km 알 18종', '확정 반짝 55회']
+      tags: ['리서치 이로치 3종', '1성 레이드 3종', '2km 알 18종', '확정 반짝 55회'],
+      page: 'events/new-years-2027.html'
     }),
     E('trio-therian', '토네로스·볼트로스·랜드로스 (영물 폼) 5성 레이드', '2026-12-30T06:00:00+09:00', '2027-01-05T22:00:00+09:00', 'raid', {
       badge: '5성 레이드', pokemonId: 10019, priority: 62, boss: 'tornadus-therian',
@@ -862,7 +863,8 @@
         '21:00까지 나무킹 진화 시 하드플랜트 습득',
         'GO 스냅샷 서프라이즈 · 한정 필드 리서치'
       ],
-      source: 'https://leekduck.com/events/january-communitydayclassic2027/'
+      source: 'https://leekduck.com/events/january-communitydayclassic2027/',
+      page: 'events/jan-cd-classic-2027.html'
     }),
     E('max-monday-roggenrola', '다이맥스 단굴 맥스 먼데이', '2027-01-04T06:00:00+09:00', '2027-01-04T21:00:00+09:00', 'max', {
       badge: '맥스 먼데이', pokemonId: 524, priority: 45,
@@ -918,7 +920,8 @@
         'GO 패스 랭크 20 · 알 부화 거리 1/2 (디럭스 1/4)',
         '1/9 10:00~1/11 20:00 · GO 포인트 일일 한도 없음',
         '무료 타임드 리서치 · XP·별의모래 12,600 · 이상한사탕 20·XL 10'
-      ]
+      ],
+      page: 'events/winter-marathon-2027.html'
     }),
     E('shadow-palkia-jan2027', '그림자 펄기아 그림자 레이드', '2027-01-06T06:00:00+09:00', '2027-02-02T22:00:00+09:00', 'raid', {
       badge: '그림자 5성', pokemonId: 484, priority: 68, boss: 'palkia',
@@ -1047,7 +1050,8 @@
         '14:00~21:00 특별 교환 +1회(최대 2회) · 교환 별의모래 50% 할인',
         'GO 스냅샷 서프라이즈 · 한정 필드 리서치'
       ],
-      source: 'https://leekduck.com/events/january-communityday2027/'
+      source: 'https://leekduck.com/events/january-communityday2027/',
+      page: 'events/jan-community-day-2027.html'
     }),
     E('gmax-inteleon-makeup', '거다이맥스 인텔리레온 맥스배틀 데이 (재개최)', '2027-01-17T14:00:00+09:00', '2027-01-17T17:00:00+09:00', 'max', {
       badge: '맥스배틀 데이', emoji: '💥', pokemonId: 818, priority: 66, boss: 'gmax-inteleon',
@@ -1408,7 +1412,7 @@
   global.HUB_EVENTS = EVENTS;
 
   global.HUB_META = {
-    verifiedAt: '2026-12-23',
+    verifiedAt: '2026-12-28',
     verifiedFrom: 'leekduck.com/events/ · GO 배틀리그 시즌 공지 (한국 시간 기준으로 변환)',
     disclaimer: '일정은 해외 공지 기반을 한국 시간으로 정리한 값이란다. 게임 내 공지와 다르면 게임이 우선이니, 게임 안 공지를 믿으렴.'
   };
