@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261224a">
+<link rel="stylesheet" href="styles.css?v=20261228a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,16 +92,27 @@
 
   <div class="policy-head">
     <h1>교환 목록 이미지 만들기</h1>
-    <p class="fr-lead">
-      교환하고 싶은 포켓몬과 내줄 포켓몬을 골라 <strong>원해요 · 드려요</strong> 카드로 정리하고, 한 장짜리 PNG로 저장해 단톡방·카페에 올리렴.
-      이로치 별 표시, 스페셜 배경, 한 줄 메모까지 넣을 수 있고 만든 목록은 이 브라우저에 자동으로 남는단다.
-    </p>
   </div>
+
+  <!-- ── 첫 화면: 한 줄 카피 + 완성 예시 + 바로 만들어 보기 ── -->
+  <section class="tl-hero" aria-labelledby="tl-hero-copy">
+    <p class="tl-hero-copy" id="tl-hero-copy">원해요·드려요, 한 장으로 끝</p>
+    <p class="tl-hero-sub">교환할 포켓몬을 고르고 조건만 켜면 <strong>카톡·카페에 바로 올릴 교환표 PNG</strong> 한 장이 된단다. 아래가 이 도구로 실제로 만든 완성 예시란다.</p>
+    <figure class="tl-hero-shot">
+      <img src="assets/trade-sample-preview.webp" width="1200" height="620" alt="완성 예시 — 메가 올스타즈 배경 위에 원해요·드려요 카드, 교환 조건 칩, 한 줄 코멘트와 pogo-obaksa.github.io 워터마크가 들어간 교환 목록 이미지" decoding="async" fetchpriority="high">
+    </figure>
+    <a class="tl-hero-cta" id="tl-hero-cta" href="#tl-set">바로 만들어 보기 <span class="tl-hero-cta-arrow" aria-hidden="true">↓</span></a>
+  </section>
+
+  <p class="fr-lead">
+    교환하고 싶은 포켓몬과 내줄 포켓몬을 골라 <strong>원해요 · 드려요</strong> 카드로 정리하고, 한 장짜리 PNG로 저장해 단톡방·카페에 올리렴.
+    이로치 별 표시, 스페셜 배경, 한 줄 메모까지 넣을 수 있고 만든 목록은 이 브라우저에 자동으로 남는단다.
+  </p>
 
   <div class="tl-work">
 
     <!-- ── 1. 목록 설정 ── -->
-    <section class="panel tl-settings" aria-labelledby="tl-set-title">
+    <section class="panel tl-settings" id="tl-set" aria-labelledby="tl-set-title">
       <h2 class="panel-title" id="tl-set-title">목록 설정</h2>
       <p class="panel-desc">제목과 맨 아래 한 줄 코멘트는 비워 두면 이미지에서 빠진단다. 교환 조건은 켜 둔 칩만 이미지에 나온단다.</p>
 
@@ -115,14 +126,32 @@
         <input id="tl-comment" type="text" maxlength="80" autocomplete="off" placeholder="예: 도감등록 우대 · 찔러주세요">
       </label>
 
-      <p class="tl-label" id="tl-chips-label">교환 조건 <em>켜 둔 것만 이미지 위쪽에 알약 칩으로 나온단다</em></p>
+      <p class="tl-label" id="tl-chips-label">교환 조건 <em>켜 둔 것만 이미지 위쪽에 알약 칩으로 나온단다 · 아래 작은 글씨가 뜻이란다</em></p>
       <div class="tl-chips" id="tl-chips" role="group" aria-labelledby="tl-chips-label">
-        <button class="tl-chip" type="button" data-chip="remote" aria-pressed="false">비대면 가능</button>
-        <button class="tl-chip" type="button" data-chip="now" aria-pressed="false">즉시교환</button>
-        <button class="tl-chip" type="button" data-chip="d30" aria-pressed="false">30일작</button>
-        <button class="tl-chip" type="button" data-chip="d90" aria-pressed="false">90일작</button>
-        <button class="tl-chip" type="button" data-chip="nodex" aria-pressed="false">미도등 가능</button>
-        <button class="tl-chip" type="button" data-chip="area" aria-pressed="false">직거래 지역</button>
+        <button class="tl-chip" type="button" data-chip="remote" aria-pressed="false" title="직접 만나지 않고 비대면으로 진행">
+          <span class="tl-chip-t">비대면 가능</span>
+          <span class="tl-chip-s">만나지 않고 비대면으로 진행</span>
+        </button>
+        <button class="tl-chip" type="button" data-chip="now" aria-pressed="false" title="친구 등록 뒤 바로 교환">
+          <span class="tl-chip-t">즉시교환</span>
+          <span class="tl-chip-s">친구 등록 뒤 바로 교환</span>
+        </button>
+        <button class="tl-chip" type="button" data-chip="d30" aria-pressed="false" title="울트라프렌드(우정 30일)까지 채운 뒤 교환">
+          <span class="tl-chip-t">30일작</span>
+          <span class="tl-chip-s">울트라프렌드 30일 채운 뒤 교환</span>
+        </button>
+        <button class="tl-chip" type="button" data-chip="d90" aria-pressed="false" title="베스트프렌드(우정 90일)까지 채운 뒤 교환">
+          <span class="tl-chip-t">90일작</span>
+          <span class="tl-chip-s">베스트프렌드 90일 채운 뒤 교환</span>
+        </button>
+        <button class="tl-chip" type="button" data-chip="nodex" aria-pressed="false" title="내 도감에 아직 없는 포켓몬도 교환 가능">
+          <span class="tl-chip-t">미도등 가능</span>
+          <span class="tl-chip-s">도감에 없는 포켓몬도 교환 가능</span>
+        </button>
+        <button class="tl-chip" type="button" data-chip="area" aria-pressed="false" title="직접 만나서 교환하는 지역">
+          <span class="tl-chip-t">직거래 지역</span>
+          <span class="tl-chip-s">직접 만나서 교환하는 지역</span>
+        </button>
       </div>
       <label class="tl-field tl-area" for="tl-area">
         <span>직거래 지역 <em>10자까지 · 비우면 ‘직거래’만 나온단다</em></span>
@@ -215,6 +244,7 @@
         <h2 class="panel-title" id="tl-list-title">목록 다듬기</h2>
         <button class="tl-reset" id="tl-reset" type="button">전체 비우기</button>
       </div>
+      <p class="tl-legend">줄마다 고르는 이름 — <b>이로치</b>는 색이 다른 포켓몬, <b>반짝확정</b>은 교환하면 반짝이(럭키)로 확정인 포켓몬, <b>전용기</b>는 전용 기술을 가진 포켓몬이란다.</p>
 
       <div class="tl-group" id="tl-group-want">
         <h3 class="tl-group-title"><span class="tl-dot is-want" aria-hidden="true"></span>원해요 <span class="tl-group-count" id="tl-want-count">0</span></h3>
@@ -238,8 +268,8 @@
       <li><strong>의상(코스튬)</strong> — 할로윈·홀리데이·고페스트·GO투어·WCS·새해·꽃관처럼 옷을 입은 포켓몬은 ‘포켓몬 넣기’ 아래 <strong>👕 의상(코스튬)</strong> 칩을 누르면 한 번에 모아 볼 수 있단다. 이름에 ‘의상’·‘할로윈’·‘고글’을 쳐도 찾아지고, 카드에는 <strong>파이리 (고글 2026)</strong>·<strong>꼬부기 (선글라스)</strong>처럼 의상 이름이 붙고 그림 아래에 작은 <strong>‘의상’ 알약</strong>이 찍힌단다. 2021·2023년에 다시 풀린 옷처럼 같은 모델이 여러 해 나온 의상은 연도를 붙이지 않으니, 연도가 꼭 필요한 의상에만 ‘2026’처럼 적혀 있단다.</li>
       <li><strong>암컷 ♀ 표시</strong> — 그림이 암컷과 다른 종·의상(피카츄 꼬리, 이상해꽃 꽃잎 등)은 ♀ 버튼으로 암컷 그림으로 바꿀 수 있단다. 암컷 그림이 없는 항목에는 ♀ 버튼이 나오지 않은단다.</li>
       <li><strong>잡은 볼</strong> — 게임 카드 오른 아래에 찍히는 볼(몬스터볼·슈퍼볼·하이퍼볼·마스터볼·프리미어볼·사파리볼·울트라볼)을 골라 같이 그린단다. 교환 상대가 어느 볼로 잡았는지 한눈에 보인단다.</li>
-      <li><strong>카드 배지</strong> — 그림 왼쪽 위에 <strong>다이맥스·거다이맥스·전용기·반짝확정</strong> 중 하나를 작은 알약으로 붙인단다. 거다이맥스 폼은 넣는 순간 자동으로 골라지고, 원하면 ‘배지 없음’으로 바꿀 수 있단다. 이로치 ✨ 별은 오른쪽 위에 그대로라 서로 겹치지 않아.</li>
-      <li><strong>교환 조건 칩</strong> — 목록 설정에서 켠 조건(비대면 가능·즉시교환·30일작·90일작·미도등 가능·직거래 지역)이 이미지 제목 밑에 알약으로 나온단다. 하나도 안 켜면 칩 줄이 통째로 빠지니, 매번 코멘트에 붙여 넣지 않아도 된단다.</li>
+      <li><strong>카드 배지</strong> — 그림 왼쪽 위에 <strong>다이맥스·거다이맥스·전용기·반짝확정</strong> 중 하나를 작은 알약으로 붙인단다. 거다이맥스 폼은 넣는 순간 자동으로 골라지고, 원하면 ‘배지 없음’으로 바꿀 수 있단다. 이로치 ✨ 별은 오른쪽 위에 그대로라 서로 겹치지 않아. <strong>전용기</strong>는 전용 기술을 가진 포켓몬, <strong>반짝확정</strong>은 교환하면 반짝이(럭키)로 확정인 포켓몬(오래 보관한 포켓몬·반짝반짝 프렌드)에 붙이면 된단다.</li>
+      <li><strong>교환 조건 칩</strong> — 목록 설정에서 켠 조건이 이미지 제목 밑에 알약으로 나온단다. 칩마다 작은 글씨로 뜻이 붙어 있으니 처음 보는 말도 바로 알 수 있단다 — <strong>비대면 가능</strong>(만나지 않고 진행) · <strong>즉시교환</strong>(친구 등록 뒤 바로 교환) · <strong>30일작</strong>(울트라프렌드 30일 채운 뒤 교환) · <strong>90일작</strong>(베스트프렌드 90일 채운 뒤 교환) · <strong>미도등 가능</strong>(도감에 없는 포켓몬도 교환) · <strong>직거래 지역</strong>(직접 만나는 지역). 하나도 안 켜면 칩 줄이 통째로 빠지니, 매번 코멘트에 붙여 넣지 않아도 된단다.</li>
       <li><strong>스페셜 배경 75종</strong>은 포켓몬고 인게임 배경을 그대로 쓴단다. 울트라홀·와일드에어리어·다이맥스(에터나투스)·고페스트·GO투어(블랙/화이트·골드/실버·루비/사파이어·다이아/펄)·한가위·축제의 색·시즌 배경과, 서울·인천·부산·여의도·평창·제주·오사카·파리·뉴욕·도쿄 같은 로케이션 배경, WCS 개최지까지 고를 수 있단다. 카드 안쪽에만 깔린단다.</li>
       <li><strong>전체 배경 테마 6종 랜덤 뽑기</strong> — 이미지 바닥 전체는 목록 설정 맨 아래에서 <strong>들어올 때마다 여섯 중 하나가 자동으로 뽑혀</strong> 깔린단다. <strong>메가 올스타즈</strong>·<strong>메가뮤츠 사이코</strong>·<strong>메가레쿠쟈 스카이</strong>·<strong>오박사 연구소</strong>·<strong>스타더스트 나이트</strong>·<strong>몬스터볼 클린</strong> 중 하나이고, 지금 뭐가 뽑혔는지는 <strong>‘현재 배경’ 이름표</strong>에 나온단다. 마음에 안 들면 <strong>🎲 다른 배경 뽑기</strong>를 누를 때마다 직전과 다른 테마가 바로 나온다 — 어두운 테마에서는 제목·카드 이름·메모 글씨가 저절로 밝은 색으로 바뀌어 읽힌단다.</li>
       <li><strong>교환 상대 찾기</strong> — PNG를 저장한 뒤 미리보기 아래 <strong>‘교환 게시판(/friends.html)에 코드 올리기’</strong>를 누르면, 방금 만든 교환표를 들고 바로 트레이너 코드를 올릴 수 있단다. 게시판은 ‘배틀·교환’ 목적으로 열리고 메모에 원하는 포켓몬·내줄 포켓몬을 적으면 된단다.</li>
@@ -329,7 +359,22 @@
 <script src="data/trade-themes.js?v=20261209b"></script>
 <script src="data/trade-forms.js?v=20261209a"></script>
 <script src="data/trade-costumes.js?v=20261209a"></script>
-<script src="js/trade.js?v=20261209e"></script>
+<script src="js/trade.js?v=20261228a"></script>
+<script>
+/* '바로 만들어 보기' — 설정 폼으로 부드럽게 스크롤(자바스크립트가 막히면 #tl-set 앵커로 그냥 이동) */
+(function () {
+  var cta = document.getElementById('tl-hero-cta');
+  if (!cta) return;
+  cta.addEventListener('click', function (e) {
+    var target = document.getElementById('tl-set');
+    if (!target || !target.scrollIntoView) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#tl-set');
+    try { if (window.gtag) window.gtag('event', 'trade_hero_cta'); } catch (err) { /* 계측 실패는 무시 */ }
+  });
+})();
+</script>
 <script src="assets/site-search.js?v=20261224a" defer></script>
 </body>
 </html>

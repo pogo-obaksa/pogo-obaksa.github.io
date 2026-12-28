@@ -1104,6 +1104,8 @@
   function addItem(entry) {
     var it = newItem(entry);
     state.items.push(it);
+    /* 방금 넣은 포켓몬 그림도 바로 받아 온다 — 안 받으면 새로고침 전까지 미리보기에 빈 자리로 남는다 */
+    loadArt(it);
     renderRows();
     scheduleDraw();
     saveSoon();
@@ -1448,31 +1450,69 @@
     return pw;
   }
 
-  function drawSection(ctx, dir, items, top, H) {
+  /* 섹션 하나(원해요 / 드려요) — opts 로 시작 x·폭·열 수·알약 아래 간격을 받는다.
+     양쪽 다 3마리 이하면 3열씩 반으로 나눠 나란히 그리고(opts.cols=3), 크면 6열로 쌓는다. */
+  function drawSection(ctx, dir, items, top, H, opts) {
+    opts = opts || {};
     var meta = DIRS[dir];
-    var pw = drawPill(ctx, meta.label + ' ' + items.length, PAD, top, meta.color);
+    var x0 = opts.x0 == null ? PAD : opts.x0;
+    var width = opts.width == null ? (W - PAD * 2) : opts.width;
+    var cols = opts.cols || COLS;
+    var pillGap = opts.pillGap == null ? 26 : opts.pillGap;
+    var pw = drawPill(ctx, meta.label + ' ' + items.length, x0, top, meta.color);
 
     /* 알약 옆 구분선 — 오른쪽으로 갈수록 옅어지게 */
     var lineY = top + 22;
-    var grad = ctx.createLinearGradient(PAD + pw + 18, 0, W - PAD, 0);
+    var grad = ctx.createLinearGradient(x0 + pw + 18, 0, x0 + width, 0);
     grad.addColorStop(0, INK.rule + '.55)');
     grad.addColorStop(1, INK.rule + '0)');
     ctx.strokeStyle = grad;
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(PAD + pw + 18, lineY);
-    ctx.lineTo(W - PAD, lineY);
+    ctx.moveTo(x0 + pw + 18, lineY);
+    ctx.lineTo(x0 + width, lineY);
     ctx.stroke();
 
-    var gridTop = top + 44 + 26;
+    /* 메모가 하나도 없는 섹션이면 이름 아래 빈 메모 줄만큼을 덜어 낸다 */
+    var hasMemo = items.some(function (it) { return String(it.memo || '').trim(); });
+    var blockH = CARD + NAME_GAP + (hasMemo ? MEMO_GAP : 0);
+    var gridTop = top + 44 + pillGap;
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
-      var col = i % COLS;
-      var row = Math.floor(i / COLS);
-      drawCard(ctx, it, PAD + col * (CARD + GAP), gridTop + row * (BLOCK + ROW_GAP));
+      var col = i % cols;
+      var row = Math.floor(i / cols);
+      drawCard(ctx, it, x0 + col * (CARD + GAP), gridTop + row * (blockH + ROW_GAP));
     }
-    var rows = Math.ceil(items.length / COLS);
-    return gridTop + rows * BLOCK + (rows - 1) * ROW_GAP;
+    var rows = Math.ceil(items.length / cols);
+    return gridTop + rows * blockH + (rows - 1) * ROW_GAP;
+  }
+
+  /* ───────── 마릿수에 맞춘 여백 ─────────
+     목록이 짧을 때(내용 줄이 두 줄 이하)는 위아래·사이 여백을 줄여 캔버스 높이를 타이트하게 줄인다.
+     원해요·드려요가 양쪽 다 3마리 이하면 6열을 3열씩 반으로 나눠 한 줄에 나란히 그린다.
+     (한쪽만 있거나 한쪽이 4마리 이상이면 지금처럼 위아래로 쌓는다) */
+  function boardLayout(st) {
+    var w = 0, o = 0;
+    st.items.forEach(function (it) { if (it.dir === 'want') w += 1; else o += 1; });
+    var side = (w > 0 && o > 0 && w <= 3 && o <= 3);
+    var cols = side ? 3 : COLS;
+    var rows = side
+      ? Math.max(Math.ceil(w / cols), Math.ceil(o / cols))
+      : Math.ceil(w / cols) + Math.ceil(o / cols);
+    return rows <= 2 ? {
+      tight: true, side: side, cols: cols, rows: rows,
+      padTop: 40, padBottom: 30, titleSize: 46, titleBase: 46, titleGap: 22,
+      chipGap: 18, pillGap: 16, sectionGap: 16, footerGap: 18
+    } : {
+      tight: false, side: side, cols: cols, rows: rows,
+      padTop: PAD, padBottom: PAD, titleSize: 52, titleBase: 52, titleGap: 44,
+      chipGap: 30, pillGap: 26, sectionGap: 34, footerGap: 60
+    };
+  }
+
+  function canvasHeight(endY, st) {
+    var L = boardLayout(st);
+    return Math.max(440, Math.round((endY + L.padBottom) / 10) * 10);
   }
 
   /* 의상(코스튬) 표시 — 카드 왼쪽 아래에 작은 ‘의상’ 알약.
@@ -1948,14 +1988,17 @@
     INK = SHEET.ink;
     paintSheet(ctx, W_, H, SHEET);
 
+    /* 마릿수에 따른 여백 — 짧은 목록은 타이트, 양쪽 3마리 이하는 좌우로 나란히 */
+    var L = boardLayout(st);
+
     /* 헤더 — 제목 + 카운트 */
-    var y = PAD;
     var title = String(st.title || '').trim() || '교환 목록';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    shrinkFit(ctx, title, W_ - PAD * 2 - 260, [52, 46, 40, 34], 800);
+    shrinkFit(ctx, title, W_ - PAD * 2 - 260, [L.titleSize, L.titleSize - 5, L.titleSize - 10, L.titleSize - 16], 800);
     ctx.fillStyle = INK.title;
-    ctx.fillText(fitText(ctx, title, W_ - PAD * 2 - 260), PAD, y + 52);
+    var titleBase = L.padTop + L.titleBase;
+    ctx.fillText(fitText(ctx, title, W_ - PAD * 2 - 260), PAD, titleBase);
 
     var want = 0;
     var offer = 0;
@@ -1963,14 +2006,14 @@
     ctx.font = font(23, 700);
     ctx.textAlign = 'right';
     ctx.fillStyle = INK.count;
-    ctx.fillText('원해요 ' + want + ' · 드려요 ' + offer, W_ - PAD, y + 46);
+    ctx.fillText('원해요 ' + want + ' · 드려요 ' + offer, W_ - PAD, titleBase - 6);
     ctx.textAlign = 'left';
 
-    y += 52 + 44;
+    var y = L.padTop + L.titleBase + L.titleGap;
 
     /* 교환 조건 칩 — 켜 둔 게 있을 때만 제목 밑에 */
     var chipsEnd = drawChips(ctx, y);
-    if (chipsEnd > y) y = chipsEnd + 30;
+    if (chipsEnd > y) y = chipsEnd + L.chipGap;
 
     /* 섹션 — 0마리인 쪽은 통째로 빠진다 */
     var any = want + offer > 0;
@@ -1981,17 +2024,33 @@
       ctx.fillText('포켓몬을 넣으면 여기에 카드가 깔린단다', W_ / 2, y + 90);
       ctx.textAlign = 'left';
       y += 170;
+    } else if (L.side) {
+      /* 양쪽 다 3마리 이하 — 6열을 3열씩 반으로 나눠 한 줄에 나란히 */
+      var halfW = L.cols * CARD + (L.cols - 1) * GAP;
+      var wantItems = st.items.filter(function (it) { return it.dir === 'want'; });
+      var offerItems = st.items.filter(function (it) { return it.dir === 'offer'; });
+      var common = { cols: L.cols, pillGap: L.pillGap };
+      common.width = halfW;
+      common.x0 = PAD;
+      var endWant = drawSection(ctx, 'want', wantItems, y, H, common);
+      common.x0 = PAD + halfW + GAP;
+      var endOffer = drawSection(ctx, 'offer', offerItems, y, H, common);
+      y = Math.max(endWant, endOffer);
     } else {
+      var firstSection = true;
       ['want', 'offer'].forEach(function (dir) {
         var items = st.items.filter(function (it) { return it.dir === dir; });
         if (!items.length) return;
-        y = drawSection(ctx, dir, items, y, H) + 34;
+        if (!firstSection) y += L.sectionGap;
+        y = drawSection(ctx, dir, items, y, H, { x0: PAD, width: W_ - PAD * 2, cols: L.cols, pillGap: L.pillGap });
+        firstSection = false;
       });
     }
 
     /* 맨 아래 한 줄 코멘트 */
     var comment = String(st.comment || '').trim();
     if (comment) {
+      if (any) y += L.sectionGap;
       var boxH = 62;
       ctx.save();
       ctx.shadowColor = 'rgba(86,74,160,.10)';
@@ -2015,11 +2074,11 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(fitText(ctx, comment, W_ - PAD * 2 - 64), PAD + 40, y + boxH / 2 + 1);
       ctx.textBaseline = 'alphabetic';
-      y += boxH + 34;
+      y += boxH;
     }
 
     /* 푸터 워터마크 — 사이트 이름과 주소를 한 알약에 (오박사의 포켓몬 백과사전 · pogo-obaksa.github.io/trade.html) */
-    var fy = y + 26;
+    var fy = y + L.footerGap;
     var brand = '오박사의 포켓몬 백과사전';
     var sep = ' · ';
     var label = WATERMARK;
@@ -2120,7 +2179,7 @@
     scratch.width = W;
     scratch.height = 3200;
     var endY = drawBoard(scratch.getContext('2d'), state, W, 3200);
-    var H = Math.max(440, Math.round((endY + PAD) / 10) * 10);
+    var H = canvasHeight(endY, state);
 
     canvas.width = W;
     canvas.height = H;
@@ -2139,7 +2198,7 @@
     scratch.width = W;
     scratch.height = 3200;
     var endY = drawBoard(scratch.getContext('2d'), state, W, 3200);
-    var H = Math.max(440, Math.round((endY + PAD) / 10) * 10);
+    var H = canvasHeight(endY, state);
     var canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
