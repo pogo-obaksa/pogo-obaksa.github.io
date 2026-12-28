@@ -4,10 +4,3 @@ Allow: /
 # 오박사의 포켓몬 백과사전 (포켓몬고 허브) — 정적 도구 사이트
 # 운영 주소: https://pogo-obaksa.github.io/
 Sitemap: https://pogo-obaksa.github.io/sitemap.xml
-
-# 같은 도메인에 올려 둔 별도 웹 도구 경로 — 검색 수집 제외
-Disallow: /bongtu/
-Disallow: /phonetool/
-Disallow: /promptlab/
-Disallow: /damoatool/
-Disallow: /sempan/
