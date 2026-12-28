@@ -45,6 +45,9 @@
          세부 미공개 메인 이벤트 등)에 쓰는 사이트 자체 게임풍 아이콘 이름.
          index.html 의 <symbol id="ico-…"> 와 짝을 이룬다 — raid · egg · gift · fireworks ·
          calendar · sparkle · max · party.
+   heroLogo: 주인공 포켓몬 대신 홈 히어로 배너에 띄우는 로고 그림(선택) — 사이트 루트 기준 경로.
+         값이 있으면 featuredMons 첫 마리 대신 이 그림을 띄운다(새해 2027 — 공식 Pokémon GO 로고 타일
+         assets/events/hero/new-years-2027.png, tools/make_event_logo.py 가 만든다).
    thumb: 주인공 포켓몬이 없는 시즌·메인 이벤트·GO패스 카드용 공식 배너 썸네일.
           assets/events/{id}.jpg (160×160, 배너를 중앙 크롭) — 로드 실패 시 emoji 폴백.
           ⓘ 썸네일 원본(공식 배너, leekduck.com 경유 배포본)을 새로 받을 때:
@@ -74,6 +77,7 @@
       pokemonId: o.pokemonId || null,
       icon: o.icon || '',
       thumb: o.thumb || '',
+      heroLogo: o.heroLogo || '',
       desc: o.desc || '',
       tip: o.tip || '',
       priority: o.priority || 0,
@@ -771,6 +775,8 @@
       desc: '12/29 10:00부터 2027년 1월 4일 20:00까지 새해 이벤트가 이어진단다.\n커브볼은 캐이시·가라르 마임맨, 포켓스톱은 에이팜·가디안, 열매는 맘모꾸리·누리공을 만나는 3갈래 타임드 리서치 가운데 하나를 고르는 구성이구나.\n필드·타임드 리서치에서는 캐이시·에이팜·누리공 이로치 확률이 오른단다.',
       tip: '확정 반짝임 교환 상한이 45회에서 55회로 올라간단다 — 태평양 표준시 12/29 10:00, 한국 시간으로는 12/30 03:00부터 적용이구나.\n2021년 이전에 잡아 둔 포켓몬을 교환하면 확정 반짝이 되니, 묵혀 둔 개체를 이때 정리하렴.\n2km 알에서는 피츄·삐·푸푸린·토게피·배루키·뽀뽀라·에레키드·마그비·루리리·마자·꼬몽울·랑딸랑·꼬지지·핑복·먹고자·리오르·타만타·일레즌 18종이 나온단다.\n무료 상점 의상(새해 2027 정장 상의·재킷 상의)도 이때 챙기렴.',
       source: 'https://leekduck.com/events/new-years-2027/',
+      thumb: 'assets/events/hero/new-years-2027.png',
+      heroLogo: 'assets/events/hero/new-years-2027.png',
       featuredMons: [
         { dex: 63, name: '캐이시', shiny: true, role: '리서치 이로치 확률 업' },
         { dex: 190, name: '에이팜', shiny: true, role: '리서치 이로치 확률 업' },

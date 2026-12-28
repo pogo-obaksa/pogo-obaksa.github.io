@@ -4287,3 +4287,26 @@ a.hub-quick-card{text-decoration:none;color:inherit;}
   .winter-pin-desc{font-size:12.5px;}
   .winter-pin-links a{font-size:12px;padding:6px 11px;}
 }
+
+/* ═══════════ 새해 2027 공식 Pokémon GO 로고 (히어로 타일 · 상세 배너 · 상단 고정 배너) ═══════════ */
+/* 히어로 배너 주인공 자리에 포켓몬 대신 로고 타일을 띄울 때 — 후광을 타일 모서리(둥근 네모)에 맞춘다 */
+.hero-mon.is-logo .hero-mon-glow{inset:-7px;border-radius:26%;}
+.hero-mon.is-logo .hero-mon-img{filter:drop-shadow(0 8px 12px rgba(2,132,199,.24));}
+@media(min-width:760px){
+  .hero-mon.is-logo .hero-mon-glow{inset:-12px;}
+}
+/* 상단 고정 배너 아이콘 자리에 로고 타일 */
+.winter-pin-ico img{display:block;width:40px;height:40px;border-radius:12px;box-shadow:0 2px 6px rgba(15,23,42,.18);}
+@media(max-width:359px){
+  .winter-pin-ico img{width:34px;height:34px;border-radius:10px;}
+}
+/* 이벤트 상세 페이지 머리글 안 공식 로고 배너 (events/new-years-2027.html · tools/build_event_pages.py) */
+.ev-logo{
+  margin:14px 0 4px;padding:14px 16px;border-radius:18px;text-align:center;
+  background:
+    radial-gradient(90% 130% at 50% 0%, rgba(56,189,248,.34) 0%, rgba(56,189,248,0) 62%),
+    linear-gradient(145deg,#17376E 0%,#0B1B3B 58%,#123059 100%);
+  border:1px solid rgba(125,211,252,.32);
+  box-shadow:0 10px 22px rgba(2,132,199,.16),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.ev-logo img{display:block;width:min(68%,210px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 10px rgba(2,132,199,.5));}

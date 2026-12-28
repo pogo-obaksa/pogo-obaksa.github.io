@@ -1291,7 +1291,10 @@ def page_new_years(data, events):
         '확정 반짝임 교환 55회가 핵심이구나.',
         ['🎆 3갈래 리서치', STATE_KO[state_of(ev)], f'최종 확인 {BUILD_DATE}'],
     )
-    body = body.replace('</header>', quick_nav([
+    body = body.replace('</header>', (
+        '<figure class="ev-logo"><img src="../assets/events/new-years-2027-logo.png" '
+        'width="512" height="327" alt="Pokémon GO 공식 로고" decoding="async"></figure>'
+    ) + quick_nav([
         ('#ev-path', '🧭', '3갈래 리서치'),
         ('#ev-mons', '🎁', '1성 레이드·2km 알'),
         ('#ev-lucky', '🍀', '확정 반짝 55회'),
@@ -1764,6 +1767,8 @@ PAGE_ORDER = ['new-years-2027', 'jan-cd-classic-2027', 'winter-marathon-2027', '
 #   ('mon', 도감번호)   주인공 포켓몬 공식 일러스트 → assets/events/hero/<이벤트id>.png
 #                      (tools/fetch_event_hero_mons.py 가 받아 저장소에 넣는다)
 #   ('banner', 경로)    주인공 포켓몬이 없는 시즌·GO패스 → 이미 있는 공식 배너를 꽉 채워 자른다
+#   ('logo', 경로)      주인공 포켓몬 대신 공식 로고 타일(새해 2027 — 공식 Pokémon GO 로고) → 그 파일을 그대로
+#                      쓴다. tools/make_event_logo.py 가 만든다. fetch_event_hero_mons.py 는 건드리지 않는다.
 # 이벤트를 새로 넣을 때 여기 한 줄만 더하면 되고, 없으면 PAGE_META 의 이모지가 그대로 쓰인다.
 HERO_THUMBS = {
     'champions-celebration': ('mon', 352),      # 켈리몬 — 콜라보 간판(포켓스톱 등장)
@@ -1775,7 +1780,7 @@ HERO_THUMBS = {
     'starly-spotlight': ('mon', 396),           # 찌르꼬
     'raid-day-dec19': ('mon', 150),             # 뮤츠(아머드 뮤츠는 PokeAPI 폼 그림이 없어 기본 뮤츠)
     'winter-holiday': ('mon', 837),             # 탄동 — 이번 겨울 첫 이로치
-    'new-years-2027': ('mon', 63),              # 캐이시 — 리서치 이로치 확률 업
+    'new-years-2027': ('logo', 'assets/events/hero/new-years-2027.png'),  # 공식 Pokémon GO 로고 타일(캐이시 대신)
     'jan-cd-classic-2027': ('mon', 252),        # 나무지기
     'winter-marathon-2027': ('mon', 852),       # 때때무노 — 이로치 첫 등장
     'jan-community-day-2027': ('mon', 935),     # 카르본
@@ -1823,6 +1828,7 @@ HERO_STYLE = """<style>
   filter:drop-shadow(0 1px 2px rgba(15,23,42,.14));}
 .ev-hero-thumb.has-banner{padding:0;background:#F1F7FD;}
 .ev-hero-thumb.has-banner img{object-fit:cover;object-position:center;filter:none;}
+.ev-hero-thumb.has-logo img{filter:drop-shadow(0 1px 3px rgba(15,23,42,.2));}
 .ev-hero-fb{display:none;font-size:22px;line-height:1;}
 .ev-hero-thumb.is-emoji .ev-hero-fb{display:block;}
 .ev-hero-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
@@ -1946,6 +1952,8 @@ def hero_thumb(pid, emoji, index):
     kind, val = spec
     if kind == 'mon':
         src, cls = f'../{HERO_MON_DIR}/{pid}.png', ' has-mon'
+    elif kind == 'logo':
+        src, cls = f'../{val}', ' has-logo'
     else:
         src, cls = f'../{val}', ' has-banner'
     eager = ' loading="eager" fetchpriority="high"' if index < 3 else ' loading="lazy"'

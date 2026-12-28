@@ -1292,7 +1292,14 @@
     '오늘도 만나서 반가워!'
   ];
   var HERO_MON_MASCOT = 25;   /* 일정에 주인공이 하나도 없을 때 띄우는 기본 마스코트(피카츄) */
-  var heroMonDex = null, heroMonEventId = null;
+  /* 주인공 포켓몬 대신 공식 로고 그림을 띄우는 일정(새해 2027 — data/events.js 의 heroLogo)이 누르면 하는 말 */
+  var HERO_LOGO_LINES = [
+    '새해 2027! 다 같이 반짝이자!',
+    '확정 반짝 55회, 준비됐구나?',
+    '3갈래 리서치 중 뭘 고를까?',
+    '2027년 새해 복 많이 받으렴!'
+  ];
+  var heroMonDex = null, heroMonLogo = '', heroMonEventId = null;
   var heroMonTaps = 0, heroMonLastLine = '', heroMonShinySeen = false;
   var heroMonEngaged = false;  /* 한 번이라도 눌렀으면 '나를 눌러봐' 힌트는 다시 띄우지 않는다 */
   var heroMonClassTimer = 0, heroMonBubbleTimer = 0, heroMonShinyTimer = 0, heroMonFxTimer = 0;
@@ -1360,13 +1367,17 @@
   function renderHeroMon(ev) {
     var card = $('#hero-card'), box = $('#hero-mon');
     if (!box) return;
-    var dex = heroMonDexFor(ev);
-    if (dex === heroMonDex) return;
+    /* heroLogo 가 있는 일정은 주인공 포켓몬 대신 그 로고(공식 Pokémon GO 로고 타일)를 띄운다 */
+    var logo = ev && ev.heroLogo ? String(ev.heroLogo) : '';
+    var dex = logo ? 0 : heroMonDexFor(ev);
+    if (dex === heroMonDex && logo === heroMonLogo) return;
     heroMonDex = dex;
+    heroMonLogo = logo;
     heroMonEventId = ev ? ev.id : null;
     heroMonReset(box);
-    if (card) card.classList.toggle('has-mon', !!dex);
-    if (!dex) {
+    if (card) card.classList.toggle('has-mon', !!(dex || logo));
+    box.classList.toggle('is-logo', !!logo);
+    if (!dex && !logo) {
       box.hidden = true;
       box.innerHTML = '';
       box.removeAttribute('aria-label');
@@ -1374,6 +1385,19 @@
     }
     box.hidden = false;
     box.classList.toggle('is-engaged', heroMonEngaged);
+    if (logo) {
+      box.setAttribute('aria-label', 'Pokémon GO 공식 로고 — 눌러보면 반응한단다');
+      box.innerHTML =
+        '<span class="hero-mon-glow"></span>' +
+        '<span class="hero-mon-ring" aria-hidden="true"></span>' +
+        '<img class="hero-mon-img hero-mon-logo" src="' + logo + '" alt="" width="160" height="160" decoding="async">' +
+        '<span class="hero-mon-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+        '<span class="hero-mon-fx" aria-hidden="true"></span>' +
+        '<span class="hero-mon-hint" aria-hidden="true">눌러봐!</span>' +
+        '<span class="hero-mon-bubble" aria-hidden="true"></span>';
+      track('hero_mon_view', { event_id: ev.id, hero_logo: logo });
+      return;
+    }
     box.setAttribute('aria-label', heroMonName(dex) + ' — 눌러보면 반응한단다');
     box.innerHTML =
       '<span class="hero-mon-glow"></span>' +
@@ -1417,7 +1441,10 @@
   function heroMonBurst(box, kind) {
     var fx = box.querySelector('.hero-mon-fx');
     if (!fx) return;
-    var pool = kind === 'attack' ? ['⚡', '💥', '✨'] : kind === 'shiny' ? ['✨', '⭐', '🌟'] : ['💖', '🎵', '✨'];
+    var pool = kind === 'attack' ? ['⚡', '💥', '✨']
+      : kind === 'shiny' ? ['✨', '⭐', '🌟']
+      : kind === 'festival' ? ['🎆', '🎇', '✨']
+      : ['💖', '🎵', '✨'];
     var reduce = false;
     try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { reduce = false; }
     fx.innerHTML = '';
@@ -1496,8 +1523,8 @@
   }
 
   function heroMonTap(box) {
-    var dex = heroMonDex;
-    if (!dex) return;
+    var dex = heroMonDex, logo = heroMonLogo;
+    if (!dex && !logo) return;
     box = box || $('#hero-mon');
     if (!box) return;
     heroMonTaps++;
@@ -1508,6 +1535,18 @@
 
     var reaction = heroMonTaps % 2 ? 'attack' : 'charm';
     heroMonAnimate(box, reaction === 'attack' ? 'is-attack' : 'is-charm', 820);
+    if (logo) {
+      /* 로고에는 울음소리·이로치가 없으니 불꽃놀이 반짝임과 한마디만 */
+      heroMonBurst(box, 'festival');
+      heroMonSay(box, heroMonLine(HERO_LOGO_LINES));
+      track('hero_mon_tap', {
+        event_id: heroMonEventId,
+        hero_logo: logo,
+        reaction: reaction,
+        tap_count: heroMonTaps
+      });
+      return;
+    }
     heroMonBurst(box, reaction);
 
     /* 10% 확률, 그리고 아직 못 본 사람은 8번째 탭에서 한 번은 확정으로 */
