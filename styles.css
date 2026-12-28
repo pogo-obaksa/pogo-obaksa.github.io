@@ -420,7 +420,7 @@ main{
 .promo--coupang .promo-cta{background:#FFF0EE;color:#C81E24;}
 .promo--gamsgo .promo-cta{background:#EEF0FF;color:#4338CA;}
 .promo-arrow{font-size:12px;transform:translateY(-.5px);}
-.promo-note{margin:6px 2px 0;font-size:10.5px;line-height:1.5;color:#8A96A5;letter-spacing:-.005em;}
+.promo-note{margin:6px 2px 0;font-size:11.5px;line-height:1.5;color:#5B6675;letter-spacing:-.005em;}
 @media(max-width:560px){
   .promo{grid-template-columns:auto minmax(0,1fr);row-gap:10px;padding:12px 13px;}
   .promo-cta{grid-column:2;justify-self:start;padding:7px 12px;}

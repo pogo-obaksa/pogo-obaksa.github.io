@@ -6144,7 +6144,7 @@
   /* ─────────────── 제휴 배너 (쿠팡 파트너스 · 겜스고) ───────────────
      배너 마크업은 HTML에 두지 않고 여기서 만든다 — 스위치 하나로 켜고 끌 수 있게.
      이동은 링크 기본 동작에 맡기고, 클릭만 GA4 partner_click 으로 남긴다. */
-  var ENABLE_AFFILIATE_BANNERS = false;   /* ← 애드센스 승인 후 true 로 바꾸면 그대로 복구 */
+  var ENABLE_AFFILIATE_BANNERS = true;   /* 2026-12-28 사용자 지시로 켬 — false 로 바꾸면 제휴 배너·고지가 모두 사라진다 */
 
   var PROMO_ITEMS = [
     {
@@ -6191,7 +6191,7 @@
 
   function promoHTML(item) {
     return '<a class="promo promo--' + item.partner + '" href="' + item.href + '"' +
-      ' target="_blank" rel="noopener noreferrer sponsored"' +
+      ' target="_blank" rel="noopener noreferrer nofollow sponsored"' +
       ' data-partner="' + item.partner + '" data-slot="' + item.slot + '" aria-label="' + item.aria + '">' +
       '<span class="promo-mark" aria-hidden="true">' + item.mark + '</span>' +
       '<span class="promo-main">' +

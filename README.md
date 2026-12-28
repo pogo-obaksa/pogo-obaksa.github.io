@@ -263,6 +263,7 @@ sh repos/deploy-pokemongo-hub.sh
 
 광고 자리 4곳은 애드센스 플레이스홀더 대신 **실제 제휴 배너 카드**로 채워져 있습니다.
 위치·순서는 `index.html`의 `div.promo-slot` 4곳이며, 쿠팡 ↔ 겜스고를 교차 배치했습니다.
+`app.js`의 `ENABLE_AFFILIATE_BANNERS = true`(2026-12-28 사용자 지시로 ON)일 때 채워지고, `false`면 슬롯째 지워집니다.
 
 | 슬롯(`data-slot`) | 위치 | 제휴사 |
 |---|---|---|
@@ -272,7 +273,7 @@ sh repos/deploy-pokemongo-hub.sh
 | `guide-bottom` | 가이드 본문 하단 | 겜스고 |
 
 - 링크: 쿠팡 파트너스 `https://link.coupang.com/a/iYJYCkpdYW` (포고플 포켓몬고 오토캐치 상품) · 겜스고 `https://www.gamsgo.com/partner/cYpzj`
-- 모든 제휴 링크는 `target="_blank" rel="noopener noreferrer sponsored"` 를 유지합니다.
+- 모든 제휴 링크는 `target="_blank" rel="noopener noreferrer nofollow sponsored"` 를 유지합니다.
 - 클릭은 GA4(`G-HXJPTGF30R`) `partner_click` 이벤트로 기록됩니다 — `{ partner: 'coupang'|'gamsgo', slot: '…' }`
   (배너 `a` 의 `data-partner` / `data-slot` 값을 그대로 씁니다. 배너를 추가·교체하면 이 두 속성만 맞춰 주세요.)
 - **쿠팡 파트너스 고지 문구**(`.promo-note`)는 쿠팡 배너마다 반드시 남겨야 합니다:
