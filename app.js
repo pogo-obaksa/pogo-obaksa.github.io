@@ -6228,6 +6228,64 @@
     }
   ];
 
+  /* 겨울 야외 레이드 필수템 3선 — 레이드(카운터) 탭 맨 아래 카드 3장.
+     위 PROMO_ITEMS 와 같은 ENABLE_AFFILIATE_BANNERS 스위치·partner_click 규칙을 쓴다. */
+  var WINTER_GEAR_ITEMS = [
+    {
+      slot: 'winter-gear-battery',
+      kicker: '보조배터리',
+      name: '보바 22.5W 보조배터리 20000mAh',
+      desc: '야외 레이드·커뮤니티 데이 몇 시간 돌려도 배터리 걱정을 덜어 준단다',
+      price: '42,900원',
+      href: 'https://link.coupang.com/a/jRDGDCXAoC',
+      aria: '쿠팡 파트너스 — 보바 22.5W 보조배터리 20000mAh 상품 보기 (새 창)'
+    },
+    {
+      slot: 'winter-gear-gloves',
+      kicker: '방한 장갑',
+      name: '노비에 스마트터치 겨울 방한 기모 장갑',
+      desc: '손 시린 겨울 커브볼·연속 레이드 탭할 때 편하단다',
+      price: '19,390원',
+      href: 'https://link.coupang.com/a/jRDHTlySQu',
+      aria: '쿠팡 파트너스 — 노비에 스마트터치 겨울 방한 기모 장갑 상품 보기 (새 창)'
+    },
+    {
+      slot: 'winter-gear-warmer',
+      kicker: '충전식 손난로',
+      name: '미오닉 온듀오 충전식 손난로',
+      desc: '레이드 아워 대기 시간에 손을 녹이면서 폰 방전도 줄여 준단다',
+      price: '22,410원',
+      href: 'https://link.coupang.com/a/jRDJbLIFHM',
+      aria: '쿠팡 파트너스 — 미오닉 온듀오 충전식 손난로 상품 보기 (새 창)'
+    }
+  ];
+
+  function winterGearHTML() {
+    var cards = WINTER_GEAR_ITEMS.map(function (item) {
+      return '<li class="wgear-item">' +
+        '<a class="wgear-card" href="' + item.href + '" target="_blank" rel="noopener noreferrer nofollow sponsored"' +
+        ' data-partner="coupang" data-slot="' + item.slot + '" aria-label="' + item.aria + '">' +
+          '<span class="wgear-kicker">' + item.kicker + '</span>' +
+          '<strong class="wgear-name">' + item.name + '</strong>' +
+          '<span class="wgear-desc">' + item.desc + '</span>' +
+          '<span class="wgear-foot">' +
+            '<span class="wgear-price">' + item.price + '</span>' +
+            '<span class="wgear-cta">쿠팡에서 보기<span class="promo-arrow" aria-hidden="true">→</span></span>' +
+          '</span>' +
+        '</a>' +
+      '</li>';
+    }).join('');
+    return '<section class="wgear" aria-labelledby="wgear-title">' +
+      '<header class="wgear-head">' +
+        '<h3 class="wgear-title" id="wgear-title"><span class="wgear-title-ico" aria-hidden="true">❄️</span>겨울 야외 레이드 필수템 3선</h3>' +
+        '<p class="wgear-lead">추운 날 밖에서 레이드 돌 때 챙기면 좋은 것만 골랐단다.</p>' +
+      '</header>' +
+      '<ul class="wgear-grid" role="list">' + cards + '</ul>' +
+      '<p class="wgear-meta">2026.12.29 기준 · 가격 변동 가능</p>' +
+      '<p class="wgear-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' +
+    '</section>';
+  }
+
   function promoHTML(item) {
     return '<a class="promo promo--' + item.partner + '" href="' + item.href + '"' +
       ' target="_blank" rel="noopener noreferrer nofollow sponsored"' +
@@ -6244,7 +6302,7 @@
   }
 
   function initPromoBanners() {
-    $$('a.promo[data-partner]').forEach(function (link) {
+    $$('a.promo[data-partner], a.wgear-card[data-partner]').forEach(function (link) {
       link.addEventListener('click', function () {
         track('partner_click', {
           partner: link.getAttribute('data-partner'),
@@ -6255,7 +6313,7 @@
   }
 
   function renderPromoBanners() {
-    var hosts = $$('[data-promo-slot]');
+    var hosts = $$('[data-promo-slot], [data-wgear-slot]');
     if (!ENABLE_AFFILIATE_BANNERS) {
       /* 심사 기간: 자리 자체를 지워서 배너도 제휴 고지도 여백도 남기지 않는다 */
       hosts.forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
@@ -6265,6 +6323,8 @@
       var host = $('[data-promo-slot="' + item.slot + '"]');
       if (host) host.innerHTML = promoHTML(item);
     });
+    var wgearHost = $('[data-wgear-slot]');
+    if (wgearHost) wgearHost.innerHTML = winterGearHTML();
     initPromoBanners();
   }
 

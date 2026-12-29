@@ -426,6 +426,53 @@ main{
   .promo-cta{grid-column:2;justify-self:start;padding:7px 12px;}
 }
 
+/* ─────────── 겨울 야외 레이드 필수템 3선 (쿠팡 파트너스 카드 3장) ─────────── */
+.wgear-slot:empty{display:none;}
+.wgear{
+  position:relative;overflow:hidden;
+  margin:18px 0 4px;padding:16px 16px 14px;border-radius:var(--radius);
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(186,230,253,.55) 0%, rgba(186,230,253,0) 58%),
+    linear-gradient(150deg,#F2FAFF 0%,#FFFFFF 55%,#F0FAF5 100%);
+  border:1px solid #CFE4F5;
+  box-shadow:var(--shadow-sm);
+}
+.wgear::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#38BDF8 0%,#34D399 100%);
+}
+.wgear-head{display:flex;flex-direction:column;gap:3px;margin-bottom:11px;}
+.wgear-title{
+  display:flex;align-items:center;gap:6px;margin:0;
+  font-size:16.5px;font-weight:900;color:#0F172A;letter-spacing:-.02em;line-height:1.3;
+}
+.wgear-title-ico{flex:0 0 auto;font-size:16px;line-height:1;}
+.wgear-lead{margin:0;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all;}
+.wgear-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.wgear-item{display:flex;min-width:0;}
+.wgear-card{
+  flex:1 1 auto;display:flex;flex-direction:column;gap:4px;min-width:0;
+  padding:12px 13px 11px;border-radius:14px;background:#FFFFFF;
+  border:1px solid #DCE8F3;box-shadow:0 1px 2px rgba(15,23,42,.04);
+  text-decoration:none;color:inherit;
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+}
+.wgear-card:hover{transform:translateY(-1px);border-color:#7DD3FC;box-shadow:0 8px 18px rgba(2,132,199,.12);}
+.wgear-card:focus-visible{outline:none;border-color:#93C5FD;box-shadow:0 0 0 3px rgba(37,99,235,.22),0 8px 18px rgba(2,132,199,.12);}
+.wgear-kicker{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#0284C7;}
+.wgear-name{font-size:14px;font-weight:800;color:#0F172A;letter-spacing:-.015em;line-height:1.36;word-break:keep-all;overflow-wrap:anywhere;}
+.wgear-desc{font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;}
+.wgear-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;}
+.wgear-price{font-size:14.5px;font-weight:900;color:#C81E24;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.wgear-cta{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#0284C7;white-space:nowrap;}
+.wgear-meta{margin:10px 2px 0;font-size:11.5px;font-weight:600;color:#5B6675;line-height:1.5;}
+.wgear-disclosure{margin:3px 2px 0;font-size:12px;font-weight:600;color:#44546A;line-height:1.55;letter-spacing:-.005em;}
+@media(max-width:700px){
+  .wgear{margin:14px 0 4px;padding:14px 13px 12px;}
+  .wgear-grid{grid-template-columns:minmax(0,1fr);gap:8px;}
+  .wgear-card{padding:11px 12px 10px;}
+}
+
 /* ─────────── boss picker ─────────── */
 .boss-grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));
